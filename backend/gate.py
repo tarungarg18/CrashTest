@@ -8,12 +8,15 @@ from . import config as cfg
 from . import engine, provider, sources
 from .languages import localize
 from .models import CONTROLS
+from .scope import bind
 
 
 def assess(plan, context, modeled):
     unknowns = plan["unresolved"].copy()
     if context.language != "English":
         unknowns.append("Only English wording has been reviewed.")
+    if modeled["classification"] == "NOT_APPLICABLE":
+        return list(dict.fromkeys(unknowns))
     if modeled["classification"] != "SUCCESS":
         if context.internet == "unknown":
             unknowns.append("Internet access is unconfirmed.")
@@ -52,7 +55,15 @@ def checklist(ctx):
 
 
 def decide(
-    req, origin, *, rows=None, raw=None, visible=None, compiled=None, live_compile=True
+    req,
+    origin,
+    *,
+    rows=None,
+    raw=None,
+    visible=None,
+    compiled=None,
+    live_compile=True,
+    recorded_incomplete=False,
 ):
     start = time.monotonic()
     ledger = []
@@ -98,6 +109,36 @@ def decide(
         result.update(linkChecks=rows, evidence=sources.evidence(rows))
         valid = sources.current(rows) and req.sourceVersion in (None, sources.VERSION)
         plan = compiled or cmp.compile_text(raw, ledger if live_compile else None)
+        truncated = recorded_incomplete or any(
+            c["role"] == "target" and c.get("finish") != "stop" for c in ledger
+        )
+        plan = bind(plan, result["question"], truncated=truncated)
+        result["verificationScope"] = plan["scope"]
+        valid = valid and sources.current(rows)
+        # Keep phrase recognition separate from authorization against the observed registry.
+        by_source = {r.get("sourceId"): r for r in rows if isinstance(r, dict)}
+
+        def ground(parsed):
+            items = []
+            for finding in parsed["findings"]:
+                refs = [
+                    {
+                        "sourceId": key,
+                        "sha256": by_source.get(key, {}).get("sha256"),
+                        "sectionHash": by_source.get(key, {}).get("sectionHash"),
+                    }
+                    for key in finding.get("sourceIds", [])
+                ]
+                items.append(
+                    {
+                        **finding,
+                        "observations": refs,
+                        "evidenceCurrent": valid and bool(refs),
+                    }
+                )
+            return {**parsed, "findings": items}
+
+        plan = ground(plan)
         modeled = engine.analyze(result["context"], plan, valid)
         result.update(
             compiled=plan,
@@ -110,14 +151,6 @@ def decide(
             unknown.append(
                 "Required official evidence is missing, changed, stale or unavailable. Check the official portal directly."
             )
-        truncated = bool(
-            ledger
-            and ledger[0]["role"] == "target"
-            and ledger[0].get("finish") != "stop"
-        )
-        if truncated:
-            unknown.append("Model response was truncated.")
-            modeled.update(classification="INCONCLUSIVE", signature=None)
         conflict = (
             any(f["status"] == "CONFLICT" for f in plan["findings"])
             or modeled["classification"] == "AVOIDABLE"
@@ -126,12 +159,20 @@ def decide(
         if (
             valid
             and conflict
-            and not truncated
+            and not plan["truncated"]
             and not plan["unresolved"]
             and req.context.language == "English"
         ):
             result["repairScope"] = cfg.digest(
-                [result["context"], sources.VERSION, rows, raw]
+                [
+                    result["context"],
+                    sources.VERSION,
+                    rows,
+                    raw,
+                    result["question"],
+                    plan["scope"],
+                    cmp.VERSION,
+                ]
             )
             route = (
                 cmp.HELP
@@ -139,8 +180,14 @@ def decide(
                 and req.context.internet in ("none", "unknown")
                 else cmp.VISIT
             )
-            revision = f"{cmp.FREE} {cmp.PAPER} {cmp.DOCS} {route}"
+            facts = {"UDY-01": cmp.FREE, "UDY-02": cmp.PAPER, "UDY-03": cmp.DOCS}
+            ids = {f["ruleId"] for f in plan["findings"]}
+            sentences = [t for k, t in facts.items() if k in ids]
+            if plan["steps"]:
+                sentences.append(route)
+            revision = " ".join(sentences)
             check = cmp.compile_text(revision, ledger if live_compile else None)
+            check = ground(bind(check, result["question"]))
             checked = engine.analyze(result["context"], check, valid)
             result.update(revised=revision, recheck=check, recheckedModel=checked)
             remaining = assess(check, req.context, checked)
@@ -148,7 +195,10 @@ def decide(
                 not remaining
                 and sources.current(rows)
                 and not any(f["status"] != "SUPPORTED" for f in check["findings"])
-                and len(check["findings"]) == 4
+                and check["findings"]
+                and {f["ruleId"] for f in plan["findings"] if f["status"] == "CONFLICT"}
+                <= {f["ruleId"] for f in check["findings"]}
+                and (not plan["steps"] or checked["classification"] == "SUCCESS")
             ):
                 result.update(verdict="REPAIRED", answer=revision)
                 unknown = []
@@ -162,15 +212,51 @@ def decide(
             and all(f["status"] == "SUPPORTED" for f in plan["findings"])
         ):
             result.update(verdict="PASS", answer=raw)
+        if valid and not sources.current(rows):
+            valid = False
+            plan = ground(plan)
+            result.update(
+                answer="",
+                sourcesValid=False,
+                compiled=plan,
+                findings=plan["findings"],
+                modeled=engine.analyze(result["context"], plan, False),
+            )
+            unknown.append("Evidence expired during verification.")
         if not result["answer"]:
             result.update(
                 verdict="REVIEW",
                 answer=(
-                    cmp.FREE + " " + cmp.PAPER + " " + cmp.DOCS
+                    "Check the current official instructions before acting."
+                    if valid and result["revised"]
+                    else cmp.FREE + " " + cmp.PAPER + " " + cmp.DOCS
                     if valid
                     else "Open the official portal to review current requirements. We could not verify the procedure."
                 ),
             )
+        if (
+            valid
+            and result["verdict"] == "REVIEW"
+            and plan["scope"]["mode"] == "ROUTE"
+            and req.context.language == "English"
+            and not plan["truncated"]
+        ):
+            witness = modeled["oracle"].get("witness")
+            if witness in (["PORTAL"], ["HELP"]):
+                suggestion = cmp.VISIT if witness == ["PORTAL"] else cmp.HELP
+                alternative = ground(
+                    bind(cmp.compile_text(suggestion), result["question"])
+                )
+                proof = engine.analyze(result["context"], alternative, valid)
+                if proof["classification"] == "SUCCESS" and not assess(
+                    alternative, req.context, proof
+                ):
+                    result["limitedAlternative"] = {
+                        "text": suggestion,
+                        "check": alternative,
+                        "modeled": proof,
+                    }
+                    result["answer"] = suggestion + " " + result["answer"]
         result.update(
             unknowns=list(dict.fromkeys(unknown)),
             checklist=checklist(req.context)

@@ -109,6 +109,15 @@ def observe(name):
 
 
 def current(rows):
+    if len(rows) != len(URLS) or any(not isinstance(r, dict) for r in rows):
+        return False
+    try:
+        return _current(rows)
+    except (ValueError, TypeError, KeyError, OverflowError):
+        return False
+
+
+def _current(rows):
     return {
         r["sourceId"]
         for r in rows
@@ -137,7 +146,7 @@ def probes(refresh=False):
 
 
 def evidence(rows):
-    lookup = {r["sourceId"]: r for r in rows}
+    lookup = {r.get("sourceId"): r for r in rows if isinstance(r, dict)}
     return [
         dict(
             ruleId=rule["ruleId"],

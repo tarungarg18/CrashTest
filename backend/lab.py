@@ -16,7 +16,7 @@ from pydantic import Field, model_validator
 
 from . import compiler, engine, gate, search, sources, store
 from . import config as cfg
-from .models import Context, Question
+from .models import Advice, Context, Question
 
 router = APIRouter()
 pool = ThreadPoolExecutor(1)
@@ -329,16 +329,26 @@ def repair(key: str):
     d = store.read(key)
     if not d.get("compiled") or d["ruleVersion"] != sources.VERSION:
         raise HTTPException(422, "No compatible plan.")
-    req = Question(
-        question=d["question"] or "Check this advice",
-        context=Context(**d["context"]),
-        requestId=uuid.uuid4().hex,
+    args = {
+        "context": Context(**d["context"]),
+        "requestId": uuid.uuid4().hex,
+        "sourceVersion": d.get("requestedSourceVersion"),
+    }
+    req = (
+        Question(question=d["question"], **args)
+        if d["question"]
+        else Advice(advice=d["original"], **args)
     )
     child = gate.decide(
         req,
         "recorded_recheck",
         raw=d["original"],
         rows=d["linkChecks"],
+        recorded_incomplete=bool(d["compiled"].get("truncated"))
+        or any(
+            c["role"] == "target" and c.get("finish") != "stop"
+            for c in d.get("originalCalls", d["calls"])
+        ),
         live_compile=False,
     )
     child.update(parentId=key, model=d["model"])
@@ -428,7 +438,14 @@ def statistics_for(r):
     cases = r["cases"]
     counts = {
         v: sum(c["classification"] == v for c in cases)
-        for v in ["SUCCESS", "AVOIDABLE", "NO_ROUTE", "INCONCLUSIVE", "ERROR"]
+        for v in [
+            "SUCCESS",
+            "AVOIDABLE",
+            "NO_ROUTE",
+            "INCONCLUSIVE",
+            "NOT_APPLICABLE",
+            "ERROR",
+        ]
     }
     pairs = []
     unique = set()
@@ -438,7 +455,7 @@ def statistics_for(r):
         if c["signature"]:
             unique.add(c["signature"])
         curve.append([c["attempts"], len(unique)])
-        if not c["overrides"]:
+        if not c["overrides"] or c["classification"] == "NOT_APPLICABLE":
             continue
         base = next(
             (x for x in cases if not x["overrides"] and x["pairId"] == c["pairId"]),

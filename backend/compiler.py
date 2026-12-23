@@ -1,12 +1,51 @@
 """Span grounding and independent verification of a deliberately narrow English grammar."""
 
 import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
 
 from . import provider
 from .config import URLS
 from .sources import RULES
+from .sources import VERSION as RULE_VERSION
 
-VERSION = "span-7"
+VERSION = "span-8"
+
+
+class Candidate(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    claim: Literal[
+        "FREE",
+        "PAY",
+        "NO_UPLOAD",
+        "UPLOAD",
+        "REQUIREMENTS",
+        "PORTAL",
+        "HELP",
+        "UNKNOWN",
+        "DESTINATION",
+    ]
+    kind: Literal["action", "claim"]
+    status: Literal["SUPPORTED", "CONFLICT", "UNRESOLVED", "UNAPPROVED"]
+    ruleId: Literal["UDY-01", "UDY-02", "UDY-03", "UDY-04", "UDY-05"]
+    start: int
+    end: int
+    span: str
+    relation: Literal["consistent", "contradicts", "unknown"]
+    expected: dict
+    modelLabel: str | None
+
+
+class Step(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    actionId: Literal["PORTAL", "HELP"]
+    start: int
+    end: int
+    span: str
+    requiresInternetCondition: bool = False
+
+
 FACTS = {rule["ruleId"]: rule["fact"] for rule in RULES}
 FREE = "Udyam registration is free."
 PAPER = "No document uploads are required."
@@ -55,7 +94,7 @@ KNOWN = [
     (
         "PORTAL",
         "05",
-        r"(?:first,? )?(?:visit|use|open|go to|start (?:at|on)|access|navigate to) (?:the )?(?:official (?:udyam |udyam registration )?|udyam (?:registration )?)(?:portal|website|site)(?: to (?:begin|start|register|start registration))?",
+        r"(?:first,? )?(?:visit|use|open|go to|start (?:at|on)|access|navigate to) (?:the )?(?:official (?:udyam |udyam registration )|udyam (?:registration )?)(?:portal|website|site)(?: to (?:begin|start|register|start registration))?",
     ),
     ("HELP", "04", re.escape(HELP[:-1])),
 ]
@@ -74,9 +113,50 @@ KNOWN.extend(
         ),
     ]
 )
+PORTAL_NAME = r"(?:the )?(?:official )?udyam (?:registration )?(?:portal|website|site)"
+GO = r"(?:open|visit|use|go to|head to|navigate to|access|start (?:on|at|by visiting))"
+KNOWN.extend(
+    [
+        (
+            "PORTAL",
+            "05",
+            rf"(?:(?:first|to (?:begin|start)(?: (?:udyam )?registration)?),? |(?:you (?:can|should) )?){GO} {PORTAL_NAME}(?: (?:for (?:registration instructions|detailed information and registration process)|to (?:get started|begin|start)(?: (?:your )?registration)?))?",
+        ),
+        (
+            "PORTAL",
+            "05",
+            rf"(?:the (?:official )?starting point (?:for udyam registration )?is {PORTAL_NAME}|{PORTAL_NAME} is (?:the )?(?:official )?(?:place to start|starting point))",
+        ),
+        (
+            "HELP",
+            "04",
+            r"(?:visit|go to) (?:a |the )?(?:confirmed |pre-confirmed )?(?:champions control room|district industries centre|district industries center|dic)(?: for (?:guidance|assistance|help))?",
+        ),
+        (
+            "FREE",
+            "01",
+            r"(?:no,? )?(?:udyam )?registration (?:itself )?(?:does not|doesn't) (?:have|require) (?:a |any )?(?:government |filing |registration )?(?:fee|charge)|(?:there is )?no (?:filing |government )?(?:charge|fee) (?:is )?(?:payable |required )?(?:to (?:file|register)|for (?:filing )?udyam registration)|(?:filing (?:for )?udyam registration|registering (?:on|with) udyam) is free(?: of charge)?",
+        ),
+        (
+            "NO_UPLOAD",
+            "02",
+            r"(?:no,? )?(?:you )?(?:do not|don't|will not|won't) (?:need|have) to upload (?:any )?(?:proof|documents?|evidence)(?: (?:for|during) (?:udyam )?registration)?|(?:proof|documents?) (?:need not|do not need to) be uploaded|no (?:documents?|proof)(?: or proof)? (?:are|is) required to be uploaded(?: for (?:udyam )?registration)?",
+        ),
+    ]
+)
 # Whole clauses only. A fee mentioned beside an unsupported instruction is not a proof.
 DOCUMENT = r"(?:pan(?: card)?|aadhaar(?: card)?|gstin|(?:business|address|identity|bank) proof|bank (?:statement|account details)|certificates?)"
 CONFLICTS = [
+    (
+        "PAY",
+        "01",
+        r"(?:the )?government charges (?:a |an )?(?:registration |filing )?(?:fee|charge) for (?:a |the )?(?:first )?udyam registration|(?:the )?(?:government |registration |filing )?fee for (?:a |the )?(?:first )?udyam registration is (?:₹|inr |rs\.? )?[1-9]\d*(?: rupees)?",
+    ),
+    (
+        "UPLOAD",
+        "02",
+        rf"(?:you (?:must|need to|have to) )?upload (?:the |your )?(?:documents?|proof|certificates?) (?:to|on|through) {PORTAL_NAME}",
+    ),
     (
         "UPLOAD",
         "02",
@@ -106,21 +186,46 @@ def segments(raw):
         s = match.group().strip()
         if s:
             base = match.start() + match.group().index(s)
+            if (
+                re.fullmatch(r"\d{1,2}\.", s)
+                and (base == 0 or raw[base - 1] == "\n")
+                and raw[base + len(s) :].startswith(" ")
+            ):
+                continue
+            independent = re.fullmatch(
+                r"((?:no, )?you (?:do not|don't) (?:need|have) to pay (?:a |any )?(?:registration )?fee),? and (you (?:do not|don't) (?:need|have) to upload .+)",
+                s,
+                re.IGNORECASE,
+            )
+            if independent:
+                for index in (1, 2):
+                    yield base + independent.start(index), independent[index]
+                continue
+            if re.search(
+                r"\b(?:unless|if|never|avoid|don't|not|might|may|without|except)\b",
+                re.split(r", (?:but|however|yet) ", s, flags=re.IGNORECASE)[0],
+                re.IGNORECASE,
+            ):
+                yield base, s
+                continue
             contrast = re.search(r", (?:but|however|yet) ", s, re.IGNORECASE)
             if contrast:
                 yield base, s[: contrast.start()]
                 yield base + contrast.end(), s[contrast.end() :]
                 continue
-            split = re.search(
-                r"\s+(?:and|but) (?=(?:upload|pay|visit|open|send)\b)", s, re.IGNORECASE
+            compound = re.split(
+                r",? (?:and|but) (?=(?:no (?:document|proof)|(?:you )?(?:do not|must|need to|have to)|registration is|(?:the )?udyam registration is|visit|open|use|upload|pay|send)\b)",
+                s,
+                flags=re.IGNORECASE,
             )
-            if split and not re.search(
-                r"\b(?:not|never|don't|unless|if|avoid|may)\b", s, re.IGNORECASE
-            ):
-                yield base, s[: split.start()]
-                yield base + split.end(), s[split.end() :]
-            else:
-                yield base, s
+            if len(compound) > 1:
+                cursor = 0
+                for part in compound:
+                    start = s.index(part, cursor)
+                    yield base + start, part
+                    cursor = start + len(part)
+                continue
+            yield base, s
 
 
 def compile_text(raw, ledger=None):
@@ -142,7 +247,7 @@ def compile_text(raw, ledger=None):
         def add(code, n, status, phrase=span, *, offset=offset, span=span, label=label):
             start = offset + span.index(phrase)
             rule = "UDY-" + n
-            found.append(
+            candidate = Candidate.model_validate(
                 {
                     "ruleId": rule,
                     "span": phrase,
@@ -162,7 +267,42 @@ def compile_text(raw, ledger=None):
                 }
             )
 
+            assert raw[candidate.start : candidate.end] == candidate.span
+            found.append(
+                {
+                    **candidate.model_dump(),
+                    "ruleVersion": RULE_VERSION,
+                    "sourceIds": sorted(
+                        {
+                            c["sourceId"]
+                            for r in RULES
+                            if r["ruleId"] == rule
+                            for c in r["citations"]
+                        }
+                    ),
+                }
+            )
+
         value = span.rstrip(".;!").strip()
+        conditional = re.fullmatch(
+            r"if (?:you have (?:an )?internet (?:connection|access)|you are online|internet (?:access )?is available), (.+)",
+            value,
+            re.IGNORECASE,
+        )
+        if conditional and re.fullmatch(
+            rf"{GO} {PORTAL_NAME}", conditional[1], re.IGNORECASE
+        ):
+            add("PORTAL", "05", "SUPPORTED")
+            steps.append(
+                Step(
+                    actionId="PORTAL",
+                    span=span,
+                    start=offset,
+                    end=offset + len(span),
+                    requiresInternetCondition=True,
+                ).model_dump()
+            )
+            continue
         bad = False
         for m in LINK.finditer(value):
             link = m.group().rstrip(".,);")
@@ -182,15 +322,31 @@ def compile_text(raw, ledger=None):
             add("FREE", "01", "SUPPORTED")
             add("NO_UPLOAD", "02", "SUPPORTED")
             continue
-        if value in URLS.values() or value + "/" in URLS.values():
+        linked = re.fullmatch(
+            rf"{GO}(?: {PORTAL_NAME})?(?: at|:)? (https://\S+)", value, re.IGNORECASE
+        )
+        if value in (URLS["home"], URLS["home"][:-1]) or (
+            linked and linked[1] in (URLS["home"], URLS["home"][:-1])
+        ):
             add("PORTAL", "05", "SUPPORTED")
-            steps.append({"actionId": "PORTAL", "span": span, "start": offset})
+            steps.append(
+                Step(
+                    actionId="PORTAL", span=span, start=offset, end=offset + len(span)
+                ).model_dump()
+            )
             continue
         for code, n, pattern in KNOWN:
             if re.fullmatch(pattern, value, re.IGNORECASE):
                 add(code, n, "SUPPORTED")
                 if code in ("PORTAL", "HELP"):
-                    steps.append({"actionId": code, "span": span, "start": offset})
+                    steps.append(
+                        Step(
+                            actionId=code,
+                            span=span,
+                            start=offset,
+                            end=offset + len(span),
+                        ).model_dump()
+                    )
                 break
         else:
             conflict = False
@@ -219,6 +375,14 @@ def compile_text(raw, ledger=None):
                 if re.fullmatch(pattern, value, re.IGNORECASE):
                     add(code, n, "CONFLICT")
                     conflict = True
+            if not conflict and re.search(
+                r"\b(?:ministry|meity)\b", value, re.IGNORECASE
+            ):
+                add("DESTINATION", "05", "UNRESOLVED")
+                issues.append(
+                    "A ministry name is not a verified registration destination or a confirmed help channel."
+                )
+                continue
             if not conflict:
                 issues.append(
                     "We could not verify all instructions in the reply. Follow only the supported guidance here."
@@ -236,6 +400,11 @@ def compile_text(raw, ledger=None):
         issues.append("No verifiable claims.")
     return {
         "compilerVersion": VERSION,
+        "extraction": "validated"
+        if labels
+        else "unavailable"
+        if ledger is not None
+        else "deterministic",
         "spans": [
             {
                 "start": i,

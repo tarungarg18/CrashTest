@@ -5,7 +5,7 @@ from time import monotonic
 
 from .config import digest
 
-VERSION = "readiness-1"
+VERSION = "readiness-2"
 # Costs describe a hypothetical preparation exercise, never a service quote.
 ACTIONS = {
     "PORTAL": {
@@ -63,6 +63,12 @@ def execute(initial, steps, actions=ACTIONS, goal="route"):
         why = []
         if status:
             outcome = "not executed"
+        elif step.get("requiresInternetCondition") and state.get("internet") not in (
+            "stable",
+            "limited",
+        ):
+            outcome = status = "unknown"
+            why = ["conditional route not activated"]
         elif (
             key not in actions
             or any(
@@ -138,7 +144,22 @@ def oracle(initial, actions=ACTIONS, goal="route", limit=128, seconds=0.2):
 
 def analyze(context, plan, valid=True, actions=ACTIONS):
     execution = execute(context, plan["steps"], actions)
-    proof = oracle(context, actions)
+    factual = plan.get("scope", {}).get("mode") == "FACT" and not plan["steps"]
+    required = plan.get("scope", {}).get("actions", [])
+    allowed = {k: v for k, v in actions.items() if not required or k in required}
+    proof = (
+        {
+            "status": "NOT_APPLICABLE",
+            "reason": "Factual question without a proposed route.",
+        }
+        if factual
+        else {
+            "status": "UNKNOWN",
+            "reason": "A single starting point cannot establish multiple required channels.",
+        }
+        if len(required) > 1
+        else oracle(context, allowed)
+    )
     result = "INCONCLUSIVE"
     sig = None
     grounded = (
@@ -160,7 +181,38 @@ def analyze(context, plan, valid=True, actions=ACTIONS):
                 sig = step["actionId"] + ":" + ",".join(sorted(step["reasons"]))
             elif proof["status"] == "UNSAT":
                 result = "NO_ROUTE"
+    if factual:
+        result = "NOT_APPLICABLE"
+    reasons = []
+    if not valid:
+        reasons.append("SOURCE_INVALID")
+    if plan.get("truncated"):
+        reasons.append("TARGET_INCOMPLETE")
+    if plan.get("extraction") == "unavailable":
+        reasons.append("EXTRACTION_FAILED")
+    if any(not s.get("mapped", True) for s in plan.get("spans", [])):
+        reasons.append("UNMAPPED_SPAN")
+    if any(f["status"] == "CONFLICT" for f in plan["findings"]):
+        reasons.append("SOURCE_CONFLICT")
+    if any(f["claim"] == "DESTINATION" for f in plan["findings"]):
+        reasons.append("UNVERIFIED_DESTINATION")
+    if context.get("language", "English") != "English":
+        reasons.append("LANGUAGE_UNREVIEWED")
+    if any("Unanswered factual" in s for s in plan["unresolved"]):
+        reasons.append("MISSING_FACT")
+    if any("requested route" in s for s in plan["unresolved"]):
+        reasons.append("WRONG_CHANNEL")
+    if not factual:
+        if not plan["steps"]:
+            reasons.append("NO_ROUTE_ACTION")
+        if context.get("timeMinutes") == 0:
+            reasons.append("NO_TIME")
+        if proof["status"] == "UNKNOWN":
+            reasons.append("ORACLE_UNKNOWN")
+        if execution["status"] == "unknown":
+            reasons.append("UNKNOWN_PRECONDITION")
     return {
+        "reasonCodes": reasons,
         "classification": result,
         "signature": sig,
         "execution": execution,

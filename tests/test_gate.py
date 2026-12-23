@@ -187,8 +187,11 @@ def test_pending_translation(rows, language):
 
 
 def test_revision_failure(rows, monkeypatch):
+    attempts = []
+
     def extract(parts, log):
-        if len(parts) > 2:
+        attempts.append(parts)
+        if len(attempts) > 1:
             raise ValueError
         return ["FREE"] * len(parts)
 
