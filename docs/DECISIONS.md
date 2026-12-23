@@ -36,3 +36,9 @@ Record measured provider spend only when every call has a cost. Separate populat
 ## Release evidence
 
 Keep original traces byte-stable. Diagnostic rechecks receive a separate origin and new IDs. Publishing synthetic benchmark artifacts does not establish independent annotation. The held split is hash-sealed for reproducibility and publicly readable. Approval to run two small cloud checks does not authorize an unrestricted campaign. Keep local Qwen as the startup default.
+
+## Reliability audit
+
+Treat a factual question and an executable route as separate verification objectives. Preserve route checks on unsolicited actions. Restrict oracle witnesses to requested channels and keep checked fallback routes separate from original executions. A missing route is not a blocked step. Only explicit, fully mapped conflicts may trigger automatic repair. Never reuse an incomplete target as a completed generation.
+
+The historical comparison runs both deterministic compilers against the same recorded target, finish status and observation clock. The live cloud protocol was frozen before inference. Post-run parsing changes are development rechecks only. See docs/RELIABILITY.md and evidence/reliability. Preserve the original files and do not pool reviewed examples with future unseen studies.

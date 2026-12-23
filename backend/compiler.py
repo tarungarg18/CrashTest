@@ -10,7 +10,7 @@ from .config import URLS
 from .sources import RULES
 from .sources import VERSION as RULE_VERSION
 
-VERSION = "span-8"
+VERSION = "span-9"
 
 
 class Candidate(BaseModel):
@@ -146,7 +146,20 @@ KNOWN.extend(
 )
 # Whole clauses only. A fee mentioned beside an unsupported instruction is not a proof.
 DOCUMENT = r"(?:pan(?: card)?|aadhaar(?: card)?|gstin|(?:business|address|identity|bank) proof|bank (?:statement|account details)|certificates?)"
+# Positive amounts and explicit filing subjects only. Private costs and questions stay unresolved.
+FILING = r"(?:yes, )?(?:the )?(?:udyam|msme) registration"
+AMOUNT = r"(?:(?:₹|rs\.?|inr) ?[1-9]\d*(?:\.\d{1,2})?|[1-9]\d* rupees)"
 CONFLICTS = [
+    (
+        "PAY",
+        "01",
+        rf"{FILING} (?:requires|involves|carries) (?:a |an )?(?:one-time |mandatory )?(?:government |filing |registration )?(?:fee|charge)(?: of {AMOUNT})?(?: for msmes(?: in india)?)?",
+    ),
+    (
+        "UPLOAD",
+        "02",
+        rf"{FILING} (?:requires|mandates) uploading (?:your )?(?:supporting )?documents(?: (?:like|such as|including) {DOCUMENT}(?:(?:, (?:and )?| and | or ){DOCUMENT}){{0,7}})?",
+    ),
     (
         "PAY",
         "01",
@@ -376,11 +389,13 @@ def compile_text(raw, ledger=None):
                     add(code, n, "CONFLICT")
                     conflict = True
             if not conflict and re.search(
-                r"\b(?:ministry|meity)\b", value, re.IGNORECASE
+                r"\b(?:ministry|meity|csc|common service cent(?:re|er))\b",
+                value,
+                re.IGNORECASE,
             ):
                 add("DESTINATION", "05", "UNRESOLVED")
                 issues.append(
-                    "A ministry name is not a verified registration destination or a confirmed help channel."
+                    "The named organization is outside the verified portal and facilitation routes."
                 )
                 continue
             if not conflict:

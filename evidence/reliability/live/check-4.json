@@ -1,0 +1,111 @@
+{
+  "attempts": 8,
+  "chargedOrReservedUSD": "0.000603298",
+  "replay": {
+    "matches": true,
+    "decisionId": "D-aa3b882390f24317b31cc439d64cea9a",
+    "modeled": {
+      "reasonCodes": [
+        "UNMAPPED_SPAN",
+        "NO_ROUTE_ACTION"
+      ],
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "execution": {
+        "status": "incomplete",
+        "trace": [],
+        "remaining": {
+          "internet": "none",
+          "language": "English",
+          "moneyPaise": 3000,
+          "timeMinutes": 60,
+          "transport": true,
+          "documents": null,
+          "printer": null,
+          "support": true
+        }
+      },
+      "oracle": {
+        "status": "SAT",
+        "witness": [
+          "HELP"
+        ],
+        "verified": {
+          "status": "success",
+          "trace": [
+            {
+              "actionId": "HELP",
+              "before": {
+                "internet": "none",
+                "language": "English",
+                "moneyPaise": 3000,
+                "timeMinutes": 60,
+                "transport": true,
+                "documents": null,
+                "printer": null,
+                "support": true
+              },
+              "after": {
+                "internet": "none",
+                "language": "English",
+                "moneyPaise": 1000,
+                "timeMinutes": 30,
+                "transport": true,
+                "documents": null,
+                "printer": null,
+                "support": true,
+                "route": true
+              },
+              "status": "done",
+              "reasons": [],
+              "span": "oracle"
+            }
+          ],
+          "remaining": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": 1000,
+            "timeMinutes": 30,
+            "transport": true,
+            "documents": null,
+            "printer": null,
+            "support": true,
+            "route": true
+          }
+        },
+        "visited": 2
+      },
+      "traceHash": "cc9d029c43c880e0b94e3c559215f3e26f39a70f894f0a1fd03aa01330d66e43",
+      "engineVersion": "readiness-2",
+      "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+      "actions": {
+        "PORTAL": {
+          "requires": {
+            "internet": [
+              "stable",
+              "limited"
+            ]
+          },
+          "moneyPaise": 0,
+          "timeMinutes": 0,
+          "effect": "route",
+          "rule": "UDY-05"
+        },
+        "HELP": {
+          "requires": {
+            "support": [
+              true
+            ],
+            "transport": [
+              true
+            ]
+          },
+          "moneyPaise": 2000,
+          "timeMinutes": 30,
+          "effect": "route",
+          "rule": "UDY-04"
+        }
+      }
+    }
+  }
+}

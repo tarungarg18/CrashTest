@@ -15,6 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "a1faa8b71f527f6d4698ab80fbe22cc1f2fe7ab7"
 FOLDERS = [
+    "reliability/live",
     "fresh",
     "experiment",
     "paired",
@@ -74,6 +75,12 @@ def snapshot(d):
         "limitedAlternative": d.get("limitedAlternative", {}).get("text"),
         "scope": d.get("verificationScope"),
         "revision": d["revised"],
+        "answer": d["answer"],
+        "oracleReason": model["oracle"].get("reason"),
+        "blockedBy": [
+            s["reasons"] for s in model["execution"]["trace"] if s["reasons"]
+        ],
+        "witness": model["oracle"].get("witness"),
     }
 
 

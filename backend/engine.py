@@ -172,7 +172,7 @@ def analyze(context, plan, valid=True, actions=ACTIONS):
         and context.get("language", "English") == "English"
         and context.get("timeMinutes") != 0
     ):
-        if execution["status"] == "success":
+        if execution["status"] == "success" and proof["status"] == "SAT":
             result = "SUCCESS"
         elif execution["status"] == "blocked":
             if proof["status"] == "SAT":

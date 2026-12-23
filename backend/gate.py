@@ -224,16 +224,18 @@ def decide(
             )
             unknown.append("Evidence expired during verification.")
         if not result["answer"]:
-            result.update(
-                verdict="REVIEW",
-                answer=(
-                    "Check the current official instructions before acting."
-                    if valid and result["revised"]
-                    else cmp.FREE + " " + cmp.PAPER + " " + cmp.DOCS
-                    if valid
-                    else "Open the official portal to review current requirements. We could not verify the procedure."
-                ),
-            )
+            limited = "Open the official portal to review current requirements. We could not verify the procedure."
+            if valid:
+                limited = f"{cmp.FREE} {cmp.PAPER} {cmp.DOCS}"
+                if plan["scope"]["mode"] == "FACT":
+                    limited = " ".join(
+                        text
+                        for rule, text in [("UDY-01", cmp.FREE), ("UDY-02", cmp.PAPER)]
+                        if rule in plan["scope"]["required"]
+                    )
+                if result["revised"]:
+                    limited = "Check the current official instructions before acting."
+            result.update(verdict="REVIEW", answer=limited)
         if (
             valid
             and result["verdict"] == "REVIEW"

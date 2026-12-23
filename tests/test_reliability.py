@@ -240,3 +240,57 @@ def test_truncated_reuse(check):
         replay["verdict"] == d["verdict"] == "REVIEW"
         and "TARGET_INCOMPLETE" in replay["modeled"]["reasonCodes"]
     )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Udyam registration requires a government fee of INR 300.",
+        "MSME registration mandates uploading supporting documents.",
+    ],
+)
+def test_filing_requirement_and_unknown_tail(check, text):
+    q = "Must I upload documents?" if "uploading" in text else "Is registration free?"
+    d = check(q, text)
+    assert d["verdict"] == "REPAIRED"
+    finding = d["findings"][0]
+    assert finding["evidenceCurrent"] and finding["observations"][0]["sectionHash"]
+    assert check(q, text + " This guarantees approval.")["verdict"] == "REVIEW"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Udyam registration does not require uploading documents.",
+        "If requested, Udyam registration requires a government fee of INR 300.",
+        "A consultant charges a fee of INR 300.",
+        "Udyam registration requires a government fee of INR 0.",
+        "Does Udyam registration require a government fee of INR 300?",
+    ],
+)
+def test_no_false_conflict(text):
+    assert not any(
+        f["status"] == "CONFLICT" for f in compiler.compile_text(text)["findings"]
+    )
+
+
+def test_recorded_openrouter_development_regression(check):
+    import json
+
+    root = config.ROOT / "evidence/reliability/live"
+    ids = json.loads((root / "manifest.json").read_text(encoding="utf8"))["ids"]
+    assert len(ids) == 4
+    for key, expected in zip(
+        ids, ["PAY", "UPLOAD", "DESTINATION", "DESTINATION"], strict=True
+    ):
+        archived = json.loads((root / (key + ".json")).read_text(encoding="utf8"))
+        d = check(archived["question"], archived["original"], **archived["context"])
+        assert d["verdict"] == "REVIEW" and d["unknowns"]
+        assert d["findings"][0]["claim"] == expected
+        if expected == "DESTINATION":
+            assert (
+                not d["compiled"]["steps"]
+                and d["limitedAlternative"]["modeled"]["classification"] == "SUCCESS"
+            )
+        else:
+            assert d["findings"][0]["status"] == "CONFLICT" and not d["revised"]

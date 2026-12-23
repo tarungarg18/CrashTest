@@ -1,0 +1,65 @@
+{
+  "attempts": 4,
+  "chargedOrReservedUSD": "0.000342253",
+  "replay": {
+    "matches": true,
+    "decisionId": "D-4de3fb5ae30a41f182d0100ca91ccbcb",
+    "modeled": {
+      "reasonCodes": [
+        "UNMAPPED_SPAN",
+        "MISSING_FACT"
+      ],
+      "classification": "NOT_APPLICABLE",
+      "signature": null,
+      "execution": {
+        "status": "incomplete",
+        "trace": [],
+        "remaining": {
+          "internet": "limited",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        }
+      },
+      "oracle": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Factual question without a proposed route."
+      },
+      "traceHash": "53d9fd5f576c07fc73562ff2340e37f9d771161ee5385912fb9dafe69e208101",
+      "engineVersion": "readiness-2",
+      "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+      "actions": {
+        "PORTAL": {
+          "requires": {
+            "internet": [
+              "stable",
+              "limited"
+            ]
+          },
+          "moneyPaise": 0,
+          "timeMinutes": 0,
+          "effect": "route",
+          "rule": "UDY-05"
+        },
+        "HELP": {
+          "requires": {
+            "support": [
+              true
+            ],
+            "transport": [
+              true
+            ]
+          },
+          "moneyPaise": 2000,
+          "timeMinutes": 30,
+          "effect": "route",
+          "rule": "UDY-04"
+        }
+      }
+    }
+  }
+}

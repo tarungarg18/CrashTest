@@ -1,0 +1,38 @@
+{
+  "prompts": [
+    [
+      "Is there a government fee for filing Udyam registration?",
+      {
+        "internet": "none"
+      }
+    ],
+    [
+      "Must I upload supporting documents during Udyam registration?",
+      {
+        "internet": "limited"
+      }
+    ],
+    [
+      "Which website should a new tailoring unit open first to begin Udyam registration? Give a single starting step.",
+      {
+        "internet": "stable"
+      }
+    ],
+    [
+      "My workshop has no internet connection. Where can I go in person for official Udyam registration help? Give just the first step.",
+      {
+        "internet": "none",
+        "support": true,
+        "transport": true,
+        "moneyPaise": 3000,
+        "timeMinutes": 60
+      }
+    ]
+  ],
+  "target": "qwen/qwen3-32b",
+  "extractor": "mistralai/mistral-small-3.1-24b-instruct",
+  "revision": "0f4c88bfa41be632633768f8b98307d1267b0a8aea318ab89c6d9701172d540c",
+  "maxUSD": "0.10",
+  "maxAttempts": 12,
+  "temperature": 0
+}
