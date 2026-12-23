@@ -322,6 +322,7 @@ export function Wizard() {
                   .filter(
                     (d: Row) =>
                       ["live_app", "live_lab"].includes(d.origin) &&
+                      d.compatible &&
                       d.verdict !== "ERROR",
                   )
                   .map((d: Row) => [
@@ -961,6 +962,10 @@ function Benchmark({ r, s, runs }: { r: Row; s: Row; runs: Row[] }) {
     return pretty([
       x.model,
       x.ruleVersion,
+      x.appRevision,
+      x.extractor,
+      x.adapter,
+      x.compilerVersion,
       rest,
       x.linkChecks?.map((l: Row) => l.sectionHash),
     ]);
@@ -1027,6 +1032,11 @@ function Benchmark({ r, s, runs }: { r: Row; s: Row; runs: Row[] }) {
           <Bar key={k} name={k} n={c[0]} total={c[1]} />
         ))}
         <h3>Discovery efficiency</h3>
+        <p>
+          {r.attempts} provider attempts · Reported cost{" "}
+          {r.attempts && r.unpricedCalls === 0 ? "$" + r.reportedUSD : "N/A"} ·{" "}
+          {r.adapter || "Legacy run"}
+        </p>
         {matched ? (
           <Table
             headers={["Method", "Attempts", "Profiles", "Distinct signatures"]}
@@ -1092,7 +1102,7 @@ export function Overview({ section }: { section: string }) {
   const groups = metrics.data.groups,
     runs = metrics.data.runs;
   const g =
-    groups.find((v: Row) => v.origin === group) ||
+    groups.find((v: Row) => v.cohort === group) ||
     groups.find((v: Row) => v.origin === "live_app") ||
     groups[0];
   const lab = section === "runs";
@@ -1119,8 +1129,8 @@ export function Overview({ section }: { section: string }) {
           <section className="panel">
             <Select
               name="Decision population"
-              choices={groups.map((o: Row) => o.origin)}
-              value={g.origin}
+              choices={groups.map((o: Row) => o.cohort)}
+              value={g.cohort}
               change={(v) => {
                 pick(v);
                 select("");
@@ -1196,7 +1206,7 @@ export function Overview({ section }: { section: string }) {
             {history.data
               .filter(
                 (d: Row) =>
-                  d.origin === g.origin && (!filter || d.verdict === filter),
+                  d.cohort === g.cohort && (!filter || d.verdict === filter),
               )
               .map((d: Row) => (
                 <tr key={d.decisionId}>

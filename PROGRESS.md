@@ -37,3 +37,6 @@ Authenticated OpenRouter after explicit user request. Two Qwen3-32B replies with
 
 ## V3 accessible citizen and investigation views
 Production build passed. Chrome 8/8 passed in 53.9 seconds after correcting structured fact rendering and selecting filters by accessible role. Tests include real Qwen calls, Hindi, keyboard, axe smoke, downloads and trace replay.
+
+## V3 evaluation design and scoring
+120 authored inputs sealed by scenario family. Blind queue and pending report under evidence/v3/review. No human labels or full run. Clean Python sync passed 81 tests including provisional language, contrast, combined statement, unresolved annotations and adjudication. Curl external result and retry matched byte for byte.

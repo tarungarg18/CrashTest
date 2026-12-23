@@ -29,3 +29,6 @@ Cloud target output raised to 768 tokens after a truncated probe. Span-6 separat
 
 ## V3 accessible citizen and investigation views
 Keep specialist detail collapsed. Unknown connectivity is the citizen default. Translation is partial and requires independent review. Retain original-versus-delivered evidence, filter by run population and display N/A for absent denominators.
+
+## V3 evaluation design and scoring
+Record measured provider spend only when every call has a cost. Separate populations by origin, model, extractor, language, rule set and code revision. Cases with no human resolution stay pending. Span-7 supports the combined fee and proof sentence from a local development run. Reject reuse across compiler versions.

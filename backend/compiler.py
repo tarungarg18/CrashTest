@@ -6,7 +6,7 @@ from . import provider
 from .config import URLS
 from .sources import RULES
 
-VERSION = "span-6"
+VERSION = "span-7"
 FACTS = {rule["ruleId"]: rule["fact"] for rule in RULES}
 FREE = "Udyam registration is free."
 PAPER = "No document uploads are required."
@@ -175,7 +175,7 @@ def compile_text(raw, ledger=None):
         if bad:
             continue
         if re.fullmatch(
-            r"(?:no,? )?(?:you )?(?:do not|don't) need to pay (?:a |any )?(?:registration )?fees? or upload (?:proof|documents|evidence)",
+            r"(?:no,? )?(?:you )?(?:do not|don't) need to pay (?:a |any )?(?:registration )?fees? or upload (?:proof|documents|evidence)(?: for (?:udyam )?registration)?",
             value,
             re.IGNORECASE,
         ):

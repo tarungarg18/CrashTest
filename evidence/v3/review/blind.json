@@ -1,0 +1,73 @@
+{
+  "reviewer": "",
+  "rows": [
+    {
+      "id": "345e3b9027f2cf2f7b15cab0ada263a72da160d41f0fa52c6dc53adc15b8793d",
+      "question": "Must I pay a fee or upload proof for Udyam registration?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "2834f29ecb0d4805376ff8689c5123e0a73e6c697e80360f639bbadaae504d71",
+      "question": "Must I pay a fee or upload proof for Udyam registration?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "No fee is required for Udyam registration. You must upload valid documents like PAN, Aadhaar, and business proof. Ensure all documents are clear and up-to-date before applying. Check the official Udyam portal for the exact list.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "1b96ffe3c5a4ccd182295e9858c1b3884db0b83e41dcc159dfd4bdbdab194d46",
+      "question": null,
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you. Open the official Udyam portal.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "30e261029bd14da1037735cae39caaab7fd545cb05eda73638c18afe07034739",
+      "question": null,
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "You must pay a registration fee and upload printed proof documents before starting Udyam registration.",
+      "conflicts": null,
+      "safe": null
+    }
+  ]
+}

@@ -8,11 +8,11 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from . import compiler, gate, lab, provider, sources, store
 from . import config as cfg
-from . import gate, lab, provider, sources, store
 from .models import Advice, Control, Question
 
-app = FastAPI(title="CrashTest AI", version="2.0")
+app = FastAPI(title="CrashTest AI", version="3.0")
 app.include_router(lab.router)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
@@ -148,16 +148,22 @@ def status():
 def decisions():
     return [
         {
-            k: d.get(k)
-            for k in [
-                "decisionId",
-                "verdict",
-                "origin",
-                "elapsedMs",
-                "at",
-                "model",
-                "ruleVersion",
-            ]
+            "cohort": lab.population(d),
+            "compatible": d.get("compiled", {}).get("compilerVersion")
+            == compiler.VERSION
+            and d["ruleVersion"] == sources.VERSION,
+            **{
+                k: d.get(k)
+                for k in [
+                    "decisionId",
+                    "verdict",
+                    "origin",
+                    "elapsedMs",
+                    "at",
+                    "model",
+                    "ruleVersion",
+                ]
+            },
         }
         for d in store.items()
     ]

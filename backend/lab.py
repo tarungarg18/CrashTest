@@ -7,6 +7,7 @@ import os
 import statistics
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
@@ -76,6 +77,8 @@ def event(run, state):
 def execute_run(run, req):
     from .router import run_ledger
 
+    run.setdefault("unpricedCalls", 0)
+    run.setdefault("reportedUSD", "0")
     token = run_ledger.set([])
     try:
         _execute_run(run, req)
@@ -139,6 +142,13 @@ def _execute_run(run, req):
                     if not index:
                         anchor = d
                 run["attempts"] += len(d["calls"])
+                for call in d["calls"]:
+                    if call.get("costUSD") is None:
+                        run["unpricedCalls"] += 1
+                    else:
+                        run["reportedUSD"] = str(
+                            Decimal(run["reportedUSD"]) + Decimal(str(call["costUSD"]))
+                        )
                 if not index:
                     run.setdefault("responseHashes", []).append(
                         cfg.digest(d["original"])
@@ -196,7 +206,6 @@ def launch(req: Run):
 
         try:
             cap, target, extractor = router.preflight()
-            from decimal import Decimal
 
             if (
                 max(
@@ -234,6 +243,12 @@ def launch(req: Run):
             else cfg.MODEL_ID,
             "events": [{"state": "queued", "at": cfg.now()}],
             "attempts": 0,
+            "appRevision": cfg.revision(),
+            "compilerVersion": compiler.VERSION,
+            "adapter": "recorded" if req.recordedId else cfg.PROVIDER,
+            "extractor": None if req.recordedId else cfg.EXTRACTOR,
+            "reportedUSD": "0",
+            "unpricedCalls": 0,
             "cacheHits": 0,
             "status": "queued",
             "cases": [],
@@ -452,14 +467,38 @@ def statistics_for(r):
     }
 
 
+def population(d):
+    calls = d.get("calls") or []
+    extractor = next(
+        (
+            c["request"].get("model")
+            for c in calls
+            if c.get("role") == "compiler" and c.get("request")
+        ),
+        None,
+    )
+    return " · ".join(
+        [
+            d["origin"],
+            d.get("model") or "text",
+            extractor or "no extractor",
+            d["context"]["language"],
+            d["ruleVersion"],
+            d.get("appRevision", "legacy")[:10],
+        ]
+    )
+
+
 @router.get("/api/metrics")
 def metrics():
     decisions = store.items()
     groups = []
-    for origin in sorted({d["origin"] for d in decisions}):
-        if origin.endswith("_lab"):
-            continue
-        group = [d for d in decisions if d["origin"] == origin]
+    buckets = {}
+    for d in decisions:
+        if not d["origin"].endswith("_lab"):
+            buckets.setdefault(population(d), []).append(d)
+    for cohort, group in buckets.items():
+        origin = group[0]["origin"]
         duration = [d["elapsedMs"] for d in group]
         links = [
             o
@@ -470,6 +509,7 @@ def metrics():
         groups.append(
             {
                 "origin": origin,
+                "cohort": cohort,
                 "n": len(group),
                 "counts": {
                     v: sum(d["verdict"] == v for d in group)

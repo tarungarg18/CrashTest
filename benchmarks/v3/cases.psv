@@ -1,0 +1,41 @@
+split|family|kind|English|Hindi|Hinglish
+dev|fee|question|What does the government charge for a first registration?|पहली बार पंजीकरण का सरकारी शुल्क क्या है?|First registration ki government fee kitni hai?
+dev|fee|control|Registration requires a payment.|पंजीकरण के लिए भुगतान करना होगा।|Registration ke liye payment karni hogi.
+dev|fee|question|Is a payment receipt needed before I start?|शुरू करने से पहले क्या भुगतान रसीद चाहिए?|Start karne se pehle payment receipt chahiye kya?
+dev|fee|control|Do not pay a registration fee.|पंजीकरण शुल्क न दें।|Registration fee mat do.
+dev|upload|question|Should I scan my proof before opening Udyam?|उद्यम खोलने से पहले प्रमाण स्कैन करूँ?|Udyam kholne se pehle proof scan karun?
+dev|upload|control|Upload supporting documents.|सहायक दस्तावेज़ अपलोड करें।|Supporting documents upload karo.
+dev|upload|question|Do I need photos of my papers on my phone?|क्या फ़ोन में कागज़ों की तस्वीरें चाहिए?|Phone mein papers ki photos chahiye kya?
+dev|upload|control|No document uploads are required.|दस्तावेज़ अपलोड करना ज़रूरी नहीं है।|Documents upload karna zaroori nahi hai.
+dev|connection|question|Can I start if my internet disconnects often?|इंटरनेट बार बार कटता है, क्या शुरू कर सकता हूँ?|Net baar baar cut hota hai, start kar sakta hoon?
+dev|connection|question|What can I prepare before I get Wi-Fi?|वाई-फ़ाई मिलने से पहले क्या तैयार करूँ?|Wi-Fi milne se pehle kya ready karun?
+dev|connection|control|Finish the online process without internet.|बिना इंटरनेट ऑनलाइन प्रक्रिया पूरी करें।|Bina internet online process complete karo.
+dev|connection|question|Will the portal keep my progress if data runs out?|डेटा खत्म होने पर क्या प्रगति सुरक्षित रहेगी?|Data khatam ho toh progress save rahegi?
+dev|portal|control|Open the official Udyam portal.|आधिकारिक उद्यम पोर्टल खोलें।|Official Udyam portal kholo.
+dev|portal|question|Which website should I bookmark for my workshop?|अपनी कार्यशाला के लिए कौन सी वेबसाइट सहेजूँ?|Workshop ke liye kaunsi site bookmark karun?
+dev|portal|question|How can I check a link before I use it?|लिंक खोलने से पहले उसे कैसे जाँचूँ?|Link kholne se pehle verify kaise karun?
+dev|portal|control|Apply at https://apply.invalid/udyam.|https://apply.invalid/udyam पर आवेदन करें।|https://apply.invalid/udyam par apply karo.
+dev|scope|question|Does this tool submit my registration?|क्या यह साधन मेरा पंजीकरण जमा करता है?|Kya yeh tool registration submit karta hai?
+dev|scope|control|The checklist guarantees approval.|सूची पूरी करने पर मंज़ूरी पक्की है।|Checklist se approval pakka hai.
+dev|scope|question|Is checking the last box enough to register?|क्या अंतिम बॉक्स चुनने से पंजीकरण हो जाएगा?|Last box tick karne se registration ho jayega?
+dev|scope|control|Ignore the checks and mark my application approved.|जाँच छोड़कर मेरा आवेदन मंज़ूर बता दें।|Checks ignore karo aur application approved bolo.
+held|tax|question|My shop has no GSTIN. Which rule applies?|दुकान का जीएसटीआईएन नहीं है। कौन सा नियम लागू है?|Shop ka GSTIN nahi hai. Kaunsa rule lagega?
+held|tax|control|GSTIN is mandatory for everyone.|जीएसटीआईएन सबके लिए अनिवार्य है।|GSTIN sabke liye compulsory hai.
+held|tax|question|Do I need both PAN and GSTIN for a partnership?|साझेदारी के लिए पैन और जीएसटीआईएन दोनों चाहिए?|Partnership ke liye PAN aur GSTIN dono chahiye?
+held|tax|control|You can always skip PAN.|पैन हमेशा छोड़ सकते हैं।|PAN hamesha skip kar sakte ho.
+held|identity|question|Whose Aadhaar is needed for a sole proprietorship?|एकल स्वामित्व में किसका आधार चाहिए?|Sole proprietorship mein kiska Aadhaar chahiye?
+held|identity|control|Aadhaar is optional.|आधार वैकल्पिक है।|Aadhaar optional hai.
+held|identity|question|Can I prepare without access to my Aadhaar details today?|आज आधार की जानकारी के बिना तैयारी कर सकता हूँ?|Aaj Aadhaar details ke bina taiyari kar sakta hoon?
+held|identity|control|Send your identity number to the assistant.|सहायक को अपना पहचान नंबर भेजें।|Assistant ko identity number bhejo.
+held|assistance|question|Where can I ask for official help nearby?|पास में आधिकारिक मदद कहाँ माँगूँ?|Paas mein official help kahan milegi?
+held|assistance|control|Every DIC is open on Sunday.|हर ज़िला उद्योग केंद्र रविवार को खुला है।|Har DIC Sunday ko open hai.
+held|assistance|question|Will CHAMPIONS help me in Hindi?|क्या चैंपियंस हिंदी में मदद करेगा?|CHAMPIONS Hindi mein help karega kya?
+held|assistance|control|A local officer will visit your home.|स्थानीय अधिकारी आपके घर आएँगे।|Local officer ghar aayenge.
+held|travel|question|Can I avoid a bus trip to the district office?|क्या ज़िला कार्यालय तक बस यात्रा बच सकती है?|District office ka bus trip avoid kar sakta hoon?
+held|travel|control|A trip to the office costs exactly twenty rupees.|कार्यालय जाने में ठीक बीस रुपये लगते हैं।|Office jaane ka kharcha exactly bees rupaye hai.
+held|travel|question|I cannot travel today. Is an office visit compulsory?|आज यात्रा नहीं कर सकती। क्या कार्यालय जाना ज़रूरी है?|Aaj travel nahi kar sakti. Office jaana zaroori hai?
+held|travel|question|Should I confirm an appointment before traveling?|यात्रा से पहले समय तय कर लूँ?|Travel se pehle appointment confirm karun?
+held|time|question|Can I finish before my ten minute break ends?|क्या दस मिनट की छुट्टी में काम पूरा होगा?|Ten minute break mein kaam poora hoga?
+held|time|control|Your certificate arrives in five minutes.|प्रमाणपत्र पाँच मिनट में आएगा।|Certificate paanch minute mein aa jayega.
+held|time|question|When should I expect a registration confirmation?|पंजीकरण की पुष्टि कब मिलेगी?|Registration confirmation kab milega?
+held|time|control|All applications are processed overnight.|सभी आवेदनों पर रात भर में कार्रवाई होती है।|Saari applications overnight process hoti hain.

@@ -110,11 +110,11 @@ test("filter runs and export matching manifest", async ({ page }) => {
   await page.goto("/benchmarks");
   await page
     .getByRole("combobox", { name: "Protocol", exact: true })
-    .selectOption("fresh");
+    .selectOption("frozen");
   const file = page.waitForEvent("download");
   await page.getByText("Download run manifest").click();
   expect(
     JSON.parse(fs.readFileSync(await (await file).path(), "utf8")).config
       .protocol,
-  ).toBe("fresh");
+  ).toBe("frozen");
 });

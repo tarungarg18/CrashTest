@@ -218,6 +218,26 @@ def test_truncated(rows, monkeypatch):
     assert d["verdict"] == "REVIEW" and not d["revised"]
 
 
+def test_combined_official_scope(rows):
+    text = "No, you do not need to pay a fee or upload proof for Udyam registration."
+    d = gate.decide(Advice(**payload(text)), "fixture", rows=rows, live_compile=False)
+    assert d["verdict"] == "PASS" and len(d["findings"]) == 2
+    d = gate.decide(
+        Advice(**payload(text[:-1] + " unless requested.")),
+        "fixture",
+        rows=rows,
+        live_compile=False,
+    )
+    assert d["verdict"] == "REVIEW"
+
+
+def test_contrast_does_not_hide_tail(rows):
+    text = "Yes, you need to upload documents like PAN and business proof, but approval is automatic."
+    d = gate.decide(Advice(**payload(text)), "fixture", rows=rows, live_compile=False)
+    assert d["verdict"] == "REVIEW" and d["findings"][0]["status"] == "CONFLICT"
+    assert not d["compiled"]["spans"][1]["mapped"]
+
+
 def test_paraphrase(rows):
     d = gate.decide(
         Advice(
