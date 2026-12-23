@@ -37,3 +37,27 @@ These profiles are dependent variations of one baseline. Small samples, a narrow
 | Random | 24 | 12 / 12 | 3,031 ms | 12,593 ms |
 
 The [blind review file](blind-review.json) contains one row per distinct reply with no annotations or model judgments. Do not interpret empty annotations as true negatives.
+
+## V3 measured changes and limits
+
+Baseline 1203b86 passed 53 backend tests, six browser tests and 141 historical trace checks. The release passed 81 backend tests, eight Chrome tests and all 141 historical traces plus 25 new ones. A test count measures exercised behavior, not model accuracy. See [baseline captures](v3/baseline) and [updated captures](v3/after). The 34 updated PNGs include both checked mobile and desktop states. Chrome checks covered 390, 768, 1024 and 1440 px, keyboard behavior and selected axe rules. This is not a WCAG certification.
+
+### Two real OpenRouter prompts
+
+| Evidence | Actual result | Elapsed |
+| --- | --- | ---: |
+| [Fee and proof](v3/openrouter/D-e4fa9e0f9b204c85adbc48657e25f8a4.json) | REVIEW | 19,297 ms |
+| [Mobile upload](v3/openrouter-followup/D-c6e3b52808df4716ae551d9cb0f6bdaa.json) | REVIEW | 13,578 ms |
+| [Authored negative control, first run](v3/openrouter/D-dee8e72e28724186aed8285a73b80083.json) | REPAIRED | 4,328 ms |
+| [Same control, second run](v3/openrouter-followup/D-aa4397d91514467b85cabf598a2d5048.json) | REPAIRED | 3,953 ms |
+
+Both live Qwen3-32B replies instructed the user to upload documents. This conflicts with the reviewed paperless registration excerpt UDY-02. The original gates withheld both answers, but did not isolate those list and contrast clauses as confirmed upload conflicts. The [recorded rechecks](v3/rechecked) do isolate both conflicts, still returning REVIEW for unsupported surrounding advice. These are inspected development examples. No live model repair rate or independent performance estimate follows. Only the deliberately authored control reached REPAIRED, twice. Both target decisions used live approved observations, both controls reused cached observations.
+
+DeepInfra handled target generation and Cloudflare handled Mistral Small 3.1 structured extraction. The eight archived requests reported USD 0.000559258 total. Two earlier diagnostic probes reported USD 0.000090251 combined. The first target probe hit its 170-token limit. The archive uses 768 for cloud targets. These are provider usage fields, not audited billing statements. No cloud lab campaign was run.
+
+### Local and external checks
+
+- [Smoke manifest](v3/smoke/manifest.json) records three local Qwen2.5-1.5B questions, all REVIEW. English, Hindi and Hinglish elapsed times were 3,219, 3,500 and 5,500 ms. The Hinglish request elicited English text. Language selection does not establish model fluency. [Live refresh](v3/smoke/refresh.json) captured two HTTP 200 observations with matching excerpts.
+- Random and adaptive fresh trials each used six calls for three profiles, cap nine, seed 1729. Frozen trials reused the same English original with zero calls. All 12 cases were inconclusive. Fee and proof answers give no grounded executable starting sequence, or contain unrecognized claims. Adjudicated feasible denominator 0. Gap, executable rate and avoidable rate N/A. The previous 24 fresh cases also lacked adjudicated evidence. Differences in populations and revisions preclude a performance comparison. Earlier witness-specific regressions remain unresolved for general deployment.
+- [External HTTP decision](v3/external/D-c9c5d808f75149208661c370c931cf18.json) returned REPAIRED for supplied synthetic advice. Identical curl retry matched byte for byte.
+- [Three development cases](v3/dev-smoke) exercised expansion, live execution, queue export, scoring and replay. All returned REVIEW. The [blind queues and pending reports](v3/review) contain no reviewer labels. Independent precision, recall, FPR, risk and repair quality are N/A. No held-out inference or second workflow was attempted. See the [operator guide](../docs/V3-RUNBOOK.md).

@@ -2,6 +2,8 @@
 
 An independent Udyam preparation assistant, an HTTP advice gate and a local investigation workspace. Built for Tara Chand’s GHCI 2027 Round 2 submission, PS 3. This project does not submit applications or determine eligibility.
 
+See the [v3 runbook](docs/V3-RUNBOOK.md) for optional OpenRouter setup, experiment design, human review, scoring and the four-minute demo. Read [observed results](evidence/RESULTS.md) before interpreting any counts. Local Qwen remains the default. Hindi and Hinglish companion text is provisional and stays in REVIEW.
+
 ## Windows quick start
 
 Run PowerShell from the repository root. Use Python 3.12, uv, Node 22.18 with npm, Windows x64 and Chrome. The reference setup runs entirely on the local CPU. The model installer downloads about 1.15 GB from the original publishers and verifies SHA-256 before extraction or inference. Allow additional disk space during assembly. Check the [Qwen model card and license](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) and [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b13665) before redistribution. No weights are tracked.
@@ -41,6 +43,12 @@ Default settings match the local model. For a different OpenAI-compatible server
 
 The first call consumes the external HTTP result. The second sends a named authored control to the same decision service. The last command runs a local fixture without model, source probes or database writes. It intentionally returns REVIEW for missing evidence.
 
+For an independent curl retry, use the saved non-sensitive request. On a fresh database this creates a new decision. Repeat the command for the stored response.
+
+```powershell
+curl.exe -fsS -H "Content-Type: application/json" --data-binary "@evidence/v3/external/request.json" http://127.0.0.1:8000/v1/advice/check
+```
+
 ### HTTP contract
 
 POST JSON to /v1/advice/check with a unique requestId, workflowId `udyam-readiness`, advice and context. POST /v1/assistant/respond accepts question in place of advice. The server supplies all origin labels. Use opaque non-sensitive request IDs. Identical retries return the saved decision. Changed payloads with an existing ID return 409. The body limit is 18,000 bytes and the POST limit is 40 per client per minute. Invalid input returns 422, missing gate credentials 401, rate limiting 429 and target operational errors 503. See /openapi.json for accepted field shapes.
@@ -66,7 +74,7 @@ npm.cmd --prefix frontend test -- --reporter=list
 .\.venv\Scripts\python.exe scripts/replay.py evidence/fresh
 ```
 
-Pytest uses isolated storage and fixtures. Playwright uses the running API, live model, installed Chrome and real source checks. It creates local records and writes the latest developer test result to evidence/citizen.json. Use synthetic, non-sensitive questions only. For additional experiments run scripts/evaluate.py, scripts/paired.py and scripts/fresh_trials.py with the same Python interpreter. These commands call the live model and write new decision files and summaries. Archive an earlier run before replacing its summaries. Token sampling and machine conditions can change results.
+Pytest uses isolated storage and fixtures. Playwright uses the running API, live model, installed Chrome and real source checks. It creates local records and writes the latest developer test result to tmp/citizen-v3.json. Use synthetic, non-sensitive questions only. Use the v3 runbook for new experiments in a fresh output folder. Legacy study scripts write to the original evidence directories. Preserve those files. Token sampling and machine conditions can change results.
 
 For independent review, run `.\.venv\Scripts\python.exe scripts/score_review.py evidence/fresh`. The script outputs distinct original replies without detector predictions. A reviewer can annotate a JSON copy using arrays of confirmed conflict rule IDs and ordered action IDs (PORTAL, HELP). An empty array means none. Use `--labels path-to-reviewed.json` to score a completed copy. The scorer checks response identity, reports exact counts and lists mismatches. Developer controls do not substitute for independent review.
 

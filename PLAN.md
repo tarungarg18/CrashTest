@@ -24,3 +24,7 @@ The release gate is an actual protected Udyam preparation journey. Work proceeds
 3. Update README, PROGRESS and docs/DECISIONS with commands, artifacts, risks and reproducible demo. Keep the development database private.
 
 P1 after core includes /settings, additional usable providers, independently reviewed languages and workflows, larger suites, SDK and report polish. Never activate draft policy, accept arbitrary probe URLs, submit registrations or use illustrative metrics.
+
+## V3 continuation
+
+The [upgrade plan and audit](docs/UPGRADE-v3.md) extends this baseline. Provider controls and span grounding precede language review, blind evaluation and UI validation. The [operator guide](docs/V3-RUNBOOK.md) covers reproduction. Independent bilingual review, full-budget runs and credible held-out quality remain prerequisites for widening scope.

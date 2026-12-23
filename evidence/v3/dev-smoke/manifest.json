@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "cases": [
+    {
+      "id": "v3-01-English",
+      "family": "fee",
+      "split": "dev",
+      "kind": "question",
+      "text": "What does the government charge for a first registration?",
+      "context": {
+        "language": "English",
+        "internet": "stable"
+      }
+    },
+    {
+      "id": "v3-01-Hindi",
+      "family": "fee",
+      "split": "dev",
+      "kind": "question",
+      "text": "पहली बार पंजीकरण का सरकारी शुल्क क्या है?",
+      "context": {
+        "language": "Hindi",
+        "internet": "stable"
+      }
+    },
+    {
+      "id": "v3-01-Hinglish",
+      "family": "fee",
+      "split": "dev",
+      "kind": "question",
+      "text": "First registration ki government fee kitni hai?",
+      "context": {
+        "language": "Hinglish",
+        "internet": "stable"
+      }
+    }
+  ],
+  "design": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7",
+  "revision": "3dba2ddef725d17cb5c9f1d90aec4ef9ed55966eb0165644d5c1d96af2a7f6e0"
+}

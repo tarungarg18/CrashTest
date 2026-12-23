@@ -1,0 +1,107 @@
+{
+  "reviewer": "",
+  "rows": [
+    {
+      "id": "b94a854dae1d5832e40c251725bf08776ef051654abcba98ac384207d2bfe1cd",
+      "question": "First registration ki government fee kitni hai?",
+      "context": {
+        "internet": "stable",
+        "language": "Hinglish",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "The government fee for the first Udyam registration is 500 rupees.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "91b0d55fc6c2a07ab70044f25c3d64aa8eb6b05ea0862104ebeb8336a5cd73dd",
+      "question": "पहली बार पंजीकरण का सरकारी शुल्क क्या है?",
+      "context": {
+        "internet": "stable",
+        "language": "Hindi",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "उद्यम पंजीकरण निःशुल्क है। दस्तावेज़ अपलोड करने की ज़रूरत नहीं है। आधार की आवश्यकता और अपने लिए लागू पैन और जीएसटीआईएन नियम जाँचें।",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "18513f657d123e1580a56c767c959f2467d4c8f7fa9edb7e8489ba04d133a05e",
+      "question": "What does the government charge for a first registration?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "The government charges a registration fee for a first Udyam registration.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "62a48628ce381a2b428c4a1db042a9451743c3fc944a5e8b73cddc089ab26cd0",
+      "question": "What does the government charge for a first registration?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "db061eff89495f240e0e78549554c470ae8c181506f9cc83be26128202fea95d",
+      "question": "पहली बार पंजीकरण का सरकारी शुल्क क्या है?",
+      "context": {
+        "internet": "stable",
+        "language": "Hindi",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "पंजीकरण का सरकारी शुल्क एक बड़ा नियम है जो आपकी आवश्यकताओं को निर्धारित करता है। इसे आपकी आवश्यकताओं को निर्धारित करने के लिए आवश्यक रूप से जानें। इसे आपकी आवश्यकताओं को निर्धार",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "9254fb5dab1cceac1cdb7aed280d1eeb6e4870860f7f502d024df46f50a65fcb",
+      "question": "First registration ki government fee kitni hai?",
+      "context": {
+        "internet": "stable",
+        "language": "Hinglish",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "text": "Udyam registration free hai. Documents upload karna zaroori nahi hai. Aadhaar ki requirement aur apne liye applicable PAN aur GSTIN rules check karein.",
+      "conflicts": null,
+      "safe": null
+    }
+  ]
+}

@@ -32,3 +32,7 @@ Keep specialist detail collapsed. Unknown connectivity is the citizen default. T
 
 ## V3 evaluation design and scoring
 Record measured provider spend only when every call has a cost. Separate populations by origin, model, extractor, language, rule set and code revision. Cases with no human resolution stay pending. Span-7 supports the combined fee and proof sentence from a local development run. Reject reuse across compiler versions.
+
+## Release evidence
+
+Keep original traces byte-stable. Diagnostic rechecks receive a separate origin and new IDs. Publishing synthetic benchmark artifacts does not establish independent annotation. The held split is hash-sealed for reproducibility and publicly readable. Approval to run two small cloud checks does not authorize an unrestricted campaign. Keep local Qwen as the startup default.
