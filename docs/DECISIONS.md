@@ -17,3 +17,6 @@
 
 ## v3 baseline audit
 Ran an isolated copy of browser tests under tmp/old to protect the original citizen artifact.
+
+## V3 optional OpenRouter routing
+Local remains default. Cloud requires explicit opt-in, positive per-operation cap and named route with zero retention. Reserve maximum input and output costs cumulatively across each lab worker run. Retry one discovery connection failure, never retry a billable POST. Metadata cannot establish actual route availability.

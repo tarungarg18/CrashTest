@@ -40,8 +40,8 @@ test("citizen uses the real provider, official link and local preparation list",
   expect(portal.url()).toBe("https://www.udyamregistration.gov.in/");
   await portal.close();
   await page.screenshot({ path: "../tmp/citizen.png", fullPage: true });
-  fs.mkdirSync("../evidence", { recursive: true });
-  fs.writeFileSync("../evidence/citizen.json", JSON.stringify(d, null, 2));
+  fs.mkdirSync("../tmp", { recursive: true });
+  fs.writeFileSync("../tmp/citizen-v3.json", JSON.stringify(d, null, 2));
   console.log(key, d.verdict, d.elapsedMs);
 });
 test("authored control and evidence export", async ({ page }) => {

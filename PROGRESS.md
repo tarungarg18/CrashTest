@@ -25,3 +25,6 @@ Ran .venv/Scripts/python.exe scripts/evaluate.py. Its first two frozen responses
 
 ## v3 baseline audit
 53 pytest and 6 isolated Playwright tests passed. Replays matched 64 + 53 + 24. Captured 30 baseline views in evidence/v3/baseline. See docs/UPGRADE-v3.md.
+
+## V3 optional OpenRouter routing
+59 pytest cases passed. Both public endpoint records validated through backend.router.discover. No cloud inference or key verification. Browser test outputs now go to tmp.

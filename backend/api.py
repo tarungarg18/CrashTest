@@ -137,7 +137,7 @@ def refresh():
 def status():
     return {
         "model": cfg.MODEL_ID,
-        "status": provider.available(),
+        **provider.status(),
         "version": sources.VERSION,
         "maxCalls": cfg.MAX_CALLS,
         "timeout": cfg.TIMEOUT,

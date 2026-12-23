@@ -3,6 +3,7 @@
 import csv
 import io
 import math
+import os
 import statistics
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -73,6 +74,16 @@ def event(run, state):
 
 
 def execute_run(run, req):
+    from .router import run_ledger
+
+    token = run_ledger.set([])
+    try:
+        _execute_run(run, req)
+    finally:
+        run_ledger.reset(token)
+
+
+def _execute_run(run, req):
     try:
         event(run, "preparing")
         base = req.context.model_dump()
@@ -178,6 +189,27 @@ def execute_run(run, req):
 
 @router.post("/runs", status_code=202)
 def launch(req: Run):
+    if cfg.CLOUD and not req.recordedId:
+        if os.getenv("OPENROUTER_ALLOW_LAB") != "true":
+            raise HTTPException(403, "Cloud experiments disabled")
+        from . import router
+
+        try:
+            cap, target, extractor = router.preflight()
+            from decimal import Decimal
+
+            if (
+                max(
+                    Decimal(x["inputUSD"]) * x["context"]
+                    + Decimal(x["outputUSD"]) * 256
+                    for x in (target, extractor)
+                )
+                * req.budget
+                > cap
+            ):
+                raise HTTPException(422, "Maximum run cost exceeds cap")
+        except router.Blocked as exc:
+            raise HTTPException(422, str(exc)) from exc
     if req.recordedId:
         source = store.read(req.recordedId)
         if (

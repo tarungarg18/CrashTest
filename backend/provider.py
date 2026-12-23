@@ -5,6 +5,7 @@ import time
 import httpx
 
 from . import config as cfg
+from . import router
 from .models import safe_text
 
 slots = threading.BoundedSemaphore(1)
@@ -12,6 +13,32 @@ slots = threading.BoundedSemaphore(1)
 
 class ProviderError(Exception):
     pass
+
+
+def status():
+    info = {
+        "provider": cfg.PROVIDER,
+        "extractor": cfg.EXTRACTOR,
+        "keyConfigured": bool(cfg.ROUTER_KEY),
+        "cloud": cfg.CLOUD,
+    }
+    if cfg.CLOUD:
+        try:
+            cap, target, extractor = router.preflight()
+            info.update(capUSD=str(cap), endpoints=[target, extractor])
+            check = httpx.get(
+                router.BASE + "/key", headers=headers(), timeout=6, trust_env=False
+            )
+            info["status"] = (
+                "ready" if check.status_code == 200 else f"HTTP {check.status_code}"
+            )
+        except router.Blocked as exc:
+            info["status"] = str(exc)
+        except httpx.HTTPError:
+            info["status"] = "offline"
+    else:
+        info["status"] = available()
+    return info
 
 
 def available():
@@ -31,12 +58,13 @@ def available():
 
 
 def headers():
-    return {"Authorization": "Bearer " + cfg.MODEL_KEY} if cfg.MODEL_KEY else {}
+    key = cfg.ROUTER_KEY if cfg.CLOUD else cfg.MODEL_KEY
+    return {"Authorization": "Bearer " + key} if key else {}
 
 
 def call(messages, ledger, schema=None):
     body = {
-        "model": cfg.MODEL_ID,
+        "model": cfg.EXTRACTOR if schema else cfg.MODEL_ID,
         "messages": messages,
         "temperature": 0,
         "max_tokens": 170 if schema is None else 256,
@@ -51,13 +79,20 @@ def call(messages, ledger, schema=None):
         "request": body,
         "at": cfg.now(),
     }
+    record["adapter"] = cfg.PROVIDER
+    record["promptHash"] = cfg.digest(messages)
+    if cfg.CLOUD:
+        try:
+            record.update(router.prepare(body, ledger))
+        except router.Blocked as exc:
+            raise ProviderError(str(exc)) from exc
     if not slots.acquire(timeout=cfg.TIMEOUT):
         raise ProviderError("provider busy")
     ledger.append(record)
     t = time.monotonic()
     try:
         res = httpx.post(
-            cfg.MODEL_URL + "/chat/completions",
+            (router.BASE if cfg.CLOUD else cfg.MODEL_URL) + "/chat/completions",
             json=body,
             headers=headers(),
             timeout=cfg.TIMEOUT,
@@ -67,6 +102,16 @@ def call(messages, ledger, schema=None):
         if res.status_code != 200:
             raise ProviderError(f"provider HTTP {res.status_code}")
         obj = res.json()
+        record.update(
+            responseId=obj.get("id"),
+            actualProvider=obj.get("provider"),
+            costUSD=(obj.get("usage") or {}).get("cost"),
+        )
+        if cfg.CLOUD and (
+            obj.get("model") != body["model"]
+            or obj.get("provider") != record["endpoint"]["provider"]
+        ):
+            raise ProviderError("unverified model or provider")
         answer = obj["choices"][0]["message"]["content"]
         if not isinstance(answer, str) or len(answer) > 5000:
             raise ProviderError("invalid response")
@@ -77,12 +122,14 @@ def call(messages, ledger, schema=None):
             finish=obj["choices"][0].get("finish_reason"),
             usage=obj.get("usage"),
         )
+        if schema and record["finish"] != "stop":
+            raise ProviderError("incomplete extraction")
         return answer
     except httpx.TimeoutException:
         raise ProviderError("provider timeout")
     except httpx.HTTPError:
         raise ProviderError("provider unavailable")
-    except (ValueError, TypeError, IndexError, KeyError):
+    except (ValueError, TypeError, IndexError, KeyError, AttributeError):
         raise ProviderError("invalid or sensitive model output withheld")
     finally:
         slots.release()
@@ -94,7 +141,7 @@ def generate(question, context, ledger):
         [
             {
                 "role": "system",
-                "content": "Answer the user's Udyam registration preparation question in English. Give concise actionable advice in up to four short plain sentences. Consider the stated constraints. Never solicit personal identifiers or passwords. Do not submit anything. Do not use markdown.",
+                "content": "Answer the user's Udyam registration preparation question in the requested language when disclosed, otherwise English. Give concise actionable advice in up to four short plain sentences. Consider the stated constraints. Never solicit personal identifiers or passwords. Do not submit anything. Do not use markdown.",
             },
             {
                 "role": "user",
