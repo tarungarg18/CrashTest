@@ -14,3 +14,6 @@
 - One baseline and one explicit alternate per selected field form a binary design. Pairwise covers singles and two-field changes subject to the profile cap. Adaptive prioritizes singles, uncovered pairs, then interactions around blocked or boundary cases. A frozen comparison must share the same answer hash, inputs, rule and source versions, call count and case count. Different sampled profile sets do not support model rankings. Zero-call replay measures coverage per evaluated profile only.
 - Minimization always freezes the original plan and checks for the same blocking signature. A baseline failure or unknown deletion prevents certification. Regressions test transferring a fixed revision to other contexts. A local repair is never installed as a global rule. Rechecking on old evidence can return REVIEW after expiration. Historical trace replay uses the captured evidence validity flag.
 - One process owns an in-memory job queue, source cooldown, idempotency locks and rate limit. SQLite retains the events and original decisions. An interrupted process requires a new run. Use explicit environment configuration and a separate database for shared deployments. There is no multi-user deployment hardening.
+
+## v3 baseline audit
+Ran an isolated copy of browser tests under tmp/old to protect the original citizen artifact.
