@@ -5,14 +5,14 @@
     Arial,
     sans-serif;
   color: #162b35;
-  background: #f4f7f5;
-  --navy: #102a34;
-  --teal: #087f76;
+  background: #f4f7fa;
+  --navy: #12243b;
+  --teal: #087f7a;
   --dark: #056a63;
   --line: #d9e3e0;
   --muted: #536871;
   --mint: #e4f3ef;
-  --red: #b42318;
+  --red: #b63d49;
   --amber: #86500d;
 }
 * {
@@ -712,4 +712,95 @@ td details {
 }
 td pre {
   max-width: 320px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 14px;
+}
+.contrastBtn {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 5px 9px;
+  color: var(--navy);
+  background: white;
+  border: 1px solid var(--line);
+}
+.contrastBtn:hover,
+.contrastBtn[aria-pressed="true"] {
+  background: #12243b;
+  color: white;
+  border-color: white;
+}
+.public > div,
+.top {
+  height: auto;
+  min-height: 68px;
+  padding-block: 10px;
+}
+.top .contrastBtn,
+.public .contrastBtn {
+  margin-left: auto;
+}
+.top small {
+  margin-left: 0;
+}
+.citizenGrid > section:has(.answer),
+.delivered {
+  border-top: 4px solid var(--teal);
+  background: linear-gradient(#edf9f5, white 240px);
+}
+.original {
+  border-top: 4px solid var(--amber);
+}
+.original blockquote {
+  white-space: pre-wrap;
+  font-size: 17px;
+}
+.finding small {
+  margin-top: 6px;
+}
+.contrast {
+  --line: #111;
+  --navy: #000;
+  --dark: #003c39;
+  --teal: #004641;
+  --muted: #191919;
+  --amber: #603000;
+  --red: #750018;
+  background: #fff;
+  color: #000;
+  font-size: 17px;
+}
+.contrast a {
+  text-decoration: underline;
+}
+.contrast :focus-visible {
+  outline: 4px solid #004dff;
+  box-shadow: 0 0 0 6px white;
+}
+@media (max-width: 550px) {
+  .public > div {
+    gap: 8px;
+  }
+  .public a:not(.logo) {
+    font-size: 12px;
+  }
+  .top {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .contrastBtn {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .public .logo {
+    font-size: 15px;
+  }
+  .public .logo small {
+    font-size: 10px;
+  }
+  .public .logo svg {
+    width: 24px;
+  }
 }

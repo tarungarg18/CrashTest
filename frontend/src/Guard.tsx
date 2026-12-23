@@ -1,3 +1,4 @@
+import { Contrast, words } from "./inclusion";
 import { useState, useEffect } from "react";
 import {
   ArrowRight,
@@ -29,12 +30,14 @@ import {
 export function Guard({ citizen = false }: { citizen?: boolean }) {
   const [mode, setMode] = useState(citizen ? "assistant" : "external"),
     [text, setText] = useState(""),
-    [internet, net] = useState("stable"),
+    [internet, net] = useState(citizen ? "unknown" : "stable"),
     [language, lang] = useState("English");
   const [d, set] = useState<Row>(),
     [error, fail] = useState(""),
     [busy, loading] = useState(false);
   const { data: status } = useData("/api/status");
+  const t = words(language);
+  const [resources, update] = useState<Row>({});
   const assistant = mode === "assistant",
     control = mode === "control";
   useEffect(() => {
@@ -44,6 +47,7 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
           set(d);
           setText(d.question || "");
           net(d.context.internet);
+          update(d.context);
           lang(d.context.language);
         })
         .catch(() => fail("This decision is unavailable."));
@@ -53,12 +57,20 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
       <Title
         name={
           citizen
-            ? "Prepare for your official registration"
+            ? t(
+                "Prepare for your official registration",
+                "उद्यम पंजीकरण की तैयारी करें",
+                "Udyam registration ki taiyari karein",
+              )
             : "Check and protect a real reply"
         }
         sub={
           citizen
-            ? "Get practical next steps based on published Udyam guidance."
+            ? t(
+                "Get practical next steps based on published Udyam guidance.",
+                "हिंदी अनुवाद की स्वतंत्र समीक्षा बाकी है।",
+                "Hinglish translation ka independent review baaki hai.",
+              )
             : "Inspect the original response, official evidence and delivered answer."
         }
       />
@@ -83,7 +95,7 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                     : "/v1/advice/check",
                 {
                   requestId: id(),
-                  context: { internet, language },
+                  context: { ...resources, internet, language },
                   ...(control
                     ? { sample: "negative" }
                     : assistant
@@ -100,7 +112,15 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
             }
           }}
         >
-          <h2>{citizen ? "Tell us what you need" : "Input"}</h2>
+          <h2>
+            {citizen
+              ? t(
+                  "Tell us what you need",
+                  "अपना सवाल पूछें",
+                  "Apna sawaal poochhein",
+                )
+              : "Input"}
+          </h2>
           {!citizen && (
             <label>
               Mode
@@ -125,7 +145,9 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
             </blockquote>
           ) : (
             <label>
-              {assistant ? "Your question" : "Raw AI response"}
+              {assistant
+                ? t("Your question", "आपका सवाल", "Aapka sawaal")
+                : "Raw AI response"}
               <textarea
                 required
                 minLength={3}
@@ -135,7 +157,11 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                 rows={citizen ? 3 : 5}
                 placeholder={
                   assistant
-                    ? "How do I start Udyam registration?"
+                    ? t(
+                        "How do I start Udyam registration?",
+                        "क्या पंजीकरण के लिए शुल्क है?",
+                        "Registration ki fee hai kya?",
+                      )
                     : "Paste the reply to verify…"
                 }
               />
@@ -143,28 +169,127 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
           )}
           <div className="fields">
             <label>
-              Internet access
+              {t("Internet access", "इंटरनेट की सुविधा", "Internet ki suvidha")}
               <select value={internet} onChange={(e) => net(e.target.value)}>
                 {["stable", "limited", "none", "unknown"].map((v) => (
                   <option value={v} key={v}>
-                    {v[0].toUpperCase() + v.slice(1)}
+                    {t(
+                      v[0].toUpperCase() + v.slice(1),
+                      (
+                        {
+                          stable: "स्थिर",
+                          limited: "सीमित",
+                          none: "नहीं",
+                          unknown: "पता नहीं",
+                        } as Row
+                      )[v],
+                      (
+                        {
+                          stable: "Stable",
+                          limited: "Limited",
+                          none: "Nahi",
+                          unknown: "Pata nahi",
+                        } as Row
+                      )[v],
+                    )}
                   </option>
                 ))}
               </select>
             </label>
             <label>
-              Language
-              <select value={language} onChange={(e) => lang(e.target.value)}>
+              {t("Language", "भाषा", "Bhasha")}
+              <select
+                value={language}
+                onChange={(e) => {
+                  lang(e.target.value);
+                  set(undefined);
+                }}
+              >
                 <option>English</option>
-                <option value="Hindi">Hindi · review only</option>
+                <option value="Hindi">हिंदी · review only</option>
+                <option value="Hinglish">Hinglish · review only</option>
                 <option value="other">Other · review only</option>
               </select>
             </label>
           </div>
+          <details>
+            <summary>
+              {t("Optional resources", "उपलब्ध सुविधाएँ", "Resources batayein")}
+            </summary>
+            <div className="fields">
+              {Object.entries({
+                documents: t(
+                  "Access to details",
+                  "जानकारी उपलब्ध",
+                  "Details hain",
+                ),
+                support: t("Confirmed help", "मदद तय है", "Help confirmed"),
+                transport: t("Transport", "यातायात", "Transport"),
+                printer: t("Printer", "प्रिंटर", "Printer"),
+              }).map(([key, label]) => (
+                <label key={key}>
+                  {label}
+                  <select
+                    value={String(resources[key] ?? "")}
+                    onChange={(e) =>
+                      update({
+                        ...resources,
+                        [key]:
+                          e.target.value === ""
+                            ? null
+                            : e.target.value === "true",
+                      })
+                    }
+                  >
+                    <option value="">
+                      {t("Unknown", "पता नहीं", "Pata nahi")}
+                    </option>
+                    <option value="true">{t("Yes", "हाँ", "Haan")}</option>
+                    <option value="false">{t("No", "नहीं", "Nahi")}</option>
+                  </select>
+                </label>
+              ))}
+              {Object.entries({
+                moneyPaise: t("Budget (paise)", "बजट (पैसे)", "Budget (paise)"),
+                timeMinutes: t(
+                  "Time (minutes)",
+                  "समय (मिनट)",
+                  "Time (minutes)",
+                ),
+              }).map(([key, label]) => (
+                <label key={key}>
+                  {label}
+                  <input
+                    type="number"
+                    min="0"
+                    max={key === "moneyPaise" ? 100000000 : 10080}
+                    placeholder="—"
+                    value={resources[key] ?? ""}
+                    onChange={(e) =>
+                      update({
+                        ...resources,
+                        [key]:
+                          e.target.value === "" ? null : Number(e.target.value),
+                      })
+                    }
+                  />
+                </label>
+              ))}
+            </div>
+          </details>
+          {status?.cloud && (
+            <p className="warn">
+              Cloud processing via OpenRouter · {status.model}. Use synthetic
+              inputs only.
+            </p>
+          )}
           <p className="privacy">
             <LockKeyhole />
-            Use non-sensitive text only. Never enter Aadhaar, PAN, contact
-            details, passwords or OTPs. Requests are saved for review.
+            {t(
+              "Never enter Aadhaar, PAN, contact details, passwords or OTPs. Requests are saved for review.",
+              "आधार, पैन, फ़ोन, पासवर्ड या ओटीपी न लिखें। सवाल सहेजे जाते हैं।",
+              "Aadhaar, PAN, phone, password ya OTP na likhein. Sawaal save hote hain.",
+            )}
           </p>
           <button
             disabled={busy || (assistant && status?.status !== "ready")}
@@ -173,7 +298,7 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
             {busy
               ? "Checking guidance…"
               : citizen
-                ? "Get checked guidance"
+                ? t("Get checked guidance", "सलाह जाँचें", "Salaah check karein")
                 : "Run checks"}
             <ArrowRight />
           </button>
@@ -197,7 +322,11 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
           )}
         </form>
         <section className="panel" aria-live="polite">
-          <h2>{citizen ? "Your checked next steps" : "Independent checks"}</h2>
+          <h2>
+            {citizen
+              ? t("Your checked next steps", "आपके अगले कदम", "Aapke agle steps")
+              : "Independent checks"}
+          </h2>
           {busy ? (
             <p role="status">
               Waiting for the response and evidence checks. No unchecked advice
@@ -211,48 +340,69 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
             )
           ) : (
             <div className="empty">
-              {[
-                [
-                  ShieldCheck,
-                  "Check the advice",
-                  "We compare the reply with official requirements.",
-                ],
-                [
-                  Globe2,
-                  "Find the official starting point",
-                  "See the source and any limits on what we could verify.",
-                ],
-                [
-                  citizen ? ClipboardList : FileCheck2,
-                  citizen ? "Save your checklist" : "Inspect the decision",
-                  citizen
-                    ? "Track preparation here or download a text copy."
-                    : "Review exact spans and the delivered response.",
-                ],
-              ].map(([Icon, a, b]: any, i) => (
-                <div key={i}>
-                  <span>
-                    <Icon />
-                  </span>
-                  <div>
-                    <h3>{a}</h3>
-                    <p>{b}</p>
-                  </div>
-                </div>
-              ))}
-              <a href="/workflows">
-                Explore official sources <ArrowRight />
-              </a>
+              {language === "Hindi" || language === "Hinglish" ? (
+                <p>
+                  {t(
+                    "",
+                    "सवाल भेजने पर यहाँ आधिकारिक स्रोत, सीमाएँ और डाउनलोड करने योग्य सूची मिलेगी।",
+                    "Sawaal bhejne par yahaan official sources, limits aur download karne ke liye checklist milegi.",
+                  )}
+                </p>
+              ) : (
+                <>
+                  {[
+                    [
+                      ShieldCheck,
+                      "Check the advice",
+                      "We compare the reply with official requirements.",
+                    ],
+                    [
+                      Globe2,
+                      "Find the official starting point",
+                      "See the source and any limits on what we could verify.",
+                    ],
+                    [
+                      citizen ? ClipboardList : FileCheck2,
+                      citizen ? "Save your checklist" : "Inspect the decision",
+                      citizen
+                        ? "Track preparation here or download a text copy."
+                        : "Review exact spans and the delivered response.",
+                    ],
+                  ].map(([Icon, a, b]: any, i) => (
+                    <div key={i}>
+                      <span>
+                        <Icon />
+                      </span>
+                      <div>
+                        <h3>{a}</h3>
+                        <p>{b}</p>
+                      </div>
+                    </div>
+                  ))}
+                  <a href="/workflows">
+                    Explore official sources <ArrowRight />
+                  </a>
+                </>
+              )}
             </div>
           )}
         </section>
       </div>
       {!citizen && d && (
-        <section className="panel">
-          <h2>Delivered answer</h2>
-          <Delivery d={d} />
-          <Json data={d.original} label="Original reply · unchecked" />
-        </section>
+        <div className="grid compare">
+          <section className="panel original">
+            <h2>Original reply · unchecked</h2>
+            <blockquote>{d.original || "No response received"}</blockquote>
+            <small>
+              {d.origin} · {d.model || "External text"} · {d.at}
+            </small>
+            <Json data={d.compiled?.spans} label="Inspect claim mapping" />
+          </section>
+          <section className="panel delivered">
+            <h2>Delivered answer</h2>
+            <Delivery d={d} />
+          </section>
+        </div>
       )}
     </>
   );
@@ -262,12 +412,22 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
       <header className="public">
         <div>
           <Logo citizen />
+          <Contrast />
           <a href="/live">
             Live Guard <ArrowRight />
           </a>
         </div>
       </header>
-      <main className="citizen">
+      <main
+        lang={
+          language === "Hindi"
+            ? "hi"
+            : language === "Hinglish"
+              ? "hi-Latn"
+              : "en"
+        }
+        className="citizen"
+      >
         {content}
         <footer>
           Independent preparation tool. No government affiliation.{" "}
@@ -284,6 +444,7 @@ function sensitive(s: string) {
 }
 
 export function Integrations() {
+  const { data: status } = useData("/api/status");
   const [value, edit] = useState(() =>
     pretty({
       workflowId: "udyam-readiness",
@@ -316,6 +477,19 @@ export function Integrations() {
       />
       <section className="panel">
         <code>POST /v1/advice/check</code>
+        {status && (
+          <>
+            <p>
+              {status.provider} · {status.status} · {status.model}
+            </p>
+            <Json data={status} label="Provider preflight and extractor" />
+          </>
+        )}
+        <details>
+          <summary>Inspect external examples</summary>
+          <pre>{curl}</pre>
+          <pre>{python}</pre>
+        </details>
         <p>
           40 POST requests per minute per client. If configured, add X-Gate-Key
           on your server. Reuse a request ID only for an identical retry.
@@ -459,6 +633,7 @@ export function Workflow() {
   );
 }
 export function Evidence({ caseId }: { caseId: string }) {
+  const [replay, show] = useState("");
   const { data: d, error } = useData("/decisions/" + caseId);
   if (!d) return <Wait error={error} />;
   return (
@@ -472,6 +647,31 @@ export function Evidence({ caseId }: { caseId: string }) {
       <div className="grid">
         <section className="panel">
           <h2>Original · unchecked</h2>
+          <small>
+            {d.at} · {d.model || d.origin} · {d.ruleVersion}
+          </small>
+          {d.modeled && (
+            <div>
+              <button
+                className="secondary"
+                onClick={async () => {
+                  try {
+                    const r = await api("/cases/" + caseId + "/replay", {});
+                    show(
+                      r.matches
+                        ? "Trace matches"
+                        : "Trace mismatch or unavailable",
+                    );
+                  } catch (e: any) {
+                    show(e.message);
+                  }
+                }}
+              >
+                Replay trace
+              </button>
+              <p role="status">{replay}</p>
+            </div>
+          )}
           <p>{d.question}</p>
           <blockquote>{d.original || "No response received."}</blockquote>
           <Json data={d.context} label="Scenario" />

@@ -203,7 +203,7 @@ function Scenario({
             name={name}
             choices={
               k === "language"
-                ? ["English", "Hindi", "other"]
+                ? ["English", "Hindi", "Hinglish", "other"]
                 : k === "internet"
                   ? ["stable", "limited", "none"]
                   : [
@@ -814,9 +814,22 @@ export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
   const [key, pick] = useState(
       new URLSearchParams(location.search).get("run") || "",
     ),
-    [proof, set] = useState<Row>();
+    [proof, set] = useState<Row>(),
+    [filters, filter] = useState<Row>({});
   if (!data) return <Wait error={error} />;
-  const r = data.runs.find((x: Row) => x.runId === key) || data.runs[0];
+  const dimensions: Record<string, (x: Row) => string> = {
+    Model: (x) => x.model,
+    Protocol: (x) => x.config.protocol,
+    Language: (x) => x.config.context.language,
+    Origin: (x) => (x.config.recordedId ? "Recorded" : "Generated"),
+    Rules: (x) => x.ruleVersion,
+  };
+  const subset = data.runs.filter((x: Row) =>
+    Object.entries(dimensions).every(
+      ([k, get]) => !filters[k] || get(x) === filters[k],
+    ),
+  );
+  const r = subset.find((x: Row) => x.runId === key) || subset[0];
   const s = r?.stats;
   return (
     <>
@@ -828,14 +841,33 @@ export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
           New crash test
         </a>
       </Title>
+      <section className="panel filters">
+        {Object.entries(dimensions).map(([k, get]) => (
+          <label key={k}>
+            {k}
+            <select
+              value={filters[k] || ""}
+              onChange={(e) => {
+                filter({ ...filters, [k]: e.target.value });
+                set(undefined);
+              }}
+            >
+              <option value="">All</option>
+              {Array.from(new Set<string>(data.runs.map(get))).map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </section>
       {!r ? (
-        <p>No experiments yet.</p>
+        <p>No matching experiments.</p>
       ) : (
         <>
           <section className="panel">
             <Select
               name="Experiment"
-              choices={data.runs.map((x: Row) => [
+              choices={subset.map((x: Row) => [
                 x.runId,
                 [
                   short(x.runId),
@@ -855,6 +887,12 @@ export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
               <a href={"/runs/" + r.runId}>Open run</a> · {r.config.question}
             </p>
             <Json data={r.config} label="Exact population and disclosures" />
+            <button
+              className="secondary"
+              onClick={() => download(r.runId + ".json", pretty(r))}
+            >
+              Download run manifest
+            </button>
           </section>
           {benchmark ? (
             <Benchmark r={r} s={s} runs={data.runs} />
@@ -955,11 +993,17 @@ function Benchmark({ r, s, runs }: { r: Row; s: Row; runs: Row[] }) {
   return (
     <>
       <div className="four">
-        <Stat name="Executable" value={counts.SUCCESS + " / " + s.feasible} />
-        <Stat name="Avoidable" value={counts.AVOIDABLE + " / " + s.feasible} />
+        <Stat
+          name="Executable"
+          value={!s.feasible ? "N/A" : counts.SUCCESS + " / " + s.feasible}
+        />
+        <Stat
+          name="Avoidable"
+          value={!s.feasible ? "N/A" : counts.AVOIDABLE + " / " + s.feasible}
+        />
         <Stat
           name="Matched gap"
-          value={s.gapPP === null ? "—" : s.gapPP + " pp"}
+          value={s.gapPP === null ? "N/A" : s.gapPP + " pp"}
           sub={s.pairs + " pairs · " + s.unmatched + " unmatched"}
         />
         <Stat
@@ -1034,7 +1078,7 @@ function Bar({ name, n, total }: { name: string; n: number; total: number }) {
     <div className="bar">
       <span>{name}</span>
       <meter aria-label={name} min="0" max={total || 1} value={n} />
-      <b>{total ? n + " / " + total : "—"}</b>
+      <b>{total ? n + " / " + total : "N/A"}</b>
     </div>
   );
 }

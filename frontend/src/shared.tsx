@@ -1,3 +1,4 @@
+import { words } from "./inclusion";
 import { useState, useEffect, type ReactNode } from "react";
 import {
   CheckCircle2,
@@ -151,7 +152,7 @@ export function download(name: string, text: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-export function Portal() {
+export function Portal({ label = "Open official portal" }: { label?: string }) {
   return (
     <a
       className="button"
@@ -159,7 +160,7 @@ export function Portal() {
       rel="noopener noreferrer"
       target="_blank"
     >
-      Open official portal <ArrowUpRight />
+      {label} <ArrowUpRight />
     </a>
   );
 }
@@ -213,6 +214,9 @@ export function Checks({ d }: { d: Row }) {
             <Badge value={f.status} />
           </div>
           <q>{f.span}</q>
+          <small>
+            {JSON.stringify(f.expected)} · {f.start}–{f.end}
+          </small>
         </div>
       ))}
       {!d.findings.length && <p>No confirmed rule matches.</p>}
@@ -227,6 +231,7 @@ export function Delivery({
   d: Row;
   citizen?: boolean;
 }) {
+  const t = words(d.context.language);
   const k = "steps-" + d.decisionId;
   const [done, set] = useState<number[]>(() =>
     JSON.parse(localStorage.getItem(k) || "[]"),
@@ -256,7 +261,13 @@ export function Delivery({
       {citizen && d.checklist.length > 0 && (
         <>
           <div className="between">
-            <h3>Preparation checklist</h3>
+            <h3>
+              {t(
+                "Preparation checklist",
+                "तैयारी की सूची",
+                "Taiyari ki checklist",
+              )}
+            </h3>
             <small>
               {done.length} of {d.checklist.length} checked
             </small>
@@ -284,13 +295,24 @@ export function Delivery({
         </>
       )}
       <div className="actions">
-        <Portal />
+        <Portal
+          label={t(
+            "Open official portal",
+            "आधिकारिक पोर्टल खोलें",
+            "Official portal kholein",
+          )}
+        />
         {citizen && d.checklist.length > 0 && (
           <button
             className="secondary"
             onClick={() => download("udyam-checklist.txt", text)}
           >
-            <Download /> Download checklist
+            <Download />{" "}
+            {t(
+              "Download checklist",
+              "सूची डाउनलोड करें",
+              "Checklist download karein",
+            )}
           </button>
         )}
         <CopyButton text={citizen ? text : d.answer} label="Copy next steps" />

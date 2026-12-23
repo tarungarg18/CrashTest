@@ -1,3 +1,4 @@
+import { Contrast } from "./inclusion";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -104,7 +105,8 @@ function App() {
             <Menu />
           </button>{" "}
           Workspace <span>/</span> <strong>{name}</strong>
-          <small>CrashTest AI · v2</small>
+          <Contrast />
+          <small>CrashTest AI · v3</small>
         </header>
         <main id="content">
           <Route path={path} />

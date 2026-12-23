@@ -34,3 +34,6 @@ Ran .venv/Scripts/python.exe scripts/evaluate.py. Its first two frozen responses
 
 ## V3 real cloud verification and paired local smoke
 Authenticated OpenRouter after explicit user request. Two Qwen3-32B replies withheld, two authored controls repaired. Stored eight HTTP 200 inference calls reporting USD 0.000559258 combined. Separate initial route probes cost USD 0.000090251 including truncated target. Rechecks flag document upload lists and keep REVIEW. Local Qwen smoke produced 12 inconclusive lab decisions, no measured gap. See evidence/v3. 76 backend tests passed before final contrast segmentation.
+
+## V3 accessible citizen and investigation views
+Production build passed. Chrome 8/8 passed in 53.9 seconds after correcting structured fact rendering and selecting filters by accessible role. Tests include real Qwen calls, Hindi, keyboard, axe smoke, downloads and trace replay.

@@ -26,3 +26,6 @@ Span-4 verifies whole clauses, independently grounds pronouns, records modality 
 
 ## V3 real cloud verification and paired local smoke
 Cloud target output raised to 768 tokens after a truncated probe. Span-6 separates contrast clauses and recognizes lists of document examples. Both cloud prompts are development data after inspection. No held-out claim. Temporary server credential removed. No cloud experiment permission inferred.
+
+## V3 accessible citizen and investigation views
+Keep specialist detail collapsed. Unknown connectivity is the citizen default. Translation is partial and requires independent review. Retain original-versus-delivered evidence, filter by run population and display N/A for absent denominators.

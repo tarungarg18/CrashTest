@@ -55,6 +55,8 @@ test("authored control and evidence export", async ({ page }) => {
   await page.getByText("Export JSON").click();
   const d = JSON.parse(fs.readFileSync(await (await event).path(), "utf8"));
   expect(d.origin).toBe("authored_control");
+  await page.getByText("Replay trace").click();
+  await expect(page.getByText("Trace matches")).toBeVisible();
 });
 test("keyboard and responsive layouts", async ({ page }) => {
   for (const route of ["/", "/live", "/integrations", "/workflows"]) {
@@ -81,4 +83,38 @@ test("keyboard and responsive layouts", async ({ page }) => {
       scan.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
     ).toEqual([]);
   }
+});
+
+test("mobile Hindi review and persistent high contrast", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 880 });
+  await page.goto("/");
+  await page.getByText("High contrast").press("Enter");
+  await page.reload();
+  await expect(page.getByText("High contrast")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByLabel("Language").selectOption("Hindi");
+  await page.getByLabel("आपका सवाल").fill("उद्यम के लिए क्या शुल्क है?");
+  await page.getByText("सलाह जाँचें").click();
+  await expect(page.getByText("REVIEW", { exact: true })).toBeVisible();
+  await expect(page.getByText("सूची डाउनलोड करें")).toBeVisible();
+  await expect(page.locator("main")).toHaveAttribute("lang", "hi");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+test("filter runs and export matching manifest", async ({ page }) => {
+  await page.goto("/benchmarks");
+  await page
+    .getByRole("combobox", { name: "Protocol", exact: true })
+    .selectOption("fresh");
+  const file = page.waitForEvent("download");
+  await page.getByText("Download run manifest").click();
+  expect(
+    JSON.parse(fs.readFileSync(await (await file).path(), "utf8")).config
+      .protocol,
+  ).toBe("fresh");
 });
