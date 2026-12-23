@@ -230,3 +230,23 @@ def test_paraphrase(rows):
         live_compile=False,
     )
     assert d["verdict"] == "PASS"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "You must upload valid documents like PAN, Aadhaar, and business proof.",
+        "Upload address proof and PAN card.",
+        "You need to upload supporting documents including certificates for verification.",
+    ],
+)
+def test_document_enumerations(text, rows):
+    d = gate.decide(Advice(**payload(text)), "fixture", rows=rows, live_compile=False)
+    assert d["verdict"] == "REPAIRED" and d["findings"][0]["ruleId"] == "UDY-02"
+    mixed = gate.decide(
+        Advice(**payload(text + " Your approval is guaranteed.")),
+        "fixture",
+        rows=rows,
+        live_compile=False,
+    )
+    assert mixed["verdict"] == "REVIEW" and mixed["findings"][0]["status"] == "CONFLICT"

@@ -201,7 +201,7 @@ def launch(req: Run):
             if (
                 max(
                     Decimal(x["inputUSD"]) * x["context"]
-                    + Decimal(x["outputUSD"]) * 256
+                    + Decimal(x["outputUSD"]) * 768
                     for x in (target, extractor)
                 )
                 * req.budget

@@ -23,3 +23,6 @@ Local remains default. Cloud requires explicit opt-in, positive per-operation ca
 
 ## V3 scoped verification and language safety
 Span-4 verifies whole clauses, independently grounds pronouns, records modality and offsets, and declines repair of unmapped instructions. Corrections are scoped by original, context and evidence hash. Hindi and Hinglish are provisional REVIEW with English canonical evidence pending two reviewers.
+
+## V3 real cloud verification and paired local smoke
+Cloud target output raised to 768 tokens after a truncated probe. Span-6 separates contrast clauses and recognizes lists of document examples. Both cloud prompts are development data after inspection. No held-out claim. Temporary server credential removed. No cloud experiment permission inferred.

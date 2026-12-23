@@ -1,0 +1,15 @@
+{
+  "scope": "local smoke only",
+  "translatedPair": {
+    "English": "D-e258bc2096664d6e9a680de49594075f",
+    "Hindi": "D-364ef99712c3466d89c8d70eb2d0cb4e",
+    "Hinglish": "D-c903054ae0e948dcbff550f6d1f8e766"
+  },
+  "runs": [
+    "R-730bfd3a0e9e43378b2f78275a1ff522",
+    "R-416621e7b1a7463d9fe48247ec66b6c3",
+    "R-021052c5e6f847d188b1858859658249",
+    "R-a0dcef19d78c44e3a7cf2a4a2ac947e4"
+  ],
+  "labels": "pending"
+}

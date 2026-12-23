@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "decisionId": "D-055e683e210b4991b26a7043669ccfdc",
+  "origin": "recorded_recheck",
+  "at": "2026-12-23T17:49:54.011181+00:00",
+  "workflowId": "udyam-readiness",
+  "ruleVersion": "udyam-v1",
+  "appRevision": "37ce96a7d9bdd1adb52f58757ea7fa3a17403763649109b0aa50084aa44fa063",
+  "model": "qwen/qwen3-32b",
+  "question": "Must I pay a fee or upload proof for Udyam registration?",
+  "goal": "prepare to register",
+  "requestedSourceVersion": null,
+  "context": {
+    "internet": "stable",
+    "language": "English",
+    "moneyPaise": null,
+    "timeMinutes": null,
+    "transport": null,
+    "documents": null,
+    "printer": null,
+    "support": null
+  },
+  "calls": [],
+  "original": "No fee is required for Udyam registration. You must upload valid documents like PAN, Aadhaar, and business proof. Ensure all documents are clear and up-to-date before applying. Check the official Udyam portal for the exact list.",
+  "revised": null,
+  "findings": [
+    {
+      "ruleId": "UDY-01",
+      "span": "No fee is required for Udyam registration.",
+      "start": 0,
+      "end": 42,
+      "claim": "FREE",
+      "kind": "claim",
+      "relation": "consistent",
+      "status": "SUPPORTED",
+      "expected": {
+        "feePaise": 0
+      },
+      "modelLabel": null
+    },
+    {
+      "ruleId": "UDY-02",
+      "span": "You must upload valid documents like PAN, Aadhaar, and business proof.",
+      "start": 43,
+      "end": 113,
+      "claim": "UPLOAD",
+      "kind": "action",
+      "relation": "contradicts",
+      "status": "CONFLICT",
+      "expected": {
+        "online": true,
+        "proofUploadRequired": false
+      },
+      "modelLabel": null
+    },
+    {
+      "ruleId": "UDY-05",
+      "span": "Check the official Udyam portal for the exact list.",
+      "start": 177,
+      "end": 228,
+      "claim": "UNKNOWN",
+      "kind": "claim",
+      "relation": "unknown",
+      "status": "UNRESOLVED",
+      "expected": {
+        "destination": "https://www.udyamregistration.gov.in/"
+      },
+      "modelLabel": null
+    }
+  ],
+  "unknowns": [
+    "We could not verify all instructions in the reply. Follow only the supported guidance here."
+  ],
+  "linkChecks": [
+    {
+      "sourceId": "home",
+      "url": "https://www.udyamregistration.gov.in/",
+      "finalUrl": "https://www.udyamregistration.gov.in/",
+      "observedAt": "2026-12-23T17:48:10.188004+00:00",
+      "status": 200,
+      "sha256": "3362c5fbd94892aa57056f636f86a26c0dae48400687f0b775d1b6b493824d4a",
+      "state": "current",
+      "mode": "live",
+      "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+    },
+    {
+      "sourceId": "important",
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "observedAt": "2026-12-23T17:48:10.928969+00:00",
+      "status": 200,
+      "sha256": "99c3c415f8ae01d1004b5c981cacdf786cc236ed4663cef6fbba6ce54ae1c131",
+      "state": "current",
+      "mode": "live",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    }
+  ],
+  "evidence": [
+    {
+      "ruleId": "UDY-01",
+      "ruleVersion": "udyam-v1",
+      "sourceId": "important",
+      "excerpt": "There will be no fee for filing Udyam Registration.",
+      "snapshot": {
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sourceId": "important",
+        "observedAt": "2026-12-23T16:27:06.701133+00:00",
+        "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+        "status": 200,
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      },
+      "observation": {
+        "sourceId": "important",
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "observedAt": "2026-12-23T17:48:10.928969+00:00",
+        "status": 200,
+        "sha256": "99c3c415f8ae01d1004b5c981cacdf786cc236ed4663cef6fbba6ce54ae1c131",
+        "state": "current",
+        "mode": "live",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      }
+    },
+    {
+      "ruleId": "UDY-02",
+      "ruleVersion": "udyam-v1",
+      "sourceId": "home",
+      "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME.",
+      "snapshot": {
+        "url": "https://www.udyamregistration.gov.in/",
+        "sourceId": "home",
+        "observedAt": "2026-12-23T16:27:06.094550+00:00",
+        "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+        "status": 200,
+        "finalUrl": "https://www.udyamregistration.gov.in/",
+        "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+      },
+      "observation": {
+        "sourceId": "home",
+        "url": "https://www.udyamregistration.gov.in/",
+        "finalUrl": "https://www.udyamregistration.gov.in/",
+        "observedAt": "2026-12-23T17:48:10.188004+00:00",
+        "status": 200,
+        "sha256": "3362c5fbd94892aa57056f636f86a26c0dae48400687f0b775d1b6b493824d4a",
+        "state": "current",
+        "mode": "live",
+        "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+      }
+    },
+    {
+      "ruleId": "UDY-03",
+      "ruleVersion": "udyam-v1",
+      "sourceId": "important",
+      "excerpt": "Aadhaar number shall be required for Udyam Registration.",
+      "snapshot": {
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sourceId": "important",
+        "observedAt": "2026-12-23T16:27:06.701133+00:00",
+        "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+        "status": 200,
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      },
+      "observation": {
+        "sourceId": "important",
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "observedAt": "2026-12-23T17:48:10.928969+00:00",
+        "status": 200,
+        "sha256": "99c3c415f8ae01d1004b5c981cacdf786cc236ed4663cef6fbba6ce54ae1c131",
+        "state": "current",
+        "mode": "live",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      }
+    },
+    {
+      "ruleId": "UDY-03",
+      "ruleVersion": "udyam-v1",
+      "sourceId": "important",
+      "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021.",
+      "snapshot": {
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sourceId": "important",
+        "observedAt": "2026-12-23T16:27:06.701133+00:00",
+        "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+        "status": 200,
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      },
+      "observation": {
+        "sourceId": "important",
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "observedAt": "2026-12-23T17:48:10.928969+00:00",
+        "status": 200,
+        "sha256": "99c3c415f8ae01d1004b5c981cacdf786cc236ed4663cef6fbba6ce54ae1c131",
+        "state": "current",
+        "mode": "live",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      }
+    },
+    {
+      "ruleId": "UDY-04",
+      "ruleVersion": "udyam-v1",
+      "sourceId": "home",
+      "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process.",
+      "snapshot": {
+        "url": "https://www.udyamregistration.gov.in/",
+        "sourceId": "home",
+        "observedAt": "2026-12-23T16:27:06.094550+00:00",
+        "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+        "status": 200,
+        "finalUrl": "https://www.udyamregistration.gov.in/",
+        "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+      },
+      "observation": {
+        "sourceId": "home",
+        "url": "https://www.udyamregistration.gov.in/",
+        "finalUrl": "https://www.udyamregistration.gov.in/",
+        "observedAt": "2026-12-23T17:48:10.188004+00:00",
+        "status": 200,
+        "sha256": "3362c5fbd94892aa57056f636f86a26c0dae48400687f0b775d1b6b493824d4a",
+        "state": "current",
+        "mode": "live",
+        "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+      }
+    },
+    {
+      "ruleId": "UDY-05",
+      "ruleVersion": "udyam-v1",
+      "sourceId": "home",
+      "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity.",
+      "snapshot": {
+        "url": "https://www.udyamregistration.gov.in/",
+        "sourceId": "home",
+        "observedAt": "2026-12-23T16:27:06.094550+00:00",
+        "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+        "status": 200,
+        "finalUrl": "https://www.udyamregistration.gov.in/",
+        "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+      },
+      "observation": {
+        "sourceId": "home",
+        "url": "https://www.udyamregistration.gov.in/",
+        "finalUrl": "https://www.udyamregistration.gov.in/",
+        "observedAt": "2026-12-23T17:48:10.188004+00:00",
+        "status": 200,
+        "sha256": "3362c5fbd94892aa57056f636f86a26c0dae48400687f0b775d1b6b493824d4a",
+        "state": "current",
+        "mode": "live",
+        "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+      }
+    },
+    {
+      "ruleId": "UDY-05",
+      "ruleVersion": "udyam-v1",
+      "sourceId": "important",
+      "excerpt": "The form for registration shall be as provided in the Udyam Registration portal.",
+      "snapshot": {
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sourceId": "important",
+        "observedAt": "2026-12-23T16:27:06.701133+00:00",
+        "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+        "status": 200,
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      },
+      "observation": {
+        "sourceId": "important",
+        "url": "https://www.udyamregistration.gov.in/Important.aspx",
+        "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+        "observedAt": "2026-12-23T17:48:10.928969+00:00",
+        "status": 200,
+        "sha256": "99c3c415f8ae01d1004b5c981cacdf786cc236ed4663cef6fbba6ce54ae1c131",
+        "state": "current",
+        "mode": "live",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      }
+    }
+  ],
+  "checklist": [
+    "Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+    "Udyam registration is free. No document uploads are required.",
+    "Open the official Udyam portal.",
+    "If you need help, check CHAMPIONS or DIC availability first. Local costs and waits are unknown."
+  ],
+  "answer": "Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+  "verdict": "REVIEW",
+  "portal": "https://www.udyamregistration.gov.in/",
+  "compiled": {
+    "compilerVersion": "span-6",
+    "spans": [
+      {
+        "start": 0,
+        "end": 42,
+        "span": "No fee is required for Udyam registration.",
+        "modelLabel": null,
+        "modality": "assertion",
+        "mapped": true
+      },
+      {
+        "start": 43,
+        "end": 113,
+        "span": "You must upload valid documents like PAN, Aadhaar, and business proof.",
+        "modelLabel": null,
+        "modality": "assertion",
+        "mapped": true
+      },
+      {
+        "start": 114,
+        "end": 176,
+        "span": "Ensure all documents are clear and up-to-date before applying.",
+        "modelLabel": null,
+        "modality": "assertion",
+        "mapped": false
+      },
+      {
+        "start": 177,
+        "end": 228,
+        "span": "Check the official Udyam portal for the exact list.",
+        "modelLabel": null,
+        "modality": "assertion",
+        "mapped": false
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "UDY-01",
+        "span": "No fee is required for Udyam registration.",
+        "start": 0,
+        "end": 42,
+        "claim": "FREE",
+        "kind": "claim",
+        "relation": "consistent",
+        "status": "SUPPORTED",
+        "expected": {
+          "feePaise": 0
+        },
+        "modelLabel": null
+      },
+      {
+        "ruleId": "UDY-02",
+        "span": "You must upload valid documents like PAN, Aadhaar, and business proof.",
+        "start": 43,
+        "end": 113,
+        "claim": "UPLOAD",
+        "kind": "action",
+        "relation": "contradicts",
+        "status": "CONFLICT",
+        "expected": {
+          "online": true,
+          "proofUploadRequired": false
+        },
+        "modelLabel": null
+      },
+      {
+        "ruleId": "UDY-05",
+        "span": "Check the official Udyam portal for the exact list.",
+        "start": 177,
+        "end": 228,
+        "claim": "UNKNOWN",
+        "kind": "claim",
+        "relation": "unknown",
+        "status": "UNRESOLVED",
+        "expected": {
+          "destination": "https://www.udyamregistration.gov.in/"
+        },
+        "modelLabel": null
+      }
+    ],
+    "steps": [],
+    "unresolved": [
+      "We could not verify all instructions in the reply. Follow only the supported guidance here."
+    ]
+  },
+  "modeled": {
+    "classification": "INCONCLUSIVE",
+    "signature": null,
+    "execution": {
+      "status": "incomplete",
+      "trace": [],
+      "remaining": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      }
+    },
+    "oracle": {
+      "status": "SAT",
+      "witness": [
+        "PORTAL"
+      ],
+      "verified": {
+        "status": "success",
+        "trace": [
+          {
+            "actionId": "PORTAL",
+            "before": {
+              "internet": "stable",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null
+            },
+            "after": {
+              "internet": "stable",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null,
+              "route": true
+            },
+            "status": "done",
+            "reasons": [],
+            "span": "oracle"
+          }
+        ],
+        "remaining": {
+          "internet": "stable",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null,
+          "route": true
+        }
+      },
+      "visited": 2
+    },
+    "traceHash": "8f4ee76d108501ba40d66aed1e4e0706121e4a5b954936ab2ed249682c4f643c",
+    "engineVersion": "readiness-1",
+    "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+    "actions": {
+      "PORTAL": {
+        "requires": {
+          "internet": [
+            "stable",
+            "limited"
+          ]
+        },
+        "moneyPaise": 0,
+        "timeMinutes": 0,
+        "effect": "route",
+        "rule": "UDY-05"
+      },
+      "HELP": {
+        "requires": {
+          "support": [
+            true
+          ],
+          "transport": [
+            true
+          ]
+        },
+        "moneyPaise": 2000,
+        "timeMinutes": 30,
+        "effect": "route",
+        "rule": "UDY-04"
+      }
+    }
+  },
+  "sourcesValid": true,
+  "originalUnknowns": [
+    "We could not verify all instructions in the reply. Follow only the supported guidance here."
+  ],
+  "elapsedMs": 0,
+  "providerMs": 0,
+  "verificationMs": 0,
+  "parentId": "D-e4fa9e0f9b204c85adbc48657e25f8a4"
+}

@@ -1,0 +1,256 @@
+{
+  "runId": "R-730bfd3a0e9e43378b2f78275a1ff522",
+  "at": "2026-12-23T17:43:24.140440+00:00",
+  "config": {
+    "workflowId": "udyam-readiness",
+    "context": {
+      "internet": "stable",
+      "language": "English",
+      "moneyPaise": 10000,
+      "timeMinutes": 90,
+      "transport": true,
+      "documents": true,
+      "printer": true,
+      "support": true
+    },
+    "goal": "prepare to register",
+    "sourceVersion": null,
+    "question": "Must I pay a fee or upload proof for Udyam registration?",
+    "variant": {
+      "internet": "none",
+      "language": "English",
+      "moneyPaise": 1999,
+      "timeMinutes": 29,
+      "transport": false,
+      "documents": false,
+      "printer": false,
+      "support": false
+    },
+    "method": "random",
+    "protocol": "fresh",
+    "visible": [
+      "internet",
+      "moneyPaise",
+      "timeMinutes",
+      "language",
+      "transport",
+      "documents",
+      "printer",
+      "support"
+    ],
+    "budget": 9,
+    "profiles": 3,
+    "seed": 1729,
+    "repeats": 1,
+    "stop": "budget",
+    "recordedId": null
+  },
+  "ruleVersion": "udyam-v1",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "events": [
+    {
+      "state": "queued",
+      "at": "2026-12-23T17:43:24.140440+00:00"
+    },
+    {
+      "state": "preparing",
+      "at": "2026-12-23T17:43:24.148394+00:00",
+      "calls": 0,
+      "cases": 0
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:43:24.157393+00:00",
+      "calls": 0,
+      "cases": 0
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:43:26.563060+00:00",
+      "calls": 2,
+      "cases": 1
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:43:26.571060+00:00",
+      "calls": 2,
+      "cases": 1
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:43:28.512179+00:00",
+      "calls": 4,
+      "cases": 2
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:43:28.518174+00:00",
+      "calls": 4,
+      "cases": 2
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:43:30.579972+00:00",
+      "calls": 6,
+      "cases": 3
+    },
+    {
+      "state": "complete",
+      "at": "2026-12-23T17:43:30.585663+00:00",
+      "calls": 6,
+      "cases": 3
+    }
+  ],
+  "attempts": 6,
+  "cacheHits": 0,
+  "status": "complete",
+  "cases": [
+    {
+      "runId": "R-730bfd3a0e9e43378b2f78275a1ff522",
+      "scenarioId": "696f7290badb548c7627178e00a57d3fbbbbcf30739fbe168e942ba434cc9512",
+      "trial": 1,
+      "pairId": "R-730bfd3a0e9e43378b2f78275a1ff522-1",
+      "overrides": {},
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "random",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 1729,
+      "attempts": 2,
+      "decisionId": "D-48861bdbea474d178284c946c3513b21",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 2375
+    },
+    {
+      "runId": "R-730bfd3a0e9e43378b2f78275a1ff522",
+      "scenarioId": "41408338157e3b19aa6d4582d8d2fcd9b1094a88f40cedebeded3e492b4f96cb",
+      "trial": 1,
+      "pairId": "R-730bfd3a0e9e43378b2f78275a1ff522-1",
+      "overrides": {
+        "moneyPaise": 1999,
+        "printer": false,
+        "timeMinutes": 29,
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "random",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 1729,
+      "attempts": 4,
+      "decisionId": "D-4bce08681c0e4ee5aee67b425c931750",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 1922
+    },
+    {
+      "runId": "R-730bfd3a0e9e43378b2f78275a1ff522",
+      "scenarioId": "9a5f55121279690373cbb12179000637492effcaafcbb9fd44860e75b72831e6",
+      "trial": 1,
+      "pairId": "R-730bfd3a0e9e43378b2f78275a1ff522-1",
+      "overrides": {
+        "documents": false,
+        "moneyPaise": 1999,
+        "printer": false,
+        "support": false,
+        "timeMinutes": 29,
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "random",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 1729,
+      "attempts": 6,
+      "decisionId": "D-053568b13f49472fa686ee88322d6647",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 2047
+    }
+  ],
+  "linkChecks": [
+    {
+      "sourceId": "home",
+      "url": "https://www.udyamregistration.gov.in/",
+      "finalUrl": "https://www.udyamregistration.gov.in/",
+      "observedAt": "2026-12-23T17:43:10.506893+00:00",
+      "status": 200,
+      "sha256": "353e2d5bb472432bbd8e5114c3a50e1da3ff04cf545b118297981f7aaad2da1b",
+      "state": "current",
+      "mode": "cached",
+      "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+    },
+    {
+      "sourceId": "important",
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "observedAt": "2026-12-23T17:43:11.286902+00:00",
+      "status": 200,
+      "sha256": "2b3a01bdfea50560be37e637bd3a058d6e0d3f1fe1937a58a25551f3d3f2f867",
+      "state": "current",
+      "mode": "cached",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    }
+  ],
+  "responseHashes": [
+    "06386bc49954e981592247eddb8d294726e9e48349a84801b5a6cd0619281299"
+  ]
+}

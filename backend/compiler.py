@@ -6,7 +6,7 @@ from . import provider
 from .config import URLS
 from .sources import RULES
 
-VERSION = "span-4"
+VERSION = "span-6"
 FACTS = {rule["ruleId"]: rule["fact"] for rule in RULES}
 FREE = "Udyam registration is free."
 PAPER = "No document uploads are required."
@@ -75,7 +75,13 @@ KNOWN.extend(
     ]
 )
 # Whole clauses only. A fee mentioned beside an unsupported instruction is not a proof.
+DOCUMENT = r"(?:pan(?: card)?|aadhaar(?: card)?|gstin|(?:business|address|identity|bank) proof|bank (?:statement|account details)|certificates?)"
 CONFLICTS = [
+    (
+        "UPLOAD",
+        "02",
+        rf"(?:yes, )?(?:you )?(?:must |need to |have to |should )?upload (?:your )?(?:(?:valid |supporting |scanned )?documents (?:like|such as|including) )?{DOCUMENT}(?:(?:, (?:and )?| and | or ){DOCUMENT}){{0,7}}(?: for verification)?",
+    ),
     (
         "PAY",
         "01",
@@ -100,6 +106,11 @@ def segments(raw):
         s = match.group().strip()
         if s:
             base = match.start() + match.group().index(s)
+            contrast = re.search(r", (?:but|however|yet) ", s, re.IGNORECASE)
+            if contrast:
+                yield base, s[: contrast.start()]
+                yield base + contrast.end(), s[contrast.end() :]
+                continue
             split = re.search(
                 r"\s+(?:and|but) (?=(?:upload|pay|visit|open|send)\b)", s, re.IGNORECASE
             )
@@ -186,7 +197,9 @@ def compile_text(raw, ledger=None):
             if (
                 idx
                 and not re.search(
-                    r"\b(?:photos|images|forms|files|and|or)\b", parts[idx - 1][1], re.IGNORECASE
+                    r"\b(?:photos|images|forms|files|and|or)\b",
+                    parts[idx - 1][1],
+                    re.IGNORECASE,
                 )
                 and re.fullmatch(
                     r"upload (?:them|these|those)(?: before (?:attempting to )?(?:register|registration))?",

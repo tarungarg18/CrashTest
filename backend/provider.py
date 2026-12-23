@@ -67,7 +67,7 @@ def call(messages, ledger, schema=None):
         "model": cfg.EXTRACTOR if schema else cfg.MODEL_ID,
         "messages": messages,
         "temperature": 0,
-        "max_tokens": 170 if schema is None else 256,
+        "max_tokens": (768 if cfg.CLOUD else 170) if schema is None else 256,
     }
     if schema:
         body["response_format"] = {
