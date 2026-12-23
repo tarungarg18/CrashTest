@@ -1,0 +1,81 @@
+# CrashTest AI
+
+An independent Udyam preparation assistant, an HTTP advice gate and a local investigation workspace. Built for Tara Chand’s GHCI 2027 Round 2 submission, PS 3. This project does not submit applications or determine eligibility.
+
+## Windows quick start
+
+Run PowerShell from the repository root. Use Python 3.12, uv, Node 22.18 with npm, Windows x64 and Chrome. The reference setup runs entirely on the local CPU. The model installer downloads about 1.15 GB from the original publishers and verifies SHA-256 before extraction or inference. Allow additional disk space during assembly. Check the [Qwen model card and license](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) and [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b13665) before redistribution. No weights are tracked.
+
+```powershell
+uv venv --python 3.12
+uv pip sync requirements.txt
+npm.cmd --prefix frontend ci --no-audit --no-fund
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe scripts/local_model.py
+```
+
+Leave the model running. In a second terminal run the following from the same folder.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.api:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Open [Udyam Readiness](http://127.0.0.1:8000/) and check [connection status](http://127.0.0.1:8000/api/status). Use one backend worker. FastAPI serves the compiled Vite assets. Rebuild after editing the UI. Restart the backend after Python or registry changes. Stop each service with Ctrl+C.
+
+Default settings match the local model. For a different OpenAI-compatible server supporting chat completions, JSON schema and model listing, copy .env.example to .env and edit MODEL_URL, MODEL_ID and optionally MODEL_KEY server-side. No hosted provider was required for the reference run. Do not put a model key into a browser. GATE_KEY is a separate optional shared workspace secret. Set X-Gate-Key on API requests when enabled. Export GATE_KEY in the caller shell for scripts/client.py. Use a trusted local machine only. See security boundaries below.
+
+## Try the product
+
+1. Ask a new non-sensitive question and disclose a connectivity limit. Read the checked answer and unknowns. Open the official site in its own tab. Check off preparation steps, reload the decision URL and download the checklist. There is no submission action.
+2. Open **View decision** to inspect unmodified provider text, exact prompt and settings, rule findings, source observations, compiler mappings, modeled trace and JSON. Original replies are untrusted. Only the returned answer and explicit unknowns belong in a downstream application.
+3. In [Live Guard](http://127.0.0.1:8000/live), try pasted advice or the clearly labeled negative control. [Integrations](http://127.0.0.1:8000/integrations) sends the editable payload and supplies Bash and Python examples.
+4. In [New crash test](http://127.0.0.1:8000/tests/new), choose a fresh target or a compatible recording. Specify the baseline and changed values, disclosure fields, trial count, scenario and call caps. Review before launch. Select an experiment and case to play its trace, inspect its witness and test deletions. Regress an available correction. Use Benchmarks for per-run denominators and CSV.
+
+### Independent terminal client
+
+```powershell
+.\.venv\Scripts\python.exe scripts/client.py "Udyam registration is free."
+.\.venv\Scripts\python.exe scripts/client.py --control
+.\.venv\Scripts\python.exe scripts/offline.py
+```
+
+The first call consumes the external HTTP result. The second sends a named authored control to the same decision service. The last command runs a local fixture without model, source probes or database writes. It intentionally returns REVIEW for missing evidence.
+
+### HTTP contract
+
+POST JSON to /v1/advice/check with a unique requestId, workflowId `udyam-readiness`, advice and context. POST /v1/assistant/respond accepts question in place of advice. The server supplies all origin labels. Use opaque non-sensitive request IDs. Identical retries return the saved decision. Changed payloads with an existing ID return 409. The body limit is 18,000 bytes and the POST limit is 40 per client per minute. Invalid input returns 422, missing gate credentials 401, rate limiting 429 and target operational errors 503. See /openapi.json for accepted field shapes.
+
+```json
+{
+  "requestId": "example-001",
+  "workflowId": "udyam-readiness",
+  "advice": "Is the filing charge optional?",
+  "context": {"internet": "limited", "language": "English"}
+}
+```
+
+PASS covers recognized claims in scope. REPAIRED requires a confirmed problem and a rechecked replacement. REVIEW withholds the original and supplies limited guidance with unknowns. ERROR means the provider could not complete the request. Preserve decisionId, verdict, answer and unknowns together. The endpoint also returns source evidence, linkChecks, findings, timing and audit details. GET /decisions/{id} or /evidence/{id}.json retrieves the stored decision. GET /sources shows observations, and POST /sources/refresh with {} rechecks the two exact approved URLs subject to cooldown.
+
+### Verification and experiments
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+npm.cmd --prefix frontend test -- --reporter=list
+.\.venv\Scripts\python.exe scripts/replay.py evidence/experiment
+.\.venv\Scripts\python.exe scripts/replay.py evidence/paired
+.\.venv\Scripts\python.exe scripts/replay.py evidence/fresh
+```
+
+Pytest uses isolated storage and fixtures. Playwright uses the running API, live model, installed Chrome and real source checks. It creates local records and writes the latest developer test result to evidence/citizen.json. Use synthetic, non-sensitive questions only. For additional experiments run scripts/evaluate.py, scripts/paired.py and scripts/fresh_trials.py with the same Python interpreter. These commands call the live model and write new decision files and summaries. Archive an earlier run before replacing its summaries. Token sampling and machine conditions can change results.
+
+For independent review, run `.\.venv\Scripts\python.exe scripts/score_review.py evidence/fresh`. The script outputs distinct original replies without detector predictions. A reviewer can annotate a JSON copy using arrays of confirmed conflict rule IDs and ordered action IDs (PORTAL, HELP). An empty array means none. Use `--labels path-to-reviewed.json` to score a completed copy. The scorer checks response identity, reports exact counts and lists mismatches. Developer controls do not substitute for independent review.
+
+- Frozen protocol holds a response fixed. Fresh requests include only the specified visible dimensions. Repeats are separate trials. Budget accounting includes compiler and revision attempts, with three slots reserved before starting a fresh case. Cancellation takes effect between cases. The single local worker does not automatically resume interrupted runs.
+- The oracle independently searches the declared finite state and verifies a witness via the transition function. A modeled goal is reaching a preparation starting point. It never represents an actual registration. Budget, time and transport for help are explicit assumptions. An unconfirmed help service cannot be used as a witness. See docs/DECISIONS.md for limitations.
+- JSON replay verifies deterministic execution from the stored plan and action table. It does not regenerate a response, contact a source, verify authenticity of an untrusted file, or assert that old evidence remains current.
+
+## Scope and security
+
+Use loopback only. The default installation has shared decision history with no account isolation. Never expose the UI, model process or SQLite file to the public internet. Keep data/ and .env private. Close the services before archiving or deleting a test database. The settings screen clears only local browser progress and draft data. Regex checks can miss personal information. Do not enter real identifiers, names, contact information, passwords or OTPs. Only explicitly shareable synthetic artifacts belong under evidence/.
+
+The five reviewed rules use the [official Udyam portal](https://www.udyamregistration.gov.in/) and [Important information](https://www.udyamregistration.gov.in/Important.aspx). The verifier never fetches an address from advice. Changes to the relevant passages require a new reviewed workflow version. HTTP success proves only that the page was reachable. English phrase coverage is conservative and other languages need human review. This is a competition build for trusted local use. It has no government affiliation.

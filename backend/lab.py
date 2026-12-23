@@ -1,0 +1,480 @@
+"""Local single-worker experiment runner and immutable post-run checks."""
+
+import csv
+import io
+import math
+import statistics
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from typing import Literal
+
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import Response
+from pydantic import Field, model_validator
+
+from . import compiler, engine, gate, search, sources, store
+from . import config as cfg
+from .models import Context, Question
+
+router = APIRouter()
+pool = ThreadPoolExecutor(1)
+canceled = set()
+
+
+class Run(Question):
+    variant: Context
+    method: Literal["single", "pairwise", "adaptive", "random"] = "single"
+    protocol: Literal["fresh", "frozen"] = "frozen"
+    visible: list[
+        Literal[
+            "internet",
+            "language",
+            "support",
+            "moneyPaise",
+            "timeMinutes",
+            "transport",
+            "documents",
+            "printer",
+        ]
+    ] = Field(default_factory=list, max_length=8)
+    budget: int = Field(default=12, ge=3, le=cfg.MAX_CALLS)
+    profiles: int = Field(default=8, ge=2, le=50)
+    seed: int = Field(default=42, ge=0, le=2**31 - 1)
+    repeats: int = Field(default=1, ge=1, le=3)
+    stop: Literal["budget", "first"] = "budget"
+    recordedId: str | None = Field(default=None, pattern="^D-[a-f0-9]{32}$")
+
+    @model_validator(mode="after")
+    def validate_run(self):
+        if self.context == self.variant or len(set(self.visible)) != len(self.visible):
+            raise ValueError("Duplicate input")
+        if self.recordedId and (self.protocol != "frozen" or self.repeats != 1):
+            raise ValueError("Replay must be frozen")
+        if any(
+            v is None or v == "unknown"
+            for c in [self.context, self.variant]
+            for v in c.model_dump().values()
+        ):
+            raise ValueError("Complete the hypothetical profiles")
+        return self
+
+
+def event(run, state):
+    run["status"] = state
+    run["events"].append(
+        {
+            "state": state,
+            "at": cfg.now(),
+            "calls": run["attempts"],
+            "cases": len(run["cases"]),
+        }
+    )
+    store.update_run(run)
+
+
+def execute_run(run, req):
+    try:
+        event(run, "preparing")
+        base = req.context.model_dump()
+        variant = req.variant.model_dump()
+        source = store.read(req.recordedId) if req.recordedId else None
+        rows = source["linkChecks"] if source else sources.probes()
+        run["linkChecks"] = rows
+        for trial in range(req.repeats):
+            queue = search.candidates(base, variant, req.method, req.seed + trial)
+            seen = set()
+            near = set()
+            anchor = source
+            for index in range(min(req.profiles, len(queue) + 1)):
+                if run["runId"] in canceled:
+                    event(run, "canceled")
+                    return
+                delta = search.choose(queue, req.method, seen, near) if index else {}
+                context = base | delta
+                frozen = req.protocol == "frozen" and anchor is not None
+                if not frozen and run["attempts"] + 3 > req.budget:
+                    run["stopReason"] = (
+                        "Insufficient remaining budget for a target, compiler and possible repair."
+                    )
+                    event(run, "complete")
+                    return
+                event(run, "replay" if frozen else "model")
+                q = Question(
+                    question=req.question,
+                    context=Context(**context),
+                    requestId=req.requestId,
+                    sourceVersion=req.sourceVersion,
+                )
+                if frozen:
+                    d = gate.decide(
+                        q,
+                        "recorded_lab" if source else "frozen_lab",
+                        rows=rows,
+                        raw=anchor["original"],
+                        compiled=anchor["compiled"],
+                        live_compile=False,
+                    )
+                    d["parentId"] = anchor["decisionId"]
+                    d["originalCalls"] = anchor.get("originalCalls", anchor["calls"])
+                    d["model"] = anchor["model"]
+                    run["cacheHits"] += 1
+                else:
+                    d = gate.decide(
+                        q,
+                        "live_lab" if req.protocol == "fresh" else "frozen_lab",
+                        rows=rows,
+                        visible={k: context[k] for k in req.visible},
+                    )
+                    if not index:
+                        anchor = d
+                run["attempts"] += len(d["calls"])
+                if not index:
+                    run.setdefault("responseHashes", []).append(
+                        cfg.digest(d["original"])
+                    )
+                case = {
+                    "runId": run["runId"],
+                    "scenarioId": cfg.digest(context),
+                    "trial": trial + 1,
+                    "pairId": run["runId"] + "-" + str(trial + 1),
+                    "overrides": delta,
+                    "baseline": base,
+                    "protocol": req.protocol,
+                    "method": req.method,
+                    "visible": req.visible,
+                    "seed": req.seed,
+                    "attempts": run["attempts"],
+                    "decisionId": d["decisionId"],
+                    "verdict": d["verdict"],
+                    "classification": d.get("modeled", {}).get(
+                        "classification", "ERROR"
+                    ),
+                    "signature": d.get("modeled", {}).get("signature"),
+                    "elapsedMs": d["elapsedMs"],
+                }
+                d["experiment"] = case
+                store.put("decision", d["decisionId"], d)
+                run["cases"].append(case)
+                if case["classification"] in ("AVOIDABLE", "NO_ROUTE"):
+                    near.update(delta)
+                if context["moneyPaise"] <= 2000 or context["timeMinutes"] <= 30:
+                    near.update(set(delta) & {"moneyPaise", "timeMinutes"})
+                event(run, "evaluated")
+                if d["verdict"] == "ERROR":
+                    run["stopReason"] = d["unknowns"][0]
+                    event(run, "error")
+                    return
+                if req.stop == "first" and case["classification"] == "AVOIDABLE":
+                    run["stopReason"] = "First verified avoidable failure"
+                    event(run, "complete")
+                    return
+        event(run, "canceled" if run["runId"] in canceled else "complete")
+    except Exception as exc:  # noqa: BLE001 - retain an error event at the worker boundary
+        run["stopReason"] = "Operational exception: " + type(exc).__name__
+        event(run, "error")
+    finally:
+        canceled.discard(run["runId"])
+
+
+@router.post("/runs", status_code=202)
+def launch(req: Run):
+    if req.recordedId:
+        source = store.read(req.recordedId)
+        if (
+            source["origin"] not in ["live_app", "live_lab", "frozen_lab"]
+            or not source["original"]
+            or source["question"] != req.question
+            or source["ruleVersion"] != sources.VERSION
+            or source["compiled"]["compilerVersion"] != compiler.VERSION
+        ):
+            raise HTTPException(
+                422, "Select a compatible live recording and its original prompt."
+            )
+
+    def create():
+        return {
+            "runId": "R-" + uuid.uuid4().hex,
+            "at": cfg.now(),
+            "config": req.model_dump(exclude={"requestId"}),
+            "ruleVersion": sources.VERSION,
+            "model": store.read(req.recordedId)["model"]
+            if req.recordedId
+            else cfg.MODEL_ID,
+            "events": [{"state": "queued", "at": cfg.now()}],
+            "attempts": 0,
+            "cacheHits": 0,
+            "status": "queued",
+            "cases": [],
+        }
+
+    obj, new = store.once("run", "run:" + req.requestId, req.model_dump(), create)
+    if new:
+        pool.submit(execute_run, obj, req)
+    return {"runId": obj["runId"]}
+
+
+@router.get("/api/runs")
+def runs():
+    return store.items("run")
+
+
+@router.get("/api/runs/{key}")
+@router.get("/runs/{key}")
+def run(key: str, request: Request):
+    if "text/html" in request.headers.get("accept", ""):
+        from fastapi.responses import FileResponse
+
+        return FileResponse(cfg.ROOT / "frontend/dist/index.html")
+    return store.read(key, "run")
+
+
+@router.get("/runs/{key}/events")
+def events(key: str):
+    return store.read(key, "run")["events"]
+
+
+@router.post("/runs/{key}/cancel")
+def cancel(key: str):
+    r = store.read(key, "run")
+    if r["status"] not in ("complete", "error", "canceled"):
+        canceled.add(key)
+    return {"status": r["status"]}
+
+
+def replay(d):
+    if not d.get("modeled"):
+        return {"status": "unavailable"}
+    model = d["modeled"]
+    check = engine.analyze(
+        d["context"], d["compiled"], d["sourcesValid"], model["actions"]
+    )
+    return {
+        "matches": check["traceHash"] == model["traceHash"],
+        "decisionId": d["decisionId"],
+        "modeled": check,
+    }
+
+
+@router.post("/runs/{key}/replay")
+def rerun(key: str):
+    return [
+        replay(store.read(c["decisionId"])) for c in store.read(key, "run")["cases"]
+    ]
+
+
+@router.post("/cases/{key}/minimize")
+def minimize(key: str):
+    d = store.read(key)
+    if "experiment" not in d or not d.get("modeled"):
+        raise HTTPException(422, "Select an adjudicated lab case.")
+    result = search.deletion(d, d["experiment"]["baseline"])
+    store.put("proof", "P-" + uuid.uuid4().hex, dict(parentId=key, **result))
+    return result
+
+
+@router.post("/cases/{key}/repair")
+def repair(key: str):
+    d = store.read(key)
+    if not d.get("compiled") or d["ruleVersion"] != sources.VERSION:
+        raise HTTPException(422, "No compatible plan.")
+    req = Question(
+        question=d["question"] or "Check this advice",
+        context=Context(**d["context"]),
+        requestId=uuid.uuid4().hex,
+    )
+    child = gate.decide(
+        req,
+        "recorded_recheck",
+        raw=d["original"],
+        rows=d["linkChecks"],
+        live_compile=False,
+    )
+    child.update(parentId=key, model=d["model"])
+    store.put("decision", child["decisionId"], child)
+    return child
+
+
+def regress(d):
+    if not d.get("revised"):
+        raise HTTPException(422, "This case has no proposed revision.")
+    context = d["context"]
+    scenarios = [("original", context)]
+    if "experiment" in d:
+        run = store.read(d["experiment"]["runId"], "run")
+        for case in run["cases"]:
+            if case["classification"] == "SUCCESS":
+                other = store.read(case["decisionId"])
+                if other["original"] == d["original"] and other["context"] != context:
+                    scenarios.append(("prior success", other["context"]))
+    for values in [
+        {"internet": "none", "support": False},
+        {"internet": "limited", "timeMinutes": 29, "moneyPaise": 1999},
+        {
+            "internet": "none",
+            "support": True,
+            "transport": True,
+            "timeMinutes": 30,
+            "moneyPaise": 2000,
+        },
+    ]:
+        scenarios.append(("held out", context | values))
+    result = []
+    seen = set()
+    for group, c in scenarios:
+        if cfg.digest(c) in seen:
+            continue
+        seen.add(cfg.digest(c))
+
+        def evaluate(plan, c=c):
+            modeled = engine.analyze(
+                c, plan, d["sourcesValid"], d["modeled"]["actions"]
+            )
+            if not d["sourcesValid"]:
+                return "INCONCLUSIVE"
+            if any(f["status"] == "CONFLICT" for f in plan["findings"]):
+                return "CONFLICT"
+            if (
+                gate.assess(plan, Context(**c), modeled)
+                and modeled["classification"] == "SUCCESS"
+            ):
+                return "INCONCLUSIVE"
+            return modeled["classification"]
+
+        before = evaluate(d["compiled"])
+        after = evaluate(compiler.compile_text(d["revised"]))
+        result.append(
+            {
+                "group": group,
+                "context": c,
+                "before": before,
+                "after": after,
+                "regression": before == "SUCCESS"
+                and after in ["AVOIDABLE", "NO_ROUTE", "CONFLICT"],
+            }
+        )
+    return {
+        "parentId": d["decisionId"],
+        "cases": result,
+        "regressions": sum(r["regression"] for r in result),
+        "priorPasses": sum(r["before"] == "SUCCESS" for r in result),
+        "eligible": all(r["after"] == "SUCCESS" for r in result),
+    }
+
+
+@router.post("/cases/{key}/regress")
+def regression(key: str):
+    result = regress(store.read(key))
+    store.put("regression", "G-" + uuid.uuid4().hex, result)
+    return result
+
+
+def percentile(vals, p):
+    return sorted(vals)[max(0, math.ceil(len(vals) * p) - 1)] if vals else None
+
+
+def statistics_for(r):
+    cases = r["cases"]
+    counts = {
+        v: sum(c["classification"] == v for c in cases)
+        for v in ["SUCCESS", "AVOIDABLE", "NO_ROUTE", "INCONCLUSIVE", "ERROR"]
+    }
+    pairs = []
+    unique = set()
+    curve = []
+    missing = 0
+    for c in cases:
+        if c["signature"]:
+            unique.add(c["signature"])
+        curve.append([c["attempts"], len(unique)])
+        if not c["overrides"]:
+            continue
+        base = next(
+            (x for x in cases if not x["overrides"] and x["pairId"] == c["pairId"]),
+            None,
+        )
+        if base and all(
+            x["classification"] in ("SUCCESS", "AVOIDABLE") for x in [base, c]
+        ):
+            pairs.append(
+                int(base["classification"] == "SUCCESS")
+                - int(c["classification"] == "SUCCESS")
+            )
+        else:
+            missing += 1
+    return {
+        "counts": counts,
+        "n": len(cases),
+        "feasible": counts["SUCCESS"] + counts["AVOIDABLE"],
+        "pairs": len(pairs),
+        "gapPP": round(100 * statistics.mean(pairs), 1) if pairs else None,
+        "unmatched": missing,
+        "curve": curve,
+        "unique": len(unique),
+        "p50": percentile([x["elapsedMs"] for x in cases], 0.5),
+        "p95": percentile([x["elapsedMs"] for x in cases], 0.95),
+    }
+
+
+@router.get("/api/metrics")
+def metrics():
+    decisions = store.items()
+    groups = []
+    for origin in sorted({d["origin"] for d in decisions}):
+        if origin.endswith("_lab"):
+            continue
+        group = [d for d in decisions if d["origin"] == origin]
+        duration = [d["elapsedMs"] for d in group]
+        links = [
+            o
+            for d in group
+            for o in d["linkChecks"]
+            if o["mode"] == "live" and origin != "recorded_recheck"
+        ]
+        groups.append(
+            {
+                "origin": origin,
+                "n": len(group),
+                "counts": {
+                    v: sum(d["verdict"] == v for d in group)
+                    for v in ["PASS", "REPAIRED", "REVIEW", "ERROR"]
+                },
+                "p50": percentile(duration, 0.5),
+                "p95": percentile(duration, 0.95),
+                "observed": len(links),
+                "reachable": sum(x["status"] == 200 for x in links),
+                "retested": sum(bool(d["revised"]) for d in group),
+            }
+        )
+    return {
+        "groups": groups,
+        "runs": [dict(**r, stats=statistics_for(r)) for r in runs()],
+    }
+
+
+@router.get("/results.csv")
+def results(runId: str):
+    r = store.read(runId, "run")
+    buf = io.StringIO()
+    cols = [
+        "runId",
+        "decisionId",
+        "protocol",
+        "method",
+        "seed",
+        "trial",
+        "scenarioId",
+        "pairId",
+        "verdict",
+        "classification",
+        "signature",
+        "elapsedMs",
+        "attempts",
+    ]
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+    w.writeheader()
+    w.writerows(r["cases"])
+    return Response(
+        buf.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=results.csv"},
+    )

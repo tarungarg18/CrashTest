@@ -1,0 +1,296 @@
+{
+  "parentId": "D-f0f8eb4720e747b5b55b0853b2b42b50",
+  "cases": [
+    {
+      "group": "original",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": false,
+        "printer": true,
+        "support": true
+      },
+      "before": "AVOIDABLE",
+      "after": "INCONCLUSIVE",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "before": "SUCCESS",
+      "after": "SUCCESS",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 90,
+        "transport": false,
+        "documents": true,
+        "printer": true,
+        "support": false
+      },
+      "before": "SUCCESS",
+      "after": "AVOIDABLE",
+      "regression": true
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": false,
+        "documents": true,
+        "printer": true,
+        "support": false
+      },
+      "before": "SUCCESS",
+      "after": "AVOIDABLE",
+      "regression": true
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": false,
+        "printer": true,
+        "support": true
+      },
+      "before": "INCONCLUSIVE",
+      "after": "AVOIDABLE",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": false,
+        "documents": false,
+        "printer": true,
+        "support": true
+      },
+      "before": "INCONCLUSIVE",
+      "after": "AVOIDABLE",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "before": "INCONCLUSIVE",
+      "after": "AVOIDABLE",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "before": "SUCCESS",
+      "after": "AVOIDABLE",
+      "regression": true
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": true,
+        "printer": true,
+        "support": false
+      },
+      "before": "SUCCESS",
+      "after": "AVOIDABLE",
+      "regression": true
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "before": "INCONCLUSIVE",
+      "after": "AVOIDABLE",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "before": "SUCCESS",
+      "after": "AVOIDABLE",
+      "regression": true
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": false,
+        "printer": true,
+        "support": false
+      },
+      "before": "INCONCLUSIVE",
+      "after": "AVOIDABLE",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 90,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "before": "INCONCLUSIVE",
+      "after": "AVOIDABLE",
+      "regression": false
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": false
+      },
+      "before": "SUCCESS",
+      "after": "AVOIDABLE",
+      "regression": true
+    },
+    {
+      "group": "prior success",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "before": "SUCCESS",
+      "after": "AVOIDABLE",
+      "regression": true
+    },
+    {
+      "group": "held out",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": false,
+        "printer": true,
+        "support": false
+      },
+      "before": "NO_ROUTE",
+      "after": "NO_ROUTE",
+      "regression": false
+    },
+    {
+      "group": "held out",
+      "context": {
+        "internet": "limited",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": false,
+        "printer": true,
+        "support": true
+      },
+      "before": "INCONCLUSIVE",
+      "after": "AVOIDABLE",
+      "regression": false
+    },
+    {
+      "group": "held out",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 2000,
+        "timeMinutes": 30,
+        "transport": true,
+        "documents": false,
+        "printer": true,
+        "support": true
+      },
+      "before": "AVOIDABLE",
+      "after": "INCONCLUSIVE",
+      "regression": false
+    }
+  ],
+  "regressions": 7,
+  "priorPasses": 8,
+  "eligible": false
+}

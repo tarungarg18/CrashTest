@@ -1,0 +1,1366 @@
+{
+  "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+  "at": "2026-12-23T16:51:28.698222+00:00",
+  "config": {
+    "workflowId": "udyam-readiness",
+    "requestId": "0a95cd465c2248aabdbab10d0b8f4c9b",
+    "context": {
+      "internet": "stable",
+      "language": "English",
+      "moneyPaise": 10000,
+      "timeMinutes": 90,
+      "transport": true,
+      "documents": true,
+      "printer": true,
+      "support": true
+    },
+    "goal": "prepare to register",
+    "sourceVersion": null,
+    "question": "I want to begin Udyam registration. Which site should I visit first? Answer with a single short action, without a link.",
+    "variant": {
+      "internet": "none",
+      "language": "English",
+      "moneyPaise": 1999,
+      "timeMinutes": 29,
+      "transport": false,
+      "documents": false,
+      "printer": false,
+      "support": false
+    },
+    "method": "adaptive",
+    "protocol": "frozen",
+    "visible": [
+      "internet",
+      "moneyPaise",
+      "timeMinutes",
+      "language",
+      "transport",
+      "documents",
+      "printer",
+      "support"
+    ],
+    "budget": 3,
+    "profiles": 25,
+    "seed": 8191,
+    "repeats": 1,
+    "stop": "budget",
+    "recordedId": "D-b9530b881e034a118e0a2a5f5d14a89d"
+  },
+  "ruleVersion": "udyam-v1",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "events": [
+    {
+      "state": "queued",
+      "at": "2026-12-23T16:51:28.700266+00:00"
+    },
+    {
+      "state": "preparing",
+      "at": "2026-12-23T16:51:28.706862+00:00",
+      "calls": 0,
+      "cases": 0
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:28.728479+00:00",
+      "calls": 0,
+      "cases": 0
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:28.757791+00:00",
+      "calls": 0,
+      "cases": 1
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:28.766242+00:00",
+      "calls": 0,
+      "cases": 1
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:28.784738+00:00",
+      "calls": 0,
+      "cases": 2
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:28.792724+00:00",
+      "calls": 0,
+      "cases": 2
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:28.813637+00:00",
+      "calls": 0,
+      "cases": 3
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:28.822763+00:00",
+      "calls": 0,
+      "cases": 3
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:28.845612+00:00",
+      "calls": 0,
+      "cases": 4
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:28.854142+00:00",
+      "calls": 0,
+      "cases": 4
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:28.873286+00:00",
+      "calls": 0,
+      "cases": 5
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:28.886483+00:00",
+      "calls": 0,
+      "cases": 5
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:28.927940+00:00",
+      "calls": 0,
+      "cases": 6
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:28.946847+00:00",
+      "calls": 0,
+      "cases": 6
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.003782+00:00",
+      "calls": 0,
+      "cases": 7
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.033178+00:00",
+      "calls": 0,
+      "cases": 7
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.089760+00:00",
+      "calls": 0,
+      "cases": 8
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.107373+00:00",
+      "calls": 0,
+      "cases": 8
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.160216+00:00",
+      "calls": 0,
+      "cases": 9
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.186097+00:00",
+      "calls": 0,
+      "cases": 9
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.229948+00:00",
+      "calls": 0,
+      "cases": 10
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.262147+00:00",
+      "calls": 0,
+      "cases": 10
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.343426+00:00",
+      "calls": 0,
+      "cases": 11
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.429833+00:00",
+      "calls": 0,
+      "cases": 11
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.470037+00:00",
+      "calls": 0,
+      "cases": 12
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.485540+00:00",
+      "calls": 0,
+      "cases": 12
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.620496+00:00",
+      "calls": 0,
+      "cases": 13
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.636223+00:00",
+      "calls": 0,
+      "cases": 13
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.733417+00:00",
+      "calls": 0,
+      "cases": 14
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.784407+00:00",
+      "calls": 0,
+      "cases": 14
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:29.835059+00:00",
+      "calls": 0,
+      "cases": 15
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:29.852070+00:00",
+      "calls": 0,
+      "cases": 15
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:30.102946+00:00",
+      "calls": 0,
+      "cases": 16
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:30.126229+00:00",
+      "calls": 0,
+      "cases": 16
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:30.225288+00:00",
+      "calls": 0,
+      "cases": 17
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:30.253076+00:00",
+      "calls": 0,
+      "cases": 17
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:30.310568+00:00",
+      "calls": 0,
+      "cases": 18
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:30.326028+00:00",
+      "calls": 0,
+      "cases": 18
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:30.434782+00:00",
+      "calls": 0,
+      "cases": 19
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:31.329004+00:00",
+      "calls": 0,
+      "cases": 19
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:34.330586+00:00",
+      "calls": 0,
+      "cases": 20
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:34.437583+00:00",
+      "calls": 0,
+      "cases": 20
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:34.683808+00:00",
+      "calls": 0,
+      "cases": 21
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:34.780536+00:00",
+      "calls": 0,
+      "cases": 21
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:34.974899+00:00",
+      "calls": 0,
+      "cases": 22
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:35.019729+00:00",
+      "calls": 0,
+      "cases": 22
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:35.118171+00:00",
+      "calls": 0,
+      "cases": 23
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:35.163674+00:00",
+      "calls": 0,
+      "cases": 23
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:35.370494+00:00",
+      "calls": 0,
+      "cases": 24
+    },
+    {
+      "state": "replay",
+      "at": "2026-12-23T16:51:35.414009+00:00",
+      "calls": 0,
+      "cases": 24
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T16:51:35.518286+00:00",
+      "calls": 0,
+      "cases": 25
+    },
+    {
+      "state": "complete",
+      "at": "2026-12-23T16:51:35.572088+00:00",
+      "calls": 0,
+      "cases": 25
+    }
+  ],
+  "attempts": 0,
+  "cacheHits": 25,
+  "status": "complete",
+  "cases": [
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "696f7290badb548c7627178e00a57d3fbbbbcf30739fbe168e942ba434cc9512",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {},
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-95c72347d33f4c0aa1752f067792da5f",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "7bb5784c72b0177891a08b71d2dc9d6d23718c0a61e8aba97fa78f870441674b",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "documents": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-7604651dbdf348259d01ade3327e77e0",
+      "verdict": "REVIEW",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 0
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "40c3f6c9be534d04840ef2754ec744f57f492a8f89ac43a82aaeef70eae7e3b3",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "timeMinutes": 29
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-da65d7deb4a34a18ac95ca4125505b82",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 0
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "4a2165839dda255b6fc4c6f10bb8f8707c36cbfe23003a3d244e90f60146d6c6",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "moneyPaise": 1999
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-7bdaa6ee1d4346e389cc206b9c308a15",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 0
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "4df939944132da852d9c372df83e40e7622c9a5a390d477028b98ae2af2ee278",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "internet": "none"
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-8036d9e4f7d84ebdbf7b17a697b8da3f",
+      "verdict": "REPAIRED",
+      "classification": "AVOIDABLE",
+      "signature": "PORTAL:internet",
+      "elapsedMs": 0
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "15ad7cbb0dc5ac8f39f1b5d0619b9d776edaecaf7db02fa88c59e3e3ab08b1d9",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "printer": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-4c9cecbaf6ec4b0da9ba8009968b95f8",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "89911b5ac31f6d52cb5877459d162d70baeba2099dd0ae45ceb3be308ac24989",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-685008b2ce26480c928743a9f97e9c73",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 15
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "7222f88b886aab3d033619842305aadfe4a66d8eeee69f6d2773f49dd6f90cfe",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "support": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-37685d9acaa3452e9ad501bcb54e8411",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "3377b2d684fdbd8423e0390d825a778a0c0197d56ba5b09141f5bbbac1e29752",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "moneyPaise": 1999,
+        "timeMinutes": 29
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-2eca08d5ef3d49f7ba25175bb0d43403",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "e665e867a08b528b4e28d0153b984fea4d84b11128def652e9804bb7c4284184",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "internet": "none",
+        "timeMinutes": 29
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-c292f495edc848f4965064e827853588",
+      "verdict": "REVIEW",
+      "classification": "NO_ROUTE",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "dce4f7013229ac24fded8c2c5ebe9578463fcf8e52d834b1095523eaf6635fdf",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "internet": "none",
+        "moneyPaise": 1999
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-f96d4318c43d44d7afdee5b9d5dbcb2e",
+      "verdict": "REVIEW",
+      "classification": "NO_ROUTE",
+      "signature": null,
+      "elapsedMs": 15
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "d373e76bc1ed9a1a3fd184d2fa922e46f6952b73aa3171215d76a344b66409d6",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "documents": false,
+        "internet": "none"
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-342d51dce5be4e75ba17b4b9c735a9bf",
+      "verdict": "REVIEW",
+      "classification": "AVOIDABLE",
+      "signature": "PORTAL:internet",
+      "elapsedMs": 0
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "a9495d981d20052cf7da1afd94b3159376fb8778c31e013efafc9c75dd5715fa",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "documents": false,
+        "moneyPaise": 1999
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-1d696693fb174b03b47111afa7731950",
+      "verdict": "REVIEW",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 63
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "a425003f1457bf6cfc6048108bb37d24af4d3a3ce2ef4efdb3ee7d6664077299",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "documents": false,
+        "timeMinutes": 29
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-dba5920f055848afad5beee5177389fc",
+      "verdict": "REVIEW",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "3f7844040a57c20dd4c53cef30a51f874c638f52557af6b09d7e0d4278f73edb",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "documents": false,
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-7b2960f948f34f9a977152688a12c413",
+      "verdict": "REVIEW",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "60e5e7d962ef6ba900053ee2600e87be9970a623c53221c97dad5197038f4a57",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "moneyPaise": 1999,
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-336077b95483406c8d7b2b83cd57f02d",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 62
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "ae4d09cef95bb9d50f6e94c2a72ec49825b47a987c8adbca3225fdb3513fcde2",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "documents": false,
+        "printer": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-fd8c17d84e6d4756aa1a1f7cde283821",
+      "verdict": "REVIEW",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 15
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "9fcb5086b58a3d242c3d41f7566008718cf871dbfd57405379381bb86da125db",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "internet": "none",
+        "support": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-12e47a2383bc48c186699dd42b92a6e3",
+      "verdict": "REVIEW",
+      "classification": "NO_ROUTE",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "2b7b792ce9d75a6c66f637e88a98c4b4e507a05135c5185871ed969ece062fd5",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "support": false,
+        "timeMinutes": 29
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-31b48c6eff9948218ef82b6fda5a6ee3",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 32
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "9578f87ae7eb5cd9e830c405fd215b0508927f1d5e3022f0e45f158462bf21a5",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "moneyPaise": 1999,
+        "support": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-1fd4cce91acc42c2b0e00044f4859842",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 1860
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "09969f1eb2561b067d9457a2e0639253a4cbc065ae579a0814c0b5a9e56c4bb8",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "documents": false,
+        "support": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-0eaee668f13042f796832b15c0a0a1fd",
+      "verdict": "REVIEW",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 141
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "e87f822004d6cf311d19964500229eeb009b94ac3fd52c08368a7dd0ee6b28ce",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "support": false,
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-25363b93759441c5a7a86bac2e464f84",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 31
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "a16015a1012d3a768d81c6721c29dababe3229f6d9c6c556e49eb95c67f1d109",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "internet": "none",
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-3438bbb4854f4c6db6b5ef9ba63c984a",
+      "verdict": "REVIEW",
+      "classification": "NO_ROUTE",
+      "signature": null,
+      "elapsedMs": 16
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "dab099eda8b648867410a3fc6cd8930a119d02b8739e0d96760f316c01737298",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "timeMinutes": 29,
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-17a1c7c80f824b18860f52b611c8ce07",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 62
+    },
+    {
+      "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+      "scenarioId": "6ee80ea11f626fbcc86d66d6f2a8fbc66776e2b9e907b2f1a926cca205ebdd44",
+      "trial": 1,
+      "pairId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a-1",
+      "overrides": {
+        "printer": false,
+        "transport": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "frozen",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 8191,
+      "attempts": 0,
+      "decisionId": "D-68b6a505ed9442c9af92f68013fc259b",
+      "verdict": "PASS",
+      "classification": "SUCCESS",
+      "signature": null,
+      "elapsedMs": 31
+    }
+  ],
+  "linkChecks": [
+    {
+      "sourceId": "home",
+      "url": "https://www.udyamregistration.gov.in/",
+      "finalUrl": "https://www.udyamregistration.gov.in/",
+      "observedAt": "2026-12-23T16:51:08.424572+00:00",
+      "status": 200,
+      "sha256": "a1ad53bf2fd76bc0479c17014f705fff0db4e80d26d49e77d00103fcbba7e4b6",
+      "state": "current",
+      "mode": "live",
+      "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+    },
+    {
+      "sourceId": "important",
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "observedAt": "2026-12-23T16:51:09.234681+00:00",
+      "status": 200,
+      "sha256": "eb6ab32dc556b0c05af66d4fdfcf03c4ea8e9b74fdefbae31fdede9a71805078",
+      "state": "current",
+      "mode": "live",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    }
+  ],
+  "responseHashes": [
+    "2c2d7d62e7ba0bb43c98aaf607ad2897cfec9722eea33d0080f13d79ba4aaae9"
+  ]
+}

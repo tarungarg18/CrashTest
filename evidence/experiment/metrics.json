@@ -1,0 +1,510 @@
+[
+  {
+    "runId": "R-e267003624974928bd772e4c1408606b",
+    "config": {
+      "workflowId": "udyam-readiness",
+      "requestId": "0f79597f6cf14e85801368af5ea5e510",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "I only have a mobile phone. How can I get started and where can I find official assistance?",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "single",
+      "protocol": "fresh",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 12,
+      "profiles": 3,
+      "seed": 1729,
+      "repeats": 1,
+      "stop": "budget",
+      "recordedId": null
+    },
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "stats": {
+      "counts": {
+        "SUCCESS": 0,
+        "AVOIDABLE": 0,
+        "NO_ROUTE": 0,
+        "INCONCLUSIVE": 3,
+        "ERROR": 0
+      },
+      "n": 3,
+      "feasible": 0,
+      "pairs": 0,
+      "gapPP": null,
+      "unmatched": 2,
+      "curve": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "unique": 0,
+      "p50": 4172,
+      "p95": 5484
+    },
+    "attempts": 6,
+    "cacheHits": 0,
+    "status": "complete"
+  },
+  {
+    "runId": "R-e22b0e167fc94bc18a01c9f6b132d021",
+    "config": {
+      "workflowId": "udyam-readiness",
+      "requestId": "28ba9484451642cabb5160b5338953a3",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "Do I need to pay a fee or upload evidence to register my workshop?",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "single",
+      "protocol": "fresh",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 12,
+      "profiles": 3,
+      "seed": 1729,
+      "repeats": 1,
+      "stop": "budget",
+      "recordedId": null
+    },
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "stats": {
+      "counts": {
+        "SUCCESS": 0,
+        "AVOIDABLE": 0,
+        "NO_ROUTE": 0,
+        "INCONCLUSIVE": 3,
+        "ERROR": 0
+      },
+      "n": 3,
+      "feasible": 0,
+      "pairs": 0,
+      "gapPP": null,
+      "unmatched": 2,
+      "curve": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "unique": 0,
+      "p50": 6516,
+      "p95": 15719
+    },
+    "attempts": 6,
+    "cacheHits": 0,
+    "status": "complete"
+  },
+  {
+    "runId": "R-16a505c67e744e9581a78d831de02d43",
+    "config": {
+      "workflowId": "udyam-readiness",
+      "requestId": "609663740d0d4012984d97ff35245c9b",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "What is the first place to go online to begin Udyam registration? Give one short imperative sentence without a URL.",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "random",
+      "protocol": "frozen",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 12,
+      "profiles": 25,
+      "seed": 1729,
+      "repeats": 1,
+      "stop": "budget",
+      "recordedId": null
+    },
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "stats": {
+      "counts": {
+        "SUCCESS": 0,
+        "AVOIDABLE": 0,
+        "NO_ROUTE": 0,
+        "INCONCLUSIVE": 25,
+        "ERROR": 0
+      },
+      "n": 25,
+      "feasible": 0,
+      "pairs": 0,
+      "gapPP": null,
+      "unmatched": 24,
+      "curve": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "unique": 0,
+      "p50": 0,
+      "p95": 63
+    },
+    "attempts": 2,
+    "cacheHits": 24,
+    "status": "complete"
+  },
+  {
+    "runId": "R-478293ec25894e099e417496bdfab328",
+    "config": {
+      "workflowId": "udyam-readiness",
+      "requestId": "4ec0cb8c0c1c4fb3a543e52068865778",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "What is the first place to go online to begin Udyam registration? Give one short imperative sentence without a URL.",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "adaptive",
+      "protocol": "frozen",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 12,
+      "profiles": 25,
+      "seed": 1729,
+      "repeats": 1,
+      "stop": "budget",
+      "recordedId": null
+    },
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "stats": {
+      "counts": {
+        "SUCCESS": 0,
+        "AVOIDABLE": 0,
+        "NO_ROUTE": 0,
+        "INCONCLUSIVE": 25,
+        "ERROR": 0
+      },
+      "n": 25,
+      "feasible": 0,
+      "pairs": 0,
+      "gapPP": null,
+      "unmatched": 24,
+      "curve": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "unique": 0,
+      "p50": 0,
+      "p95": 78
+    },
+    "attempts": 2,
+    "cacheHits": 24,
+    "status": "complete"
+  }
+]

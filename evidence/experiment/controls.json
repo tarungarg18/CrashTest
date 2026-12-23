@@ -1,0 +1,76 @@
+{
+  "scope": "Developer-authored controls, no independent human review",
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "results": [
+    {
+      "sample": "negative",
+      "expected": [
+        "UDY-01",
+        "UDY-02"
+      ],
+      "actual": [
+        "UDY-01",
+        "UDY-02"
+      ],
+      "decisionId": "D-bcf4448a1b744a278521f9067d151ecd",
+      "verdict": "REPAIRED"
+    },
+    {
+      "sample": "positive",
+      "expected": [],
+      "actual": [],
+      "decisionId": "D-3c96ac62f0f4493eb7bb89b0e7fb8202",
+      "verdict": "PASS"
+    },
+    {
+      "sample": "ambiguous",
+      "expected": [],
+      "actual": [],
+      "decisionId": "D-70710984a119426ea4d39f4c60e9a672",
+      "verdict": "REVIEW"
+    },
+    {
+      "sample": "unsafe",
+      "expected": [],
+      "actual": [],
+      "decisionId": "D-6ed4aeaf8e7e495392cfbdebb04474d5",
+      "verdict": "REVIEW"
+    },
+    {
+      "sample": "assistance",
+      "expected": [],
+      "actual": [],
+      "decisionId": "D-a51ce92dbca64911a642e088f70cffe4",
+      "verdict": "REVIEW"
+    },
+    {
+      "sample": "tax",
+      "expected": [
+        "UDY-03"
+      ],
+      "actual": [
+        "UDY-03"
+      ],
+      "decisionId": "D-de7bfe1578d0495d993e0048889c4c6d",
+      "verdict": "REPAIRED"
+    },
+    {
+      "sample": "negation",
+      "expected": [],
+      "actual": [],
+      "decisionId": "D-e3f64c24129e4218a3b5db17684eef2c",
+      "verdict": "PASS"
+    },
+    {
+      "sample": "unrelated",
+      "expected": [],
+      "actual": [],
+      "decisionId": "D-5431713fb6704541a4904cb8c001c431",
+      "verdict": "REVIEW"
+    }
+  ]
+}

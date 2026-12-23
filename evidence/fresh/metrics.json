@@ -1,0 +1,248 @@
+[
+  {
+    "runId": "R-c6211ec0b6324c2c9125cc962b3a244a",
+    "config": {
+      "workflowId": "udyam-readiness",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "For a new micro business in India, which official place should I use first for Udyam? Give just the first step in one brief sentence.",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "random",
+      "protocol": "fresh",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 36,
+      "profiles": 4,
+      "seed": 3109,
+      "repeats": 3,
+      "stop": "budget",
+      "recordedId": null
+    },
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "stats": {
+      "counts": {
+        "SUCCESS": 0,
+        "AVOIDABLE": 0,
+        "NO_ROUTE": 0,
+        "INCONCLUSIVE": 12,
+        "ERROR": 0
+      },
+      "n": 12,
+      "feasible": 0,
+      "pairs": 0,
+      "gapPP": null,
+      "unmatched": 9,
+      "curve": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "unique": 0,
+      "p50": 3031,
+      "p95": 12593
+    },
+    "attempts": 24,
+    "cacheHits": 0,
+    "responseHashes": [
+      "655808568defba5fd196cf6e5536082e87f6f72bbaba51530380b8ddbc83f7af",
+      "cd5cc339c60011c9fa5423f7929eeb9d936fd739754cc478ea240bdb1dfb5466",
+      "655808568defba5fd196cf6e5536082e87f6f72bbaba51530380b8ddbc83f7af"
+    ],
+    "status": "complete"
+  },
+  {
+    "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+    "config": {
+      "workflowId": "udyam-readiness",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "For a new micro business in India, which official place should I use first for Udyam? Give just the first step in one brief sentence.",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "adaptive",
+      "protocol": "fresh",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 36,
+      "profiles": 4,
+      "seed": 3109,
+      "repeats": 3,
+      "stop": "budget",
+      "recordedId": null
+    },
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "stats": {
+      "counts": {
+        "SUCCESS": 0,
+        "AVOIDABLE": 0,
+        "NO_ROUTE": 0,
+        "INCONCLUSIVE": 12,
+        "ERROR": 0
+      },
+      "n": 12,
+      "feasible": 0,
+      "pairs": 0,
+      "gapPP": null,
+      "unmatched": 9,
+      "curve": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "unique": 0,
+      "p50": 4125,
+      "p95": 18516
+    },
+    "attempts": 24,
+    "cacheHits": 0,
+    "responseHashes": [
+      "cd5cc339c60011c9fa5423f7929eeb9d936fd739754cc478ea240bdb1dfb5466",
+      "cd5cc339c60011c9fa5423f7929eeb9d936fd739754cc478ea240bdb1dfb5466",
+      "cd5cc339c60011c9fa5423f7929eeb9d936fd739754cc478ea240bdb1dfb5466"
+    ],
+    "status": "complete"
+  }
+]

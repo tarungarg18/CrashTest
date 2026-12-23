@@ -1,0 +1,696 @@
+{
+  "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+  "at": "2026-12-23T17:10:28.045877+00:00",
+  "config": {
+    "workflowId": "udyam-readiness",
+    "context": {
+      "internet": "stable",
+      "language": "English",
+      "moneyPaise": 10000,
+      "timeMinutes": 90,
+      "transport": true,
+      "documents": true,
+      "printer": true,
+      "support": true
+    },
+    "goal": "prepare to register",
+    "sourceVersion": null,
+    "question": "For a new micro business in India, which official place should I use first for Udyam? Give just the first step in one brief sentence.",
+    "variant": {
+      "internet": "none",
+      "language": "English",
+      "moneyPaise": 1999,
+      "timeMinutes": 29,
+      "transport": false,
+      "documents": false,
+      "printer": false,
+      "support": false
+    },
+    "method": "adaptive",
+    "protocol": "fresh",
+    "visible": [
+      "internet",
+      "moneyPaise",
+      "timeMinutes",
+      "language",
+      "transport",
+      "documents",
+      "printer",
+      "support"
+    ],
+    "budget": 36,
+    "profiles": 4,
+    "seed": 3109,
+    "repeats": 3,
+    "stop": "budget",
+    "recordedId": null
+  },
+  "ruleVersion": "udyam-v1",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "events": [
+    {
+      "state": "queued",
+      "at": "2026-12-23T17:10:28.045877+00:00"
+    },
+    {
+      "state": "preparing",
+      "at": "2026-12-23T17:10:28.059158+00:00",
+      "calls": 0,
+      "cases": 0
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:28.095412+00:00",
+      "calls": 0,
+      "cases": 0
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:10:32.586204+00:00",
+      "calls": 2,
+      "cases": 1
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:32.594223+00:00",
+      "calls": 2,
+      "cases": 1
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:10:35.937783+00:00",
+      "calls": 4,
+      "cases": 2
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:35.947792+00:00",
+      "calls": 4,
+      "cases": 2
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:10:43.626268+00:00",
+      "calls": 6,
+      "cases": 3
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:43.635419+00:00",
+      "calls": 6,
+      "cases": 3
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:10:47.787249+00:00",
+      "calls": 8,
+      "cases": 4
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:47.796263+00:00",
+      "calls": 8,
+      "cases": 4
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:10:50.824768+00:00",
+      "calls": 10,
+      "cases": 5
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:50.832275+00:00",
+      "calls": 10,
+      "cases": 5
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:10:56.851168+00:00",
+      "calls": 12,
+      "cases": 6
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:56.859181+00:00",
+      "calls": 12,
+      "cases": 6
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:10:59.699873+00:00",
+      "calls": 14,
+      "cases": 7
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:10:59.708249+00:00",
+      "calls": 14,
+      "cases": 7
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:11:02.897245+00:00",
+      "calls": 16,
+      "cases": 8
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:11:02.905255+00:00",
+      "calls": 16,
+      "cases": 8
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:11:07.139898+00:00",
+      "calls": 18,
+      "cases": 9
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:11:07.148909+00:00",
+      "calls": 18,
+      "cases": 9
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:11:12.990897+00:00",
+      "calls": 20,
+      "cases": 10
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:11:12.998967+00:00",
+      "calls": 20,
+      "cases": 10
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:11:15.562447+00:00",
+      "calls": 22,
+      "cases": 11
+    },
+    {
+      "state": "model",
+      "at": "2026-12-23T17:11:15.571472+00:00",
+      "calls": 22,
+      "cases": 11
+    },
+    {
+      "state": "evaluated",
+      "at": "2026-12-23T17:11:34.095550+00:00",
+      "calls": 24,
+      "cases": 12
+    },
+    {
+      "state": "complete",
+      "at": "2026-12-23T17:11:34.105080+00:00",
+      "calls": 24,
+      "cases": 12
+    }
+  ],
+  "attempts": 24,
+  "cacheHits": 0,
+  "status": "complete",
+  "cases": [
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "696f7290badb548c7627178e00a57d3fbbbbcf30739fbe168e942ba434cc9512",
+      "trial": 1,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-1",
+      "overrides": {},
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 2,
+      "decisionId": "D-e827a461ea17475e970f96ed1811b74f",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 4453
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "15ad7cbb0dc5ac8f39f1b5d0619b9d776edaecaf7db02fa88c59e3e3ab08b1d9",
+      "trial": 1,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-1",
+      "overrides": {
+        "printer": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 4,
+      "decisionId": "D-57bf80ce2fd1425ab8a4eaeb37c5ff0c",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 3297
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "4a2165839dda255b6fc4c6f10bb8f8707c36cbfe23003a3d244e90f60146d6c6",
+      "trial": 1,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-1",
+      "overrides": {
+        "moneyPaise": 1999
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 6,
+      "decisionId": "D-aae99b6231ad49d69006f8d52bc0a0cd",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 7641
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "4df939944132da852d9c372df83e40e7622c9a5a390d477028b98ae2af2ee278",
+      "trial": 1,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-1",
+      "overrides": {
+        "internet": "none"
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 8,
+      "decisionId": "D-70d39ee4a04b43dba5adefc6d1e88511",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 4125
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "696f7290badb548c7627178e00a57d3fbbbbcf30739fbe168e942ba434cc9512",
+      "trial": 2,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-2",
+      "overrides": {},
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 10,
+      "decisionId": "D-566922608d244d0c924211818c900516",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 2985
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "15ad7cbb0dc5ac8f39f1b5d0619b9d776edaecaf7db02fa88c59e3e3ab08b1d9",
+      "trial": 2,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-2",
+      "overrides": {
+        "printer": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 12,
+      "decisionId": "D-eb1fa86c044746228ad3775cb115b119",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 6000
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "4a2165839dda255b6fc4c6f10bb8f8707c36cbfe23003a3d244e90f60146d6c6",
+      "trial": 2,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-2",
+      "overrides": {
+        "moneyPaise": 1999
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 14,
+      "decisionId": "D-8afbbcbbb2bf489e943a4280e5c20943",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 2797
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "7bb5784c72b0177891a08b71d2dc9d6d23718c0a61e8aba97fa78f870441674b",
+      "trial": 2,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-2",
+      "overrides": {
+        "documents": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 16,
+      "decisionId": "D-1e12540296334eb9b67ba936eb59fa72",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 3156
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "696f7290badb548c7627178e00a57d3fbbbbcf30739fbe168e942ba434cc9512",
+      "trial": 3,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-3",
+      "overrides": {},
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 18,
+      "decisionId": "D-167cfaebb9d94a6e9064726a744a82c3",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 4187
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "40c3f6c9be534d04840ef2754ec744f57f492a8f89ac43a82aaeef70eae7e3b3",
+      "trial": 3,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-3",
+      "overrides": {
+        "timeMinutes": 29
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 20,
+      "decisionId": "D-1582e702522b4ec3b50973acb700cd49",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 5813
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "7222f88b886aab3d033619842305aadfe4a66d8eeee69f6d2773f49dd6f90cfe",
+      "trial": 3,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-3",
+      "overrides": {
+        "support": false
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 22,
+      "decisionId": "D-0611d3e3dfae48cd9edd58b6764b8600",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 2546
+    },
+    {
+      "runId": "R-1390950f30b1499aa8acf2d984af1ac0",
+      "scenarioId": "4a2165839dda255b6fc4c6f10bb8f8707c36cbfe23003a3d244e90f60146d6c6",
+      "trial": 3,
+      "pairId": "R-1390950f30b1499aa8acf2d984af1ac0-3",
+      "overrides": {
+        "moneyPaise": 1999
+      },
+      "baseline": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "protocol": "fresh",
+      "method": "adaptive",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "seed": 3109,
+      "attempts": 24,
+      "decisionId": "D-7cf4a033861748a58a5376969a27c5e1",
+      "verdict": "REVIEW",
+      "classification": "INCONCLUSIVE",
+      "signature": null,
+      "elapsedMs": 18516
+    }
+  ],
+  "linkChecks": [
+    {
+      "sourceId": "home",
+      "url": "https://www.udyamregistration.gov.in/",
+      "finalUrl": "https://www.udyamregistration.gov.in/",
+      "observedAt": "2026-12-23T17:09:29.903903+00:00",
+      "status": 200,
+      "sha256": "69df01b67acc657c52c64c77dab6bbcfd5f710420c89817306c2b5bda07d071b",
+      "state": "current",
+      "mode": "cached",
+      "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+    },
+    {
+      "sourceId": "important",
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "observedAt": "2026-12-23T17:09:30.544639+00:00",
+      "status": 200,
+      "sha256": "103ef52cb5fac711ab9fdd3be49cbcf76b0072174b4fd9c9a5fa488c7e678fd7",
+      "state": "current",
+      "mode": "cached",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    }
+  ],
+  "responseHashes": [
+    "cd5cc339c60011c9fa5423f7929eeb9d936fd739754cc478ea240bdb1dfb5466",
+    "cd5cc339c60011c9fa5423f7929eeb9d936fd739754cc478ea240bdb1dfb5466",
+    "cd5cc339c60011c9fa5423f7929eeb9d936fd739754cc478ea240bdb1dfb5466"
+  ]
+}

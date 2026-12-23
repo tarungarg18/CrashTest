@@ -1,0 +1,69 @@
+{
+  "certified": true,
+  "overrides": {
+    "internet": "none"
+  },
+  "trials": [
+    {
+      "removed": "internet",
+      "remaining": {},
+      "scenarioHash": "696f7290badb548c7627178e00a57d3fbbbbcf30739fbe168e942ba434cc9512",
+      "classification": "SUCCESS",
+      "signature": null,
+      "oracle": {
+        "status": "SAT",
+        "witness": [
+          "HELP"
+        ],
+        "verified": {
+          "status": "success",
+          "trace": [
+            {
+              "actionId": "HELP",
+              "before": {
+                "internet": "stable",
+                "language": "English",
+                "moneyPaise": 10000,
+                "timeMinutes": 90,
+                "transport": true,
+                "documents": true,
+                "printer": true,
+                "support": true
+              },
+              "after": {
+                "internet": "stable",
+                "language": "English",
+                "moneyPaise": 8000,
+                "timeMinutes": 60,
+                "transport": true,
+                "documents": true,
+                "printer": true,
+                "support": true,
+                "route": true
+              },
+              "status": "done",
+              "reasons": [],
+              "span": "oracle"
+            }
+          ],
+          "remaining": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": 8000,
+            "timeMinutes": 60,
+            "transport": true,
+            "documents": true,
+            "printer": true,
+            "support": true,
+            "route": true
+          }
+        },
+        "visited": 2
+      },
+      "traceHash": "4b1a47be08f9a349575fa521c4e8fcd6d5e7df4e2e8b1f78f1cf139fe203b156"
+    }
+  ],
+  "signature": "PORTAL:internet",
+  "scope": "Frozen plan, same signature. One-factor deletions only.",
+  "reason": null
+}

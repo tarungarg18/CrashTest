@@ -1,0 +1,346 @@
+[
+  {
+    "runId": "R-df4cfe4eb0cb4790a8552e616e0cf1f4",
+    "stats": {
+      "counts": {
+        "SUCCESS": 14,
+        "AVOIDABLE": 1,
+        "NO_ROUTE": 10,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "n": 25,
+      "feasible": 15,
+      "pairs": 14,
+      "gapPP": 7.1,
+      "unmatched": 10,
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "unique": 1,
+      "p50": 16,
+      "p95": 156
+    },
+    "responseHashes": [
+      "2c2d7d62e7ba0bb43c98aaf607ad2897cfec9722eea33d0080f13d79ba4aaae9"
+    ],
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "attempts": 0,
+    "config": {
+      "workflowId": "udyam-readiness",
+      "requestId": "0ead15398e8e4558973359c4ab748043",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "I want to begin Udyam registration. Which site should I visit first? Answer with a single short action, without a link.",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "random",
+      "protocol": "frozen",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 3,
+      "profiles": 25,
+      "seed": 8191,
+      "repeats": 1,
+      "stop": "budget",
+      "recordedId": "D-b9530b881e034a118e0a2a5f5d14a89d"
+    }
+  },
+  {
+    "runId": "R-f0ac5dc59f6f496ba0adf5487b49ca2a",
+    "stats": {
+      "counts": {
+        "SUCCESS": 19,
+        "AVOIDABLE": 2,
+        "NO_ROUTE": 4,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "n": 25,
+      "feasible": 21,
+      "pairs": 20,
+      "gapPP": 10.0,
+      "unmatched": 4,
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "unique": 1,
+      "p50": 16,
+      "p95": 141
+    },
+    "responseHashes": [
+      "2c2d7d62e7ba0bb43c98aaf607ad2897cfec9722eea33d0080f13d79ba4aaae9"
+    ],
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "attempts": 0,
+    "config": {
+      "workflowId": "udyam-readiness",
+      "requestId": "0a95cd465c2248aabdbab10d0b8f4c9b",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      },
+      "goal": "prepare to register",
+      "sourceVersion": null,
+      "question": "I want to begin Udyam registration. Which site should I visit first? Answer with a single short action, without a link.",
+      "variant": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 1999,
+        "timeMinutes": 29,
+        "transport": false,
+        "documents": false,
+        "printer": false,
+        "support": false
+      },
+      "method": "adaptive",
+      "protocol": "frozen",
+      "visible": [
+        "internet",
+        "moneyPaise",
+        "timeMinutes",
+        "language",
+        "transport",
+        "documents",
+        "printer",
+        "support"
+      ],
+      "budget": 3,
+      "profiles": 25,
+      "seed": 8191,
+      "repeats": 1,
+      "stop": "budget",
+      "recordedId": "D-b9530b881e034a118e0a2a5f5d14a89d"
+    }
+  }
+]

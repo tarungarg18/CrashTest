@@ -1,0 +1,26 @@
+# CrashTest AI v2 implementation plan
+
+The release gate is an actual protected Udyam preparation journey. Work proceeds by dependencies. The local workspace starts with AGENTS.md and the revised 31-page brief only.
+
+## A · Protected delivery (P0)
+
+1. Establish a Windows clean install with isolated Python, pinned dependencies, React/TS/Vite, SQLite, pytest and Playwright. Keep model artifacts and secrets outside Git. Verify a local CPU provider if no key exists. Keep fixture invocation explicit.
+2. Retrieve both approved official pages. Record reviewed normalized excerpts, timestamps, hashes, exact paths and typed rules UDY-01 through 05. Separate transport observations from reviewed text. Bound GETs and reject redirects, unsafe DNS, unreviewed changes and stale evidence.
+3. Implement one decision service behind POST /v1/advice/check and /v1/assistant/respond. Bound and validate requests, reject sensitive input, derive origin and enforce replay-safe IDs. Preserve raw consented text, prompt, version, compiler spans, unresolved coverage, latency, evidence and checked answer. Recompile grounded corrections under identical evidence and context. Fail closed.
+4. Build /, /live, /integrations, /workflows and /evidence/:id in the original palette. Provide checklist progress and download, actual portal navigation, inspectable proofs and a standalone Python caller.
+5. Gate expansion on real model + source + API + browser exercise. Check conflict, clean, ambiguity, stale/missing evidence, unsafe destination, operational errors, privacy and duplicate IDs. Record actual outcomes and any unavailable dependencies.
+
+## B · Investigation (P0, depends on A)
+
+1. Define preparation-only action costs, resources, effects and assumptions. Implement deterministic first-block trace and independent finite witness search. Test the page 24 interaction separately with no public fixture workflow.
+2. Use the same gate for matched frozen and fresh trials. Add idempotent run launch, progress, cancel, retained errors, seeded boundary/pairwise, adaptive and random selection, scenario deduplication and attempt budgets. Freeze versions and distinguish disclosed inputs.
+3. Validate deletion proofs against the same signature and oracle with all final removals. Recompile witness revisions. Compare on prior successes and held-out profiles, retain regression and unknown outcomes.
+4. Connect /tests/new, /runs/:id, /failures, /repair/:caseId, /overview and /benchmarks. Show real stored populations separately. Export JSON and CSV and replay deterministic traces.
+
+## C · Release evidence (depends on A and B)
+
+1. Run separately labeled controls and unseen real prompts. Report exact denominators, unmatched pairs, errors, uncertainty, link observations, p50/p95, rule detection and discovery efficiency. No human validation claims without independent labeling.
+2. Clean-install exercise, backend unit/integration, external request, real browser, keyboard and accessibility checks at 1440/1024/768/390. Verify export round trips, empty and failure states and responsive layouts.
+3. Update README, PROGRESS and docs/DECISIONS with commands, artifacts, risks and reproducible demo. Keep the development database private.
+
+P1 after core includes /settings, additional usable providers, independently reviewed languages and workflows, larger suites, SDK and report polish. Never activate draft policy, accept arbitrary probe URLs, submit registrations or use illustrative metrics.

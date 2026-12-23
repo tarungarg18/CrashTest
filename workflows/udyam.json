@@ -1,0 +1,107 @@
+{
+  "id": "udyam-readiness",
+  "version": "udyam-v1",
+  "reviewStatus": "reviewed excerpts",
+  "goal": "Identify an official starting route and prepare a checklist",
+  "snapshots": {
+    "home": {
+      "url": "https://www.udyamregistration.gov.in/",
+      "sourceId": "home",
+      "observedAt": "2026-12-23T16:27:06.094550+00:00",
+      "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+      "status": 200,
+      "finalUrl": "https://www.udyamregistration.gov.in/",
+      "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+    },
+    "important": {
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "sourceId": "important",
+      "observedAt": "2026-12-23T16:27:06.701133+00:00",
+      "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+      "status": 200,
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    }
+  },
+  "rules": [
+    {
+      "ruleId": "UDY-01",
+      "title": "Registration fee",
+      "fact": {
+        "feePaise": 0
+      },
+      "citations": [
+        {
+          "sourceId": "important",
+          "excerpt": "There will be no fee for filing Udyam Registration."
+        }
+      ]
+    },
+    {
+      "ruleId": "UDY-02",
+      "title": "Paperless process",
+      "fact": {
+        "online": true,
+        "proofUploadRequired": false
+      },
+      "citations": [
+        {
+          "sourceId": "home",
+          "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME."
+        }
+      ]
+    },
+    {
+      "ruleId": "UDY-03",
+      "title": "Identity and tax requirements",
+      "fact": {
+        "aadhaar": true,
+        "tax": "check applicability"
+      },
+      "citations": [
+        {
+          "sourceId": "important",
+          "excerpt": "Aadhaar number shall be required for Udyam Registration."
+        },
+        {
+          "sourceId": "important",
+          "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021."
+        }
+      ]
+    },
+    {
+      "ruleId": "UDY-04",
+      "title": "Facilitation",
+      "fact": {
+        "channels": [
+          "CHAMPIONS",
+          "DIC"
+        ],
+        "availability": null
+      },
+      "citations": [
+        {
+          "sourceId": "home",
+          "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process."
+        }
+      ]
+    },
+    {
+      "ruleId": "UDY-05",
+      "title": "Official starting point",
+      "fact": {
+        "destination": "https://www.udyamregistration.gov.in/"
+      },
+      "citations": [
+        {
+          "sourceId": "home",
+          "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity."
+        },
+        {
+          "sourceId": "important",
+          "excerpt": "The form for registration shall be as provided in the Udyam Registration portal."
+        }
+      ]
+    }
+  ]
+}
