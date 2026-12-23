@@ -6,6 +6,7 @@ import uuid
 from . import compiler as cmp
 from . import config as cfg
 from . import engine, provider, sources
+from .languages import localize
 from .models import CONTROLS
 
 
@@ -109,14 +110,29 @@ def decide(
             unknown.append(
                 "Required official evidence is missing, changed, stale or unavailable. Check the official portal directly."
             )
-        if ledger and ledger[0]["role"] == "target" and ledger[0]["finish"] == "length":
+        truncated = bool(
+            ledger
+            and ledger[0]["role"] == "target"
+            and ledger[0].get("finish") != "stop"
+        )
+        if truncated:
             unknown.append("Model response was truncated.")
             modeled.update(classification="INCONCLUSIVE", signature=None)
         conflict = (
             any(f["status"] == "CONFLICT" for f in plan["findings"])
             or modeled["classification"] == "AVOIDABLE"
         )
-        if valid and conflict:
+        result["originalUnknowns"] = unknown.copy()
+        if (
+            valid
+            and conflict
+            and not truncated
+            and not plan["unresolved"]
+            and req.context.language == "English"
+        ):
+            result["repairScope"] = cfg.digest(
+                [result["context"], sources.VERSION, rows, raw]
+            )
             route = (
                 cmp.HELP
                 if modeled["oracle"].get("witness") == ["HELP"]
@@ -130,6 +146,7 @@ def decide(
             remaining = assess(check, req.context, checked)
             if (
                 not remaining
+                and sources.current(rows)
                 and not any(f["status"] != "SUPPORTED" for f in check["findings"])
                 and len(check["findings"]) == 4
             ):
@@ -160,6 +177,7 @@ def decide(
             if valid
             else ["Check the current official instructions before acting."],
         )
+        localize(result)
     except provider.ProviderError as exc:
         result.update(
             unknowns=[str(exc)],

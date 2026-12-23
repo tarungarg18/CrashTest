@@ -28,3 +28,6 @@ Ran .venv/Scripts/python.exe scripts/evaluate.py. Its first two frozen responses
 
 ## V3 optional OpenRouter routing
 59 pytest cases passed. Both public endpoint records validated through backend.router.discover. No cloud inference or key verification. Browser test outputs now go to tmp.
+
+## V3 scoped verification and language safety
+73 pytest tests passed including mixed claims, failed correction, draft translations and truncation. Stored prior traces remain intact.

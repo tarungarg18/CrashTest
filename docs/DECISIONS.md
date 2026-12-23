@@ -20,3 +20,6 @@ Ran an isolated copy of browser tests under tmp/old to protect the original citi
 
 ## V3 optional OpenRouter routing
 Local remains default. Cloud requires explicit opt-in, positive per-operation cap and named route with zero retention. Reserve maximum input and output costs cumulatively across each lab worker run. Retry one discovery connection failure, never retry a billable POST. Metadata cannot establish actual route availability.
+
+## V3 scoped verification and language safety
+Span-4 verifies whole clauses, independently grounds pronouns, records modality and offsets, and declines repair of unmapped instructions. Corrections are scoped by original, context and evidence hash. Hindi and Hinglish are provisional REVIEW with English canonical evidence pending two reviewers.

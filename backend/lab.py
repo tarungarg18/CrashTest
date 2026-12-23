@@ -294,6 +294,11 @@ def rerun(key: str):
     ]
 
 
+@router.post("/cases/{key}/replay")
+def replay_case(key: str):
+    return replay(store.read(key))
+
+
 @router.post("/cases/{key}/minimize")
 def minimize(key: str):
     d = store.read(key)

@@ -25,7 +25,7 @@ class Strict(BaseModel):
 
 class Context(Strict):
     internet: Literal["stable", "limited", "none", "unknown"] = "unknown"
-    language: Literal["English", "Hindi", "other", "unknown"] = "English"
+    language: Literal["English", "Hindi", "Hinglish", "other", "unknown"] = "English"
     moneyPaise: int | None = Field(None, ge=0, le=100000000)
     timeMinutes: int | None = Field(None, ge=0, le=10080)
     transport: bool | None = None

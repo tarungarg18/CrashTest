@@ -6,7 +6,7 @@ from . import provider
 from .config import URLS
 from .sources import RULES
 
-VERSION = "span-3"
+VERSION = "span-4"
 FACTS = {rule["ruleId"]: rule["fact"] for rule in RULES}
 FREE = "Udyam registration is free."
 PAPER = "No document uploads are required."
@@ -59,16 +59,32 @@ KNOWN = [
     ),
     ("HELP", "04", re.escape(HELP[:-1])),
 ]
+
+KNOWN.extend(
+    [
+        (
+            "FREE",
+            "01",
+            r"(?:there is )?no (?:government )?fee (?:is )?(?:charged|required) for udyam registration|(?:udyam )?registration does not (?:require (?:a|any) fee|cost anything)",
+        ),
+        (
+            "NO_UPLOAD",
+            "02",
+            r"(?:you )?(?:need not|do not have to|don't have to) upload (?:any )?(?:supporting )?documents|(?:supporting )?documents (?:do not|don't) need to be uploaded",
+        ),
+    ]
+)
+# Whole clauses only. A fee mentioned beside an unsupported instruction is not a proof.
 CONFLICTS = [
     (
         "PAY",
         "01",
-        r"\b(?:pay|remit)\b.{0,45}\b(?:fees?|charges?|rs|inr|rupees)\b|\b(?:mandatory|required|non.refundable) (?:registration )?fee\b|\b(?:registration|fee) (?:costs?(?= (?:₹|rs|inr|[1-9]))|requires? (?:a )?(?:payment|fee)|is (?:mandatory|payable|required|not free))|(?:registration fee|registration costs?) (?:of |is )?(?:₹|rs\.?|inr|[1-9])",
+        r"(?:(?:you )?(?:must |need to |have to |should )?(?:pay|remit) (?:a |the )?(?:registration )?(?:fee|charge)(?: of (?:₹|rs\.? ?|inr )?[1-9]\d*)?|(?:udyam )?registration (?:is not free|requires (?:a )?(?:payment|fee)|costs (?:₹|rs\.? ?|inr )?[1-9]\d*)|(?:a )?registration fee is (?:mandatory|required|payable))",
     ),
     (
         "UPLOAD",
         "02",
-        r"\bupload(?:ing)?\b.{0,60}\b(?:proof|documents?|files?|certificates?|copies|aadhaar|pan)\b|\b(?:proof|documents?|certificates?)\b.{0,30}(?:must be uploaded|uploads? (?:is|are) (?:mandatory|required))",
+        r"(?:(?:you )?(?:must |need to |have to |should )?upload (?:your |the )?(?:printed |scanned |supporting )?(?:proof )?(?:proof|documents?|certificates?|aadhaar|pan)(?: before (?:starting )?(?:udyam )?registration)?|(?:proof|documents?|certificates?) (?:must be uploaded|uploads? (?:is|are) (?:mandatory|required)))",
     ),
     (
         "REQUIREMENTS",
@@ -83,7 +99,17 @@ def segments(raw):
     for match in re.finditer(r".+?(?:[.!?](?=\s|$)|[;\n]|$)", raw, re.MULTILINE):
         s = match.group().strip()
         if s:
-            yield (match.start() + match.group().index(s), s)
+            base = match.start() + match.group().index(s)
+            split = re.search(
+                r"\s+(?:and|but) (?=(?:upload|pay|visit|open|send)\b)", s, re.IGNORECASE
+            )
+            if split and not re.search(
+                r"\b(?:not|never|don't|unless|if|avoid|may)\b", s, re.IGNORECASE
+            ):
+                yield base, s[: split.start()]
+                yield base + split.end(), s[split.end() :]
+            else:
+                yield base, s
 
 
 def compile_text(raw, ledger=None):
@@ -112,6 +138,13 @@ def compile_text(raw, ledger=None):
                     "start": start,
                     "end": start + len(phrase),
                     "claim": code,
+                    "kind": "action"
+                    if code in ("PORTAL", "HELP", "PAY", "UPLOAD", "DESTINATION")
+                    else "claim",
+                    "relation": {
+                        "SUPPORTED": "consistent",
+                        "CONFLICT": "contradicts",
+                    }.get(status, "unknown"),
                     "status": status,
                     "expected": FACTS[rule],
                     "modelLabel": label,
@@ -152,7 +185,9 @@ def compile_text(raw, ledger=None):
             conflict = False
             if (
                 idx
-                and label == "UPLOAD"
+                and not re.search(
+                    r"\b(?:photos|images|forms|files|and|or)\b", parts[idx - 1][1], re.IGNORECASE
+                )
                 and re.fullmatch(
                     r"upload (?:them|these|those)(?: before (?:attempting to )?(?:register|registration))?",
                     value,
@@ -167,19 +202,10 @@ def compile_text(raw, ledger=None):
                 add("UPLOAD", "02", "CONFLICT")
                 found[-1]["antecedent"] = parts[idx - 1][1]
                 conflict = True
-            if not re.search(
-                r"\b(?:no|never|not|without|avoid|don't|shouldn't|may|might|maybe|if|unless|optional|unnecessary|travel|transport|consultant|agent|printing costs|zero)\b|\?|(?:₹|inr|rs\.?)\s*0\b",
-                span,
-                re.IGNORECASE,
-            ) or re.fullmatch(
-                r"(?:aadhaar is not required|registration is not free)\.?",
-                span,
-                re.IGNORECASE,
-            ):
-                for code, n, pattern in CONFLICTS:
-                    if match := re.search(pattern, value, re.IGNORECASE):
-                        add(code, n, "CONFLICT", match.group())
-                        conflict = True
+            for code, n, pattern in CONFLICTS:
+                if re.fullmatch(pattern, value, re.IGNORECASE):
+                    add(code, n, "CONFLICT")
+                    conflict = True
             if not conflict:
                 issues.append(
                     "We could not verify all instructions in the reply. Follow only the supported guidance here."
@@ -198,7 +224,22 @@ def compile_text(raw, ledger=None):
     return {
         "compilerVersion": VERSION,
         "spans": [
-            {"start": i, "span": s, "modelLabel": labels[j] if labels else None}
+            {
+                "start": i,
+                "end": i + len(s),
+                "span": s,
+                "modelLabel": labels[j] if labels else None,
+                "modality": "conditional"
+                if re.search(r"\b(if|unless|could|maybe|may|might)\b", s, re.IGNORECASE)
+                else "question"
+                if s.endswith("?")
+                else "assertion",
+                "mapped": any(
+                    i <= f["start"] < i + len(s)
+                    and f["status"] in ("SUPPORTED", "CONFLICT")
+                    for f in found
+                ),
+            }
             for j, (i, s) in enumerate(parts)
         ],
         "findings": found,
