@@ -238,6 +238,7 @@ export function Delivery({
   );
   const text = [
     d.answer,
+    ...(d.translationStatus && d.canonicalAnswer ? [d.canonicalAnswer] : []),
     ...d.unknowns,
     ...d.checklist.map(
       (s: string, i: number) => (done.includes(i) ? "[x] " : "[ ] ") + s,
@@ -253,6 +254,12 @@ export function Delivery({
         <small>{d.elapsedMs} ms</small>
       </div>
       <p className="answer">{d.answer}</p>
+      {d.translationStatus && d.canonicalAnswer && (
+        <details>
+          <summary>{t("Checked guidance in English", "अंग्रेज़ी में जाँचा गया उत्तर", "English mein checked guidance")}</summary>
+          <p lang="en">{d.canonicalAnswer}</p>
+        </details>
+      )}
       {d.unknowns.map((s: string) => (
         <p className="warn" key={s}>
           {s}
@@ -269,7 +276,7 @@ export function Delivery({
               )}
             </h3>
             <small>
-              {done.length} of {d.checklist.length} checked
+              {done.length} / {d.checklist.length} {t("checked", "पूरे", "poore")}
             </small>
           </div>
           {d.checklist.map((s: string, i: number) => (
@@ -289,8 +296,7 @@ export function Delivery({
             </label>
           ))}
           <small>
-            Progress stays in this browser. Checking a step does not submit
-            anything.
+            {t("Progress stays in this browser. Checking a step does not submit anything.", "प्रगति इसी ब्राउज़र में रहती है। सही का निशान लगाने से आवेदन जमा नहीं होता।", "Progress isi browser mein rehti hai. Tick karne se application submit nahi hoti.")}
           </small>
         </>
       )}
@@ -315,7 +321,7 @@ export function Delivery({
             )}
           </button>
         )}
-        <CopyButton text={citizen ? text : d.answer} label="Copy next steps" />
+        <CopyButton text={citizen ? text : d.answer} label={t("Copy next steps", "अगले चरण कॉपी करें", "Agle steps copy karein")} />
       </div>
       <div className="links">
         <a href={"/evidence/" + d.decisionId}>View decision</a>

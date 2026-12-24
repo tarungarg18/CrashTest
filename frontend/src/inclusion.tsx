@@ -4,7 +4,7 @@ export function words(lang: string) {
   return (en: string, hi: string, mix: string) =>
     lang === "Hindi" ? hi : lang === "Hinglish" ? mix : en;
 }
-export function Contrast() {
+export function Contrast({ language = "English" }: { language?: string }) {
   const [high, set] = useState(
     document.documentElement.classList.contains("contrast"),
   );
@@ -18,7 +18,7 @@ export function Contrast() {
         set(!high);
       }}
     >
-      High contrast
+      {words(language)("High contrast", "उच्च कंट्रास्ट", "High contrast mode")}
     </button>
   );
 }

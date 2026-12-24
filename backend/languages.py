@@ -1,5 +1,7 @@
 """Draft companion text only. No non-English claim can authorize delivery."""
 
+from .language_scope import inspect_clauses
+
 DRAFTS = {
     "Hindi": (
         "अनुवाद की स्वतंत्र समीक्षा बाकी है। आधिकारिक पोर्टल पर निर्देश जाँचें।",
@@ -24,6 +26,18 @@ def localize(result):
         return
     warning, fee, docs, portal, help_text = DRAFTS[lang]
     result["translationStatus"] = "pending independent review"
+    result["languageAnalysis"] = inspect_clauses(
+        result["original"], lang, result["context"]["internet"]
+    )
+    for candidate in result["languageAnalysis"]["candidates"]:
+        candidate["sourceIds"] = sorted(
+            {
+                ref["sourceId"]
+                for ref in result["evidence"]
+                if ref["ruleId"] == candidate["ruleId"]
+            }
+        )
+        candidate["sourceEvidenceCurrent"] = result["sourcesValid"]
     result["unknowns"].insert(0, warning)
     result["canonicalAnswer"] = result["answer"]
     result["answer"] = fee + " " + docs if result["sourcesValid"] else warning

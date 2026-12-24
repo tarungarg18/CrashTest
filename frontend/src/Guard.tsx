@@ -412,7 +412,7 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
       <header className="public">
         <div>
           <Logo citizen />
-          <Contrast />
+          <Contrast language={language} />
           <a href="/live">
             Live Guard <ArrowRight />
           </a>
@@ -430,8 +430,8 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
       >
         {content}
         <footer>
-          Independent preparation tool. No government affiliation.{" "}
-          <a href="/workflows">Sources and scope</a>
+          {t("Independent preparation tool. No government affiliation.", "यह स्वतंत्र तैयारी उपकरण है। यह सरकारी सेवा नहीं है।", "Yeh independent taiyari tool hai. Yeh sarkari seva nahi hai.")}{" "}
+          <a href="/workflows">{t("Sources and scope", "स्रोत और दायरा", "Sources aur scope")}</a>
         </footer>
       </main>
     </>

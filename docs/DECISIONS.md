@@ -55,3 +55,7 @@ Use the catalog price at full endpoint context and configured output ceiling for
 Use the [preregistered analysis](INDEPENDENT.md) and [operator workflow](../evaluation/v1/README.md). Bind held execution to the saved plan and separate approval. Keep paired texts private and deduplicate identical review items. Two human readers answer independently. A third sees only definite disagreements. Missing or uncertain judgments remain pending. Anonymous codes check file separation while the coordinator verifies independence.
 
 Report conditional estimates with eligible counts and conservative family-level bounds. Keep languages, model outputs, controls, route feasibility and factual correctness separate. Repair uptake measures gateway delivery among confirmed unsafe originals. Reviewer willingness is hypothetical. No observed citizen adoption is available. Preserve prior studies unchanged.
+
+## Native-language candidates
+
+Keep candidate mappings outside delivery and route authorization. An exact match provides an auditable proposed reading, including conflicts, even when the language as a whole requires REVIEW. Every mapped clause links to its approved rule and current decision evidence. Independent native-language reviewers must resolve the wording and context before any future activation decision. This change has its own backend revision and does not update the held experiment freeze.
