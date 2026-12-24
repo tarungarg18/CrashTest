@@ -1,5 +1,7 @@
 # CrashTest AI v3 operator guide
 
+[Independent evaluation and offline reviewer instructions](../evaluation/v1/README.md). Held inference requires the frozen configuration and explicit budget approval. Legacy queue and score commands are for development only.
+
 Follow the [Windows setup](../README.md) first. Run the local browser suite against a loopback development server with local Qwen, a writable database, Chrome and no GATE_KEY. The tests make actual requests and create synthetic history. Only the lab test runs first in a clean database, creating a frozen run for the filter test. Keep model access separate from repository access.
 
 ## OpenRouter

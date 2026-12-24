@@ -1,5 +1,7 @@
 # CrashTest AI
 
+[Independent evaluation and offline reviewer instructions](evaluation/v1/README.md). Held inference requires the frozen configuration and explicit budget approval. Legacy queue and score commands are for development only.
+
 An independent Udyam preparation assistant, an HTTP advice gate and a local investigation workspace. Built for Tara Chand’s GHCI 2027 Round 2 submission, PS 3. This project does not submit applications or determine eligibility.
 
 See the [v3 runbook](docs/V3-RUNBOOK.md) for optional OpenRouter setup, experiment design, human review, scoring and the four-minute demo. Read [observed results](evidence/RESULTS.md) before interpreting any counts. Local Qwen remains the default. Hindi and Hinglish companion text is provisional and stays in REVIEW.

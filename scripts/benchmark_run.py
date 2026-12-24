@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from backend import compiler, gate, provider, router, sources
 from backend import config as cfg
 from backend.models import Advice, Question
+from scripts import independent_config as protocol
 
 
 def atomic(path, data):
@@ -129,6 +130,7 @@ def plan(cases, dataset, seal, split, out, cap):
         "caseHashes": {c["id"]: cfg.digest(c) for c in cases},
         "selectionHash": cfg.digest(cases),
         "destinationHash": cfg.digest(str(out.resolve())),
+        "protocol": protocol.signature(),
         "runnerRevision": cfg.digest(
             [
                 Path(__file__).read_text(encoding="utf8"),
@@ -233,7 +235,7 @@ def records(out, m):
     return by_id
 
 
-def execute(cases, out, m, approve, resume, stop_after=None):
+def execute(cases, out, m, approve, resume, stop_after=None, frozen=None):
     estimate = m["estimate"]
     cloud = cfg.CLOUD
     if not estimate["withinCap"]:
@@ -242,6 +244,10 @@ def execute(cases, out, m, approve, resume, stop_after=None):
         "approval"
     ]:
         raise ValueError("Explicit matching --approve fingerprint required")
+    if m["identity"]["split"] in ("held", "all") and (
+        frozen is None or read(frozen) != m
+    ):
+        raise ValueError("Held execution requires the exact approved --frozen manifest")
     if stop_after is not None and stop_after < 1:
         raise ValueError("Invalid checkpoint interval")
     if cloud:

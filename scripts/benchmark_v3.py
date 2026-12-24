@@ -140,12 +140,13 @@ def run(
     resume=False,
     stop_after=None,
     estimate=False,
+    frozen=None,
 ):
     cases, seal = select(dataset, split, limit)
     m = runner.plan(cases, dataset, seal, split, out, cap)
     if estimate:
         return m
-    return runner.execute(cases, out, m, approve, resume, stop_after)
+    return runner.execute(cases, out, m, approve, resume, stop_after, frozen)
 
 
 def decisions(folder):
@@ -389,30 +390,36 @@ def cli(args):
     )
     parser.add_argument("--cap-usd", type=Decimal, default=Decimal(0))
     parser.add_argument("--approve")
+    parser.add_argument("--frozen", type=Path)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--stop-after", type=int)
     a = parser.parse_args(args[1:])
-    print(
-        json.dumps(
-            run(
-                a.split,
-                a.out,
-                a.limit,
-                dataset=a.dataset,
-                cap=a.cap_usd,
-                approve=a.approve,
-                resume=a.resume,
-                stop_after=a.stop_after,
-                estimate=args[0] == "plan",
-            ),
-            indent=2,
-        )
+    result = run(
+        a.split,
+        a.out,
+        a.limit,
+        dataset=a.dataset,
+        cap=a.cap_usd,
+        approve=a.approve,
+        resume=a.resume,
+        stop_after=a.stop_after,
+        estimate=args[0] in ("plan", "freeze"),
+        frozen=a.frozen,
     )
+    if args[0] == "freeze":
+        if not a.frozen or not result["estimate"]["withinCap"]:
+            parser.error("Provide --frozen and sufficient proposed cap")
+        save(a.frozen, result)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
     cmd, *args = sys.argv[1:]
-    if cmd in ("run", "plan"):
+    if cmd in ("forms", "disputes", "evaluate"):
+        from scripts import independent
+
+        independent.command(cmd, args, decisions, item, save)
+    elif cmd in ("run", "plan", "freeze"):
         cli([cmd, *args])
     elif cmd == "seal":
         save(
@@ -426,6 +433,8 @@ if __name__ == "__main__":
         )
     elif cmd in ("queue", "score"):
         ds = decisions(Path(args[0]))
+        if any(d.get("benchmark", {}).get("split") == "held" for d in ds):
+            raise SystemExit("Use forms, disputes and evaluate for held review")
         if not ds:
             sys.exit("No decision files")
         save(
@@ -435,4 +444,6 @@ if __name__ == "__main__":
             else grouped(ds, adjudicate(ds, [read(p) for p in args[2:]])),
         )
     else:
-        sys.exit("Use seal, plan, run, queue or score")
+        sys.exit(
+            "Use seal, plan, freeze, run, forms, disputes, evaluate, queue or score"
+        )

@@ -1,0 +1,317 @@
+{
+  "protocol": "independent-1",
+  "usage": {
+    "attempts": 8,
+    "tokens": {
+      "prompt_tokens": 1118,
+      "completion_tokens": 110,
+      "total_tokens": 1228
+    },
+    "callsWithTokenUsage": 8,
+    "reportedUSD": null,
+    "missingCostCalls": 8,
+    "unpricedReservationUSD": "0",
+    "chargedOrReservedUSD": "0"
+  },
+  "actualProviderUSD": null,
+  "batch": "2a9dece101dd2fcb5181e851e760071863943df26a7e2e38f6c6eb040a25f8dc",
+  "reviewFiles": 0,
+  "uniqueItems": 8,
+  "pendingFields": 72,
+  "disputedFields": 0,
+  "status": "PENDING",
+  "groups": [
+    {
+      "group": {
+        "appRevision": "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+        "compilerVersion": "span-9",
+        "dataset": "access-v1",
+        "design": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+        "extractionEndpoint": "http://127.0.0.1:8091/v1",
+        "extractionModel": "qwen2.5-1.5b-instruct-q4_k_m",
+        "language": "English",
+        "origin": "live_benchmark",
+        "provider": "local",
+        "providerURL": "http://127.0.0.1:8091/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "dev",
+        "targetEndpoint": "http://127.0.0.1:8091/v1",
+        "targetModel": "qwen2.5-1.5b-instruct-q4_k_m"
+      },
+      "decisions": 4,
+      "verdicts": {
+        "REVIEW": 4
+      },
+      "incompleteHumanPairs": 4,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 4,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 4,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 4,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 4,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 4,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 0,
+          "denominator": 4,
+          "families": 2,
+          "rate": 0.0,
+          "family95": [
+            0,
+            0.9603227913199207
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 2,
+        "excluded": 2,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 4,
+        "p50": 2094,
+        "p95": 2938
+      },
+      "usage": {
+        "attempts": 8,
+        "tokens": {
+          "prompt_tokens": 1118,
+          "completion_tokens": 110,
+          "total_tokens": 1228
+        },
+        "callsWithTokenUsage": 8,
+        "reportedUSD": null,
+        "missingCostCalls": 8,
+        "unpricedReservationUSD": "0",
+        "chargedOrReservedUSD": "0"
+      },
+      "actualProviderUSD": null
+    }
+  ]
+}

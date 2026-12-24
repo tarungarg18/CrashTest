@@ -48,3 +48,10 @@ The historical comparison runs both deterministic compilers against the same rec
 Keep v3 immutable and seal access-v1 separately. Within each accessibility pair both arms are fresh and only the declared resource changes. Group by origin, split, language, model pair, pinned routes, application, compiler, registry and rules. An eligible accessibility comparison needs two adjudicated oracle-feasible routes. Count abstentions and incomplete pairs explicitly.
 
 Use the catalog price at full endpoint context and configured output ceiling for each possible call, including one revision check. A single combined plan binds one aggregate cap and destination across resumes. Execution verifies the approved fingerprint, server cap and endpoint metadata. Approval does not authorize a different output directory. A write-ahead journal and exclusive process lock protect the billing boundary. Unknown in-flight requests are quarantined and never automatically resubmitted. Costs without provider confirmation retain the full reservation. Independent operators must reconcile exceptions before a new run.
+
+
+## Frozen independent evaluation v1
+
+Use the [preregistered analysis](INDEPENDENT.md) and [operator workflow](../evaluation/v1/README.md). Bind held execution to the saved plan and separate approval. Keep paired texts private and deduplicate identical review items. Two human readers answer independently. A third sees only definite disagreements. Missing or uncertain judgments remain pending. Anonymous codes check file separation while the coordinator verifies independence.
+
+Report conditional estimates with eligible counts and conservative family-level bounds. Keep languages, model outputs, controls, route feasibility and factual correctness separate. Repair uptake measures gateway delivery among confirmed unsafe originals. Reviewer willingness is hypothetical. No observed citizen adoption is available. Preserve prior studies unchanged.

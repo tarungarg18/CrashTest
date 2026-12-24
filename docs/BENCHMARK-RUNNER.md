@@ -1,5 +1,7 @@
 # Benchmark v3 execution and approval
 
+[Independent evaluation and offline reviewer instructions](../evaluation/v1/README.md). Held inference requires the frozen configuration and explicit budget approval. Legacy queue and score commands are for development only.
+
 The existing `scripts/benchmark_v3.py` owns selection, blind queues, adjudication and scoring. It uses `scripts/benchmark_run.py` for planning, execution, journaling and accounting. Both adapters use the production decision service. Run from the repository root with the Windows environment in README.
 
 ## Design
@@ -66,23 +68,13 @@ The [public quote](../evidence/benchmark-runner/cloud-quote.json) pins Qwen3-32B
 
 Normal assumes one compilation per case and one target call per question. A revision can add one compiler request per case. Provider discovery, key validation and official read-only checks are separate from paid inference. No automatic paid retries or fallback routes. The cap covers one run directory across resumes, not other jobs or manual requests. Use a dedicated restricted provider key with a separate account limit.
 
-## Execute only after approval
+## Final held evaluation
 
-Store the rotated OPENROUTER_API_KEY in the ignored server .env. In the same shell keep the reviewed settings above. Enter the fingerprint from the approved configuration, then explicitly enable live execution. The server cap must cover the approved aggregate cap. The run checks key status and official evidence before inference. This CLI uses its own approval step, independently of the web lab switch.
-
-```powershell
-$approved = Read-Host 'Paste the operator-approved plan fingerprint'
-$env:OPENROUTER_CLOUD_OPT_IN = 'true'
-$env:OPENROUTER_MAX_RUN_COST_USD = $cap
-& $py $bench run all $out 140 --dataset combined --cap-usd $cap --approve $approved
-```
-
-Use the same command with `--resume` to continue. Set AI_PROVIDER back to local and OPENROUTER_CLOUD_OPT_IN to false when finished. A separate cloud pilot can be planned with `plan dev data/access-cloud 4 --dataset access-v1 --cap-usd 0.38`. That pilot requires its own approval and budget.
+Use the [frozen held workflow](../evaluation/v1/README.md) for the 70 held decisions. The 140-case estimate above includes development inputs and is excluded from the final study.
 
 ## Evidence and recovery
 
 - `manifest.json` records models, routes, compiler, rule, application and runner revisions, design and case hashes, prices and approval. The candidate case IDs are listed without the prompt text.
 - `journal/<case-id>.json` is written before each provider call and updated after it. `D-*.json` contains paired original and delivered text, scenario, exact calls, usage, source evidence, verdict and trace. Keep both files. The OS lock prevents competing writers in the same directory.
 - `checkpoint.json` maps case IDs to decisions, tracks remaining, error and uncertain cases, and reports measured tokens, reported cost and reservations for missing cloud prices. An interrupted case without a durable decision stays uncertain. Resume skips it and continues the remaining cases. Reconcile with the provider before considering a separately approved replacement. A completed ERROR is retained and skipped. No inference should be assumed successful from a zero remaining count alone.
-- Run the queue, score and replay commands from the pilot section against the approved directory. Export paths must be new. Share separate blind copies with independent reviewers. Follow [review instructions](V3-RUNBOOK.md) and pass two completed review paths plus an optional adjudicator file after the score output argument. Scores group by dataset, split, language, origin, models, routes and revisions. Unlabeled results remain pending. Legacy decision exports lack some routing metadata and should be analyzed separately.
 - Replay recomputes stored execution hashes without inference. It cannot verify human annotation, the current government procedure or the authenticity of provider billing. Keep held artifacts private and outside development tuning.

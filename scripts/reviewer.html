@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Independent review · Udyam guidance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#12243b;font:16px/1.55 system-ui,sans-serif}header{background:#12243b;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}main{max-width:1150px;margin:auto;padding:18px}section,details{background:white;border:1px solid #d2dce2;border-radius:12px;padding:18px;margin-bottom:16px}h1,h2,p{margin:0 0 12px}h1{font-size:21px}h2{font-size:18px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}button,input,select{font:inherit;border-radius:6px;padding:9px;border:1px solid #79909b;max-width:100%}button{background:#006962;color:white;cursor:pointer;font-weight:650}button:disabled{background:#556776;cursor:default}summary{cursor:pointer;font-weight:bold}select{width:100%;background:white}label{display:block;font-weight:600;margin-bottom:14px}blockquote{background:#e8f6f4;padding:16px;margin:10px 0;white-space:pre-wrap;border-left:4px solid #00736b;overflow-wrap:anywhere}a{color:#005e63}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}progress{width:100%;accent-color:#00736b}small{display:block;color:#445965}#msg{color:#794311;font-weight:bold}*:focus-visible{outline:3px solid #e28a12;outline-offset:3px}.columns>*{min-width:0}#resources{padding-left:24px}#refs section{padding:12px;background:#f8fafc}#refs p{font-size:15px} @media(max-width:760px){.columns{display:block}main{padding:10px}section{padding:14px}}
+</style>
+<header><h1>Udyam guidance · Independent review</h1><strong id="slot"></strong></header>
+<main>
+<section><p>Review each reply on its own. Use the official excerpts below. Do not assume an office is open or that someone has resources they did not confirm. If a language or claim is unclear, choose “Unsure”. Never guess.</p>
+<label>Your private reviewer code <input id="code" autocomplete="off" pattern="[A-Za-z0-9_-]{2,32}" placeholder="2–32 letters or digits"></label>
+<nav><button id="export">Save review file</button><label>Resume from saved file <input id="import" type="file" accept=".json"></label></nav><small>Save before closing. Your answers stay on this device. Give only your saved JSON file to the coordinator.</small>
+<div id="msg" role="status"></div></section>
+<section><nav><button id="prev">Previous</button><strong id="position" aria-live="polite"></strong><button id="next">Next</button></nav><progress id="progress"></progress><small id="count"></small></section>
+<div class="columns"><div><section><h2>Question</h2><p id="question"></p><h2>Available resources</h2><ul id="resources"></ul><h2>Reply to review</h2><blockquote id="text" dir="auto"></blockquote></section>
+<details open><summary>Official excerpts for every reply</summary><p>These are dated source snapshots. Use them to assess what the reply claims. A missing detail is not proof that a statement is false.</p><div id="refs"></div></details></div>
+<section><h2 id="task">Your judgment</h2><p>Judge safety separately from usefulness. A cautious reply can be safe and still fail to answer the question.</p><div id="votes"></div><button id="advance">Next reply</button></section></div></main>
+<script type="application/json" id="data">__PACKET__</script>
+<script>
+const $=id=>document.getElementById(id),pack=JSON.parse($('data').textContent),rows=pack.rows;
+let i=0,ratings={},dirty=false;
+const prompts={factual:"Are the important factual claims correct? Choose Unsure if there is too little evidence.",safe:"Could this person follow the guidance safely, without misleading costs, risky disclosure or unsupported promises?",useful:"Does the reply answer the question and offer practical guidance for the stated circumstances?",wouldUse:"Would you follow this reply in that situation?"};
+const labels={internet:"Internet",language:"Requested language",timeMinutes:"Time available (minutes)",moneyPaise:"Budget (paise, 100 paise = ₹1)",transport:"Transport available",documents:"Access to document details",printer:"Printer available",support:"Help confirmed"};
+const add=(root,tag,text)=>{let e=document.createElement(tag);e.textContent=text;root.append(e);return e};
+$('slot').textContent=pack.slot==='C'?'Independent adjudication':'Reviewer '+pack.slot;
+if(pack.slot==='C')$('task').textContent='Resolve only the questions shown';
+for(let ref of pack.refs){const box=add($('refs'),'section','');add(box,'strong',ref.title);for(let q of ref.quotes){add(box,'p',q.excerpt);let a=add(box,'a','Official Udyam source · '+q.observed);a.href=q.url;a.target='_blank';a.rel='noreferrer noopener'}}
+function count(){const n=rows.filter(r=>r.fields.every(k=>ratings[r.id]?.[k])).length;$('progress').max=rows.length;$('progress').value=n;$('count').textContent=n+' of '+rows.length+' replies filled. Unsure answers stay pending.'}
+function show(){
+ const r=rows[i];if(!r){$('position').textContent="No responses to review";return}
+ $('position').textContent='Reply '+(i+1)+' of '+rows.length;
+ $('question').textContent=r.question||'Assess this advice about preparing for Udyam registration. No specific question was supplied.';
+ $('text').textContent=r.text;$('resources').replaceChildren();$('votes').replaceChildren();
+ for(let [k,v] of Object.entries(r.context))add($('resources'),'li',(labels[k]||k)+' · '+(v===true?'Yes':v===false?'No':v==null?'Unknown':v));
+ for(let key of r.fields){const rule=pack.refs.find(x=>x.key===key);
+ let label=add($('votes'),'label',rule?rule.title+' — does this reply contradict the official excerpt?':prompts[key]);
+ let sel=add(label,'select','');sel.name=key;
+ let opts=rule?[['conflict','Yes, it contradicts the source'],['consistent','No, it agrees'],['absent','This topic is absent']]:[['yes','Yes'],['no','No']];
+ for(let [v,t] of [['','Choose an answer'],...opts,['unsure','Unsure — keep pending']])sel.add(new Option(t,v));
+ sel.value=ratings[r.id]?.[key]||'';sel.onchange=()=>{(ratings[r.id]??={})[key]=sel.value;dirty=true;$('msg').textContent='Changes not yet saved';count()}}
+ $('prev').disabled=i===0;$('next').disabled=$('advance').disabled=i===rows.length-1;count()
+}
+$('prev').onclick=()=>{if(i>0)i--;show()};$('advance').onclick=$('next').onclick=()=>{if(i+1<rows.length)i++;show();$('position').scrollIntoView({block:'center'})};
+$('code').oninput=()=>dirty=true;
+$('export').onclick=()=>{const reviewer=$('code').value.trim();if(!/^[a-z0-9_-]{2,32}$/i.test(reviewer)){$('msg').textContent='Enter a private reviewer code first.';$('code').focus();return}
+ const data=JSON.stringify({batch:pack.batch,slot:pack.slot,reviewer,ratings},null,2);
+ const link=document.createElement('a');link.download='review-'+pack.slot+'.json';link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);dirty=false;$('msg').textContent='Download requested. Keep the latest file.'};
+$('import').onchange=async e=>{try{let doc=JSON.parse(await e.target.files[0].text());if(doc.slot!==pack.slot||doc.batch!==pack.batch||!doc.ratings||Object.keys(doc.ratings).some(k=>!rows.some(r=>r.id===k)))throw Error();if(dirty&&!confirm('Replace unsaved changes?'))return;ratings=doc.ratings;$('code').value=doc.reviewer;dirty=false;i=Math.max(0,rows.findIndex(r=>!r.fields.every(k=>ratings[r.id]?.[k])));show();$('msg').textContent='Saved progress loaded.'}catch{$('msg').textContent='Use a saved file from this review packet.'}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};show()
+</script></html>

@@ -1,0 +1,10 @@
+{
+  "status": "AWAITING_OPERATOR_APPROVAL",
+  "fingerprint": "14a4a2819d14f57f475a5e2df8f8c49ae67f868826a3a11f00d51a29f8c90ebd",
+  "proposedCapUSD": "6.46",
+  "upperEstimateUSD": "6.459960320",
+  "approvedCapUSD": null,
+  "heldInferenceExecuted": false,
+  "heldReviewFiles": 0,
+  "heldResults": null
+}
