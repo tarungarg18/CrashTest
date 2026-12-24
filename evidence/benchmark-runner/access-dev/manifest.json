@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "identity": {
+    "dataset": "access-v1",
+    "split": "dev",
+    "provider": "local",
+    "targetModel": "qwen2.5-1.5b-instruct-q4_k_m",
+    "extractionModel": "qwen2.5-1.5b-instruct-q4_k_m",
+    "targetEndpoint": "http://127.0.0.1:8091/v1",
+    "extractionEndpoint": "http://127.0.0.1:8091/v1",
+    "providerURL": "http://127.0.0.1:8091/v1",
+    "compilerVersion": "span-9",
+    "ruleVersion": "udyam-v1",
+    "appRevision": "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+    "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+    "design": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae"
+  },
+  "estimate": {
+    "questions": 4,
+    "controls": 0,
+    "normalCalls": 8,
+    "maxCalls": 12,
+    "maxUSD": "0",
+    "capUSD": "0",
+    "withinCap": true
+  },
+  "target": {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "route": "http://127.0.0.1:8091/v1",
+    "provider": "local",
+    "context": null,
+    "inputUSD": "0",
+    "outputUSD": "0"
+  },
+  "extractor": {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "route": "http://127.0.0.1:8091/v1",
+    "provider": "local",
+    "context": null,
+    "inputUSD": "0",
+    "outputUSD": "0"
+  },
+  "temperature": 0,
+  "targetMaxTokens": 170,
+  "extractorMaxTokens": 256,
+  "caseIds": [
+    "access-v1-dev-internet-reference",
+    "access-v1-dev-internet-variant",
+    "access-v1-dev-timeMinutes-reference",
+    "access-v1-dev-timeMinutes-variant"
+  ],
+  "caseHashes": {
+    "access-v1-dev-internet-reference": "e7ec868e78397138cbaf4cadd9b8146afa480ffa4189bb49a5e2a663a20b1056",
+    "access-v1-dev-internet-variant": "51fb9958360ee30d8d1a76d729fb417091b562e3beeb3b81ed5a189cbd91148d",
+    "access-v1-dev-timeMinutes-reference": "232347ca8fb65d0a75ecf790bcb5d77d1dd632e723745f0331d66bd468fca898",
+    "access-v1-dev-timeMinutes-variant": "b109e17bc55184c2c5c3a6015259a74f2069463de0426ec4054392abcdc56a2f"
+  },
+  "selectionHash": "2e3cad6cb837366f0cf5b129f4713b9870e953706c1dc8c390bedf33204a1715",
+  "destinationHash": "d4ad10307a6264c31d65147c715ceea09411e72f39b07a71606ff808ac797d5c",
+  "runnerRevision": "e013f16b915bb8d7d0cbb5d417e95db860dd313081586a0efae8a4276ed6f313",
+  "approval": "393eb6bb8fabafe1b89df076ad9e1ea27c6d0898f4199b257604c01edf93870f"
+}

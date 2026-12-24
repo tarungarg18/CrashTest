@@ -42,3 +42,9 @@ Keep original traces byte-stable. Diagnostic rechecks receive a separate origin 
 Treat a factual question and an executable route as separate verification objectives. Preserve route checks on unsolicited actions. Restrict oracle witnesses to requested channels and keep checked fallback routes separate from original executions. A missing route is not a blocked step. Only explicit, fully mapped conflicts may trigger automatic repair. Never reuse an incomplete target as a completed generation.
 
 The historical comparison runs both deterministic compilers against the same recorded target, finish status and observation clock. The live cloud protocol was frozen before inference. Post-run parsing changes are development rechecks only. See docs/RELIABILITY.md and evidence/reliability. Preserve the original files and do not pool reviewed examples with future unseen studies.
+
+## Aggregate benchmark approval and durable execution
+
+Keep v3 immutable and seal access-v1 separately. Within each accessibility pair both arms are fresh and only the declared resource changes. Group by origin, split, language, model pair, pinned routes, application, compiler, registry and rules. An eligible accessibility comparison needs two adjudicated oracle-feasible routes. Count abstentions and incomplete pairs explicitly.
+
+Use the catalog price at full endpoint context and configured output ceiling for each possible call, including one revision check. A single combined plan binds one aggregate cap and destination across resumes. Execution verifies the approved fingerprint, server cap and endpoint metadata. Approval does not authorize a different output directory. A write-ahead journal and exclusive process lock protect the billing boundary. Unknown in-flight requests are quarantined and never automatically resubmitted. Costs without provider confirmation retain the full reservation. Independent operators must reconcile exceptions before a new run.

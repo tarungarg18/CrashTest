@@ -1,0 +1,24 @@
+{
+  "completed": {
+    "v3-01-English": "D-abfc4233bee341919899c5590d84978e",
+    "v3-01-Hindi": "D-cc4e0e89fa03441d871e3301d3473044",
+    "v3-01-Hinglish": "D-61856e477dc843e4805e88edb8bda462",
+    "v3-02-English": "D-27714ec894c64d1b84cfbd15f45406bf"
+  },
+  "uncertain": [],
+  "remaining": 0,
+  "errors": [],
+  "usage": {
+    "attempts": 9,
+    "tokens": {
+      "prompt_tokens": 1954,
+      "completion_tokens": 248,
+      "total_tokens": 2202
+    },
+    "callsWithTokenUsage": 9,
+    "reportedUSD": null,
+    "missingCostCalls": 9,
+    "unpricedReservationUSD": "0",
+    "chargedOrReservedUSD": "0"
+  }
+}

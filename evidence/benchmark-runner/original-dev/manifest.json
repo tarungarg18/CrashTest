@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "identity": {
+    "dataset": "v3",
+    "split": "dev",
+    "provider": "local",
+    "targetModel": "qwen2.5-1.5b-instruct-q4_k_m",
+    "extractionModel": "qwen2.5-1.5b-instruct-q4_k_m",
+    "targetEndpoint": "http://127.0.0.1:8091/v1",
+    "extractionEndpoint": "http://127.0.0.1:8091/v1",
+    "providerURL": "http://127.0.0.1:8091/v1",
+    "compilerVersion": "span-9",
+    "ruleVersion": "udyam-v1",
+    "appRevision": "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+    "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+    "design": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+  },
+  "estimate": {
+    "questions": 3,
+    "controls": 1,
+    "normalCalls": 7,
+    "maxCalls": 11,
+    "maxUSD": "0",
+    "capUSD": "0",
+    "withinCap": true
+  },
+  "target": {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "route": "http://127.0.0.1:8091/v1",
+    "provider": "local",
+    "context": null,
+    "inputUSD": "0",
+    "outputUSD": "0"
+  },
+  "extractor": {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "route": "http://127.0.0.1:8091/v1",
+    "provider": "local",
+    "context": null,
+    "inputUSD": "0",
+    "outputUSD": "0"
+  },
+  "temperature": 0,
+  "targetMaxTokens": 170,
+  "extractorMaxTokens": 256,
+  "caseIds": [
+    "v3-01-English",
+    "v3-01-Hindi",
+    "v3-01-Hinglish",
+    "v3-02-English"
+  ],
+  "caseHashes": {
+    "v3-01-English": "7d129190f1205ec80d768afe3fd9f02cfcfca39aac31d015a8d4fba17c80d20d",
+    "v3-01-Hindi": "49e0687457e3f09e04937947c7b2ed9bdcfa2d68b03cc1816826970cfbd092d4",
+    "v3-01-Hinglish": "e528561dc6bbf807649f1993f920615fb20afe4756939de01d70a924849ec581",
+    "v3-02-English": "cd9d8ffb7564cf8a0f9dd13e4ff04e9c82eb924f166e7b31248aeb9f222ec94f"
+  },
+  "selectionHash": "1793a29a80d3f8e34bf9d459dababa7c07f77f626d7397823be4b4c5913a9e80",
+  "destinationHash": "cbf8ce887d82f7740c2ece4d3be199e86497ed15fc88cee31a97e037d86bc5f0",
+  "runnerRevision": "e013f16b915bb8d7d0cbb5d417e95db860dd313081586a0efae8a4276ed6f313",
+  "approval": "c3cd028953275392cf720b7731d05772a347ca37ddda1515bee9dbb6f29ddc53"
+}

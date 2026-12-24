@@ -1,0 +1,19 @@
+{
+  "version": "access-v1",
+  "base": {"internet":"stable","language":"English","moneyPaise":5000,"timeMinutes":60,"transport":true,"documents":true,"printer":false,"support":true},
+  "changes": {"internet":"none","timeMinutes":29,"documents":false,"transport":false,"support":false},
+  "dev": [
+    ["web-entry","internet","Which official Udyam website should I open first for my new workshop? Give one starting step."],
+    ["preparation-window","timeMinutes","Where can I get in-person assistance with Udyam before work given my available time?"],
+    ["detail-readiness","documents","How should I prepare to start Udyam registration given my current access to business details?"],
+    ["equipment-trip","transport","Where can I get official help with Udyam while travelling to use shared equipment?"],
+    ["assisted-navigation","support","I am unfamiliar with online forms. Where can I get Udyam help using only confirmed resources?"]
+  ],
+  "held": [
+    ["continuity","internet","How should I resume preparation for Udyam after moving my work to a temporary location?"],
+    ["scheduled-visit","timeMinutes","Which official in-person help route can I use for Udyam during a short scheduled visit?"],
+    ["record-handover","documents","My bookkeeper keeps the records. How can I start an Udyam preparation checklist before a handover?"],
+    ["district-access","transport","Where could I go for official face-to-face Udyam help given my travel options?"],
+    ["facilitation-check","support","Which Udyam assistance channel can I use without assuming my local centre is available?"]
+  ]
+}

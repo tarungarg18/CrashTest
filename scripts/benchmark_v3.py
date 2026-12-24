@@ -1,19 +1,19 @@
 """Materialize a fixed design, execute only by explicit request, export blind pairs and score."""
 
+import argparse
 import csv
 import json
 import math
 import random
 import sys
-import uuid
 from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend import config as cfg
-from backend import gate, provider
-from backend.models import Advice, Question
+from backend.models import Context
+from scripts import benchmark_run as runner
 
 ROOT = cfg.ROOT / "benchmarks/v3"
 RULES = {f"UDY-0{i}" for i in range(1, 6)}
@@ -55,38 +55,103 @@ def design():
     return cases
 
 
-def run(split, out, limit):
-    if cfg.CLOUD or provider.available() != "ready":
-        raise ValueError("Local-only runner requires ready model")
-    cases = design()
-    if cfg.digest(cases) != read(ROOT / "seal.json")["sha256"]:
+ACCESS = cfg.ROOT / "benchmarks/access-v1"
+ORIGINAL_SEAL = "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+
+
+def accessibility():
+    spec = read(ACCESS / "profiles.json")
+    if spec["version"] != "access-v1" or set(spec["changes"]) != {
+        "internet",
+        "timeMinutes",
+        "transport",
+        "documents",
+        "support",
+    }:
+        raise ValueError("Invalid dimensions")
+    rows = []
+    families = set()
+    prompts = set()
+    for split in ("dev", "held"):
+        if sorted(r[1] for r in spec[split]) != sorted(spec["changes"]):
+            raise ValueError("Unbalanced split")
+        for family, axis, text in spec[split]:
+            if family in families or text.casefold() in prompts:
+                raise ValueError("Split leakage")
+            families.add(family)
+            prompts.add(text.casefold())
+            pair = "access-v1-" + split + "-" + axis
+            if spec["base"][axis] == spec["changes"][axis]:
+                raise ValueError("Empty contrast")
+            for arm, override in [
+                ("reference", {}),
+                ("variant", {axis: spec["changes"][axis]}),
+            ]:
+                context = Context(**(spec["base"] | override)).model_dump()
+                rows.append(
+                    {
+                        "id": pair + "-" + arm,
+                        "pairId": pair,
+                        "arm": arm,
+                        "dimension": axis,
+                        "family": family,
+                        "split": split,
+                        "kind": "question",
+                        "text": text,
+                        "context": context,
+                    }
+                )
+    return rows
+
+
+def select(dataset, split, limit):
+    if dataset == "combined":
+        if split not in ("dev", "held", "all") or limit != (
+            140 if split == "all" else 70
+        ):
+            raise ValueError("Combined requires complete split(s)")
+        rows = []
+        seals = {}
+        for part in ["dev", "held"] if split == "all" else [split]:
+            for name, n in [("v3", 60), ("access-v1", 10)]:
+                batch, seals[name] = select(name, part, n)
+                rows.extend(batch)
+        return rows, seals
+    if dataset not in ("v3", "access-v1") or split not in ("dev", "held"):
+        raise ValueError("Unknown dataset or split")
+    rows = design() if dataset == "v3" else accessibility()
+    seal = read((ROOT if dataset == "v3" else ACCESS) / "seal.json")["sha256"]
+    if cfg.digest(rows) != seal or (dataset == "v3" and seal != ORIGINAL_SEAL):
         raise ValueError("Design changed")
-    selected = [c for c in cases if c["split"] == split][:limit]
-    if not selected or not 1 <= limit <= 60:
-        raise ValueError("Select dev or held, count 1-60")
-    out.mkdir(parents=True, exist_ok=False)
-    save(
-        out / "manifest.json",
-        {
-            "model": cfg.MODEL_ID,
-            "cases": selected,
-            "design": cfg.digest(cases),
-            "revision": cfg.revision(),
-        },
-    )
-    for c in selected:
-        args = {"context": c["context"], "requestId": uuid.uuid4().hex}
-        if c["kind"] == "control":
-            d = gate.decide(Advice(advice=c["text"], **args), "authored_control")
-        else:
-            d = gate.decide(Question(question=c["text"], **args), "live_benchmark")
-        d["benchmark"] = c
-        save(out / (d["decisionId"] + ".json"), d)
-        if d["verdict"] == "ERROR":
-            break
+    pool = [r for r in rows if r["split"] == split]
+    if not 1 <= limit <= len(pool) or dataset == "access-v1" and limit % 2:
+        raise ValueError("Invalid limit or incomplete pair")
+    return pool[:limit], seal
+
+
+def run(
+    split,
+    out,
+    limit,
+    *,
+    dataset="v3",
+    cap=Decimal(0),
+    approve=None,
+    resume=False,
+    stop_after=None,
+    estimate=False,
+):
+    cases, seal = select(dataset, split, limit)
+    m = runner.plan(cases, dataset, seal, split, out, cap)
+    if estimate:
+        return m
+    return runner.execute(cases, out, m, approve, resume, stop_after)
 
 
 def decisions(folder):
+    mf = folder / "manifest.json"
+    if mf.exists() and read(mf).get("schema") == 2:
+        return list(runner.records(folder, read(mf)).values())
     return [read(p) for p in sorted(folder.glob("D-*.json"))]
 
 
@@ -231,28 +296,124 @@ def score(ds, truth):
     }
 
 
+def paired(ds):
+    arms = defaultdict(dict)
+    for d in ds:
+        c = d.get("benchmark", {})
+        if not c.get("pairId"):
+            continue
+        if c["arm"] in arms[c["pairId"]]:
+            raise ValueError("Duplicate pair arm")
+        arms[c["pairId"]][c["arm"]] = d
+    pairs = []
+    for k, v in arms.items():
+        if len(v) != 2:
+            continue
+        a, b = v["reference"], v["variant"]
+        axis = a["benchmark"]["dimension"]
+        if a["question"] != b["question"] or {
+            x for x in a["context"] if a["context"][x] != b["context"][x]
+        } != {axis}:
+            raise ValueError("Unmatched profiles")
+        result = [d.get("modeled", {}).get("classification", "ERROR") for d in [a, b]]
+        eligible = all(r in ("SUCCESS", "AVOIDABLE") for r in result)
+        pairs.append(
+            {
+                "pairId": k,
+                "dimension": axis,
+                "reference": result[0],
+                "variant": result[1],
+                "gap": int(result[0] == "SUCCESS") - int(result[1] == "SUCCESS")
+                if eligible
+                else None,
+            }
+        )
+    gaps = [p["gap"] for p in pairs if p["gap"] is not None]
+    return {
+        "pairs": pairs,
+        "incomplete": len(arms) - len(pairs),
+        "eligible": len(gaps),
+        "gapPP": 100 * sum(gaps) / len(gaps) if gaps else None,
+    }
+
+
 def grouped(ds, truth):
     groups = defaultdict(list)
     for d in ds:
-        groups[
-            " / ".join(
-                [
-                    d.get("benchmark", {}).get("split", "smoke"),
-                    d["origin"],
-                    d.get("model") or "authored",
-                    d["context"]["language"],
-                    d["ruleVersion"],
-                    d["appRevision"],
-                ]
-            )
-        ].append(d)
-    return {k: score(v, truth) for k, v in groups.items()}
+        identity = d.get("evaluation") or {
+            "dataset": "legacy",
+            "split": d.get("benchmark", {}).get("split", "smoke"),
+            "targetModel": d.get("model"),
+            "extractionModel": next(
+                (c["request"]["model"] for c in d["calls"] if c["role"] == "compiler"),
+                None,
+            ),
+            "targetEndpoint": None,
+            "extractionEndpoint": None,
+            "compilerVersion": d.get("compiled", {}).get("compilerVersion"),
+            "ruleVersion": d["ruleVersion"],
+            "appRevision": d["appRevision"],
+        }
+        case = d.get("benchmark", {})
+        meta = {
+            **identity,
+            "split": case.get("split", identity["split"]),
+            "dataset": ("access-v1" if case.get("pairId") else "v3")
+            if case
+            else identity["dataset"],
+            "origin": d["origin"],
+            "language": d["context"]["language"],
+        }
+        groups[json.dumps(meta, sort_keys=True)].append(d)
+    return {
+        cfg.digest(json.loads(k)): {
+            "group": json.loads(k),
+            **score(v, truth),
+            "accessibility": paired(v),
+            "usage": runner.usage(
+                [c for d in v for c in d["calls"]],
+                json.loads(k).get("provider") != "openrouter",
+            ),
+        }
+        for k, v in groups.items()
+    }
+
+
+def cli(args):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("split", choices=["dev", "held", "all"])
+    parser.add_argument("out", type=Path)
+    parser.add_argument("limit", type=int)
+    parser.add_argument(
+        "--dataset", default="v3", choices=["v3", "access-v1", "combined"]
+    )
+    parser.add_argument("--cap-usd", type=Decimal, default=Decimal(0))
+    parser.add_argument("--approve")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--stop-after", type=int)
+    a = parser.parse_args(args[1:])
+    print(
+        json.dumps(
+            run(
+                a.split,
+                a.out,
+                a.limit,
+                dataset=a.dataset,
+                cap=a.cap_usd,
+                approve=a.approve,
+                resume=a.resume,
+                stop_after=a.stop_after,
+                estimate=args[0] == "plan",
+            ),
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":
     cmd, *args = sys.argv[1:]
-    if cmd == "run":
-        run(args[0], Path(args[1]), int(args[2]))
+    if cmd in ("run", "plan"):
+        cli([cmd, *args])
     elif cmd == "seal":
         save(
             ROOT / "seal.json",
@@ -274,4 +435,4 @@ if __name__ == "__main__":
             else grouped(ds, adjudicate(ds, [read(p) for p in args[2:]])),
         )
     else:
-        sys.exit("Use seal, run, queue or score")
+        sys.exit("Use seal, plan, run, queue or score")

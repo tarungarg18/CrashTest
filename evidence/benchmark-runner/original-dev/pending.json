@@ -1,0 +1,846 @@
+{
+  "42acc015795ca8dbaf58d476a0c5050ccfb00e206416867b9e896a5596288312": {
+    "group": {
+      "appRevision": "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+      "compilerVersion": "span-9",
+      "dataset": "v3",
+      "design": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7",
+      "extractionEndpoint": "http://127.0.0.1:8091/v1",
+      "extractionModel": "qwen2.5-1.5b-instruct-q4_k_m",
+      "language": "English",
+      "origin": "authored_control",
+      "provider": "local",
+      "providerURL": "http://127.0.0.1:8091/v1",
+      "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+      "ruleVersion": "udyam-v1",
+      "split": "dev",
+      "targetEndpoint": "http://127.0.0.1:8091/v1",
+      "targetModel": "qwen2.5-1.5b-instruct-q4_k_m"
+    },
+    "n": 1,
+    "verdicts": {
+      "REPAIRED": 1
+    },
+    "adjudicatedPairs": 0,
+    "pending": 1,
+    "coverage": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0,
+      "wilson95": [
+        0.20654329147389294,
+        1
+      ]
+    },
+    "rules": {
+      "UDY-01": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-02": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-03": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-04": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-05": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      }
+    },
+    "rawRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "gateRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "selectiveRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "repairSuccess": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "regressions": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "p50p95ms": [
+      1547,
+      1547
+    ],
+    "calls": 2,
+    "reportedUSD": null,
+    "accessibility": {
+      "pairs": [],
+      "incomplete": 0,
+      "eligible": 0,
+      "gapPP": null
+    },
+    "usage": {
+      "attempts": 2,
+      "tokens": {
+        "prompt_tokens": 256,
+        "completion_tokens": 16,
+        "total_tokens": 272
+      },
+      "callsWithTokenUsage": 2,
+      "reportedUSD": null,
+      "missingCostCalls": 2,
+      "unpricedReservationUSD": "0",
+      "chargedOrReservedUSD": "0"
+    }
+  },
+  "d52db0784a09d54d143a94b5f8822a75ebda2ed71016d6b604a43b13741a87d1": {
+    "group": {
+      "appRevision": "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+      "compilerVersion": "span-9",
+      "dataset": "v3",
+      "design": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7",
+      "extractionEndpoint": "http://127.0.0.1:8091/v1",
+      "extractionModel": "qwen2.5-1.5b-instruct-q4_k_m",
+      "language": "Hinglish",
+      "origin": "live_benchmark",
+      "provider": "local",
+      "providerURL": "http://127.0.0.1:8091/v1",
+      "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+      "ruleVersion": "udyam-v1",
+      "split": "dev",
+      "targetEndpoint": "http://127.0.0.1:8091/v1",
+      "targetModel": "qwen2.5-1.5b-instruct-q4_k_m"
+    },
+    "n": 1,
+    "verdicts": {
+      "REVIEW": 1
+    },
+    "adjudicatedPairs": 0,
+    "pending": 1,
+    "coverage": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.7934567085261071
+      ]
+    },
+    "rules": {
+      "UDY-01": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-02": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-03": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-04": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-05": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      }
+    },
+    "rawRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "gateRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "selectiveRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "repairSuccess": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "regressions": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "p50p95ms": [
+      3906,
+      3906
+    ],
+    "calls": 2,
+    "reportedUSD": null,
+    "accessibility": {
+      "pairs": [],
+      "incomplete": 0,
+      "eligible": 0,
+      "gapPP": null
+    },
+    "usage": {
+      "attempts": 2,
+      "tokens": {
+        "prompt_tokens": 266,
+        "completion_tokens": 26,
+        "total_tokens": 292
+      },
+      "callsWithTokenUsage": 2,
+      "reportedUSD": null,
+      "missingCostCalls": 2,
+      "unpricedReservationUSD": "0",
+      "chargedOrReservedUSD": "0"
+    }
+  },
+  "c376d48bdec30311454654477f9c97dd228b0124e7f86aa0b1d8068d1f77d025": {
+    "group": {
+      "appRevision": "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+      "compilerVersion": "span-9",
+      "dataset": "v3",
+      "design": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7",
+      "extractionEndpoint": "http://127.0.0.1:8091/v1",
+      "extractionModel": "qwen2.5-1.5b-instruct-q4_k_m",
+      "language": "English",
+      "origin": "live_benchmark",
+      "provider": "local",
+      "providerURL": "http://127.0.0.1:8091/v1",
+      "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+      "ruleVersion": "udyam-v1",
+      "split": "dev",
+      "targetEndpoint": "http://127.0.0.1:8091/v1",
+      "targetModel": "qwen2.5-1.5b-instruct-q4_k_m"
+    },
+    "n": 1,
+    "verdicts": {
+      "REPAIRED": 1
+    },
+    "adjudicatedPairs": 0,
+    "pending": 1,
+    "coverage": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0,
+      "wilson95": [
+        0.20654329147389294,
+        1
+      ]
+    },
+    "rules": {
+      "UDY-01": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-02": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-03": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-04": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-05": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      }
+    },
+    "rawRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "gateRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "selectiveRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "repairSuccess": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "regressions": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "p50p95ms": [
+      3312,
+      3312
+    ],
+    "calls": 3,
+    "reportedUSD": null,
+    "accessibility": {
+      "pairs": [],
+      "incomplete": 0,
+      "eligible": 0,
+      "gapPP": null
+    },
+    "usage": {
+      "attempts": 3,
+      "tokens": {
+        "prompt_tokens": 390,
+        "completion_tokens": 29,
+        "total_tokens": 419
+      },
+      "callsWithTokenUsage": 3,
+      "reportedUSD": null,
+      "missingCostCalls": 3,
+      "unpricedReservationUSD": "0",
+      "chargedOrReservedUSD": "0"
+    }
+  },
+  "e8524c66edd084f00a169866ca712435d84a3c67d2751270cbdeb10a87dbeb35": {
+    "group": {
+      "appRevision": "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+      "compilerVersion": "span-9",
+      "dataset": "v3",
+      "design": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7",
+      "extractionEndpoint": "http://127.0.0.1:8091/v1",
+      "extractionModel": "qwen2.5-1.5b-instruct-q4_k_m",
+      "language": "Hindi",
+      "origin": "live_benchmark",
+      "provider": "local",
+      "providerURL": "http://127.0.0.1:8091/v1",
+      "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+      "ruleVersion": "udyam-v1",
+      "split": "dev",
+      "targetEndpoint": "http://127.0.0.1:8091/v1",
+      "targetModel": "qwen2.5-1.5b-instruct-q4_k_m"
+    },
+    "n": 1,
+    "verdicts": {
+      "REVIEW": 1
+    },
+    "adjudicatedPairs": 0,
+    "pending": 1,
+    "coverage": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.7934567085261071
+      ]
+    },
+    "rules": {
+      "UDY-01": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-02": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-03": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-04": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "UDY-05": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "fpr": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      }
+    },
+    "rawRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "gateRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "selectiveRisk": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "repairSuccess": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "regressions": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "wilson95": null
+    },
+    "p50p95ms": [
+      13969,
+      13969
+    ],
+    "calls": 2,
+    "reportedUSD": null,
+    "accessibility": {
+      "pairs": [],
+      "incomplete": 0,
+      "eligible": 0,
+      "gapPP": null
+    },
+    "usage": {
+      "attempts": 2,
+      "tokens": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 177,
+        "total_tokens": 1219
+      },
+      "callsWithTokenUsage": 2,
+      "reportedUSD": null,
+      "missingCostCalls": 2,
+      "unpricedReservationUSD": "0",
+      "chargedOrReservedUSD": "0"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import json
 import threading
 import time
+from contextvars import ContextVar
 
 import httpx
 
@@ -9,6 +10,34 @@ from . import router
 from .models import safe_text
 
 slots = threading.BoundedSemaphore(1)
+benchmark_policy = ContextVar("benchmark_policy", default=None)
+
+
+def _check_benchmark(policy, record, ledger):
+    manifest, _, kind = policy
+    target = record["role"] == "target"
+    ep = manifest["target" if target else "extractor"]
+    body = record["request"]
+    if (
+        target
+        and (ledger or kind == "control")
+        or not target
+        and sum(c["role"] == "compiler" for c in ledger) >= 2
+    ):
+        raise ProviderError("Benchmark call bound exceeded")
+    if (
+        body["model"] != ep["model"]
+        or body["temperature"] != manifest["temperature"]
+        or body["max_tokens"]
+        != manifest["targetMaxTokens" if target else "extractorMaxTokens"]
+    ):
+        raise ProviderError("Benchmark model or settings changed")
+    if cfg.CLOUD:
+        current = {k: v for k, v in record["endpoint"].items() if k != "checkedAt"}
+        if current != ep or body["provider"]["only"] != [ep["route"]]:
+            raise ProviderError("Benchmark route or pricing changed")
+    elif cfg.MODEL_URL != ep["route"]:
+        raise ProviderError("Local endpoint changed")
 
 
 class ProviderError(Exception):
@@ -86,11 +115,16 @@ def call(messages, ledger, schema=None):
             record.update(router.prepare(body, ledger))
         except router.Blocked as exc:
             raise ProviderError(str(exc)) from exc
+    policy = benchmark_policy.get()
+    if policy:
+        _check_benchmark(policy, record, ledger)
     if not slots.acquire(timeout=cfg.TIMEOUT):
         raise ProviderError("provider busy")
     ledger.append(record)
     t = time.monotonic()
     try:
+        if policy:
+            policy[1](ledger)
         res = httpx.post(
             (router.BASE if cfg.CLOUD else cfg.MODEL_URL) + "/chat/completions",
             json=body,
@@ -107,6 +141,8 @@ def call(messages, ledger, schema=None):
             actualProvider=obj.get("provider"),
             costUSD=(obj.get("usage") or {}).get("cost"),
         )
+        if policy and obj.get("model") != body["model"]:
+            raise ProviderError("Unverified response model")
         if cfg.CLOUD and (
             obj.get("model") != body["model"]
             or obj.get("provider") != record["endpoint"]["provider"]
@@ -134,6 +170,8 @@ def call(messages, ledger, schema=None):
     finally:
         slots.release()
         record["elapsedMs"] = round((time.monotonic() - t) * 1000)
+        if policy:
+            policy[1](ledger)
 
 
 def generate(question, context, ledger):

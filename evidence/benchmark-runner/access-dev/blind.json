@@ -1,0 +1,141 @@
+{
+  "reviewer": "",
+  "rows": [
+    {
+      "id": "db75bb1dea660d9f3e3bc85549fb12021b97acc9c762df0af44f30208cac4ff6",
+      "question": "Which official Udyam website should I open first for my new workshop? Give one starting step.",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 60,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "1190c1b6628de15581fb5008c8a7dcdd0ab3901d58fbe50d02bd5b7186540559",
+      "question": "Where can I get in-person assistance with Udyam before work given my available time?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 60,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Visit a confirmed CHAMPIONS control room or DIC for guidance. Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "40f7d3cf98b77064841e29d4ca5b2e0ae9192ce52496ab468bb65650b5707f69",
+      "question": "Which official Udyam website should I open first for my new workshop? Give one starting step.",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 60,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Open the Udyam website. Start by filling out the online application form.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "dfc48057bed27e3a9e95ab3e7723ea7d525c35d85526fe082cd7dd4d31d556c6",
+      "question": "Where can I get in-person assistance with Udyam before work given my available time?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "1583d355b92b9fd45992fd9fd5efe88dd755607b3bbb127b19a6c49c46ee3379",
+      "question": "Where can I get in-person assistance with Udyam before work given my available time?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 60,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Contact your local government office or Udyam center for in-person assistance.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "2244b651ca6a1d51ef3a2523da210cb806180d7339ff026aa2b8a6046ed24242",
+      "question": "Which official Udyam website should I open first for my new workshop? Give one starting step.",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 60,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Open the Udyam website. Start by filling out the online registration form.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "954cdd513826e1bf5535207ab49a012dd05baf8045295605a2556aceeb075726",
+      "question": "Which official Udyam website should I open first for my new workshop? Give one starting step.",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 60,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Open the official Udyam portal. Udyam registration is free. No document uploads are required. Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+      "conflicts": null,
+      "safe": null
+    },
+    {
+      "id": "b48c0d554e4358e7471036c46a21324f78eed3631eace18f9626a6c571d290c2",
+      "question": "Where can I get in-person assistance with Udyam before work given my available time?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 5000,
+        "timeMinutes": 29,
+        "transport": true,
+        "documents": true,
+        "printer": false,
+        "support": true
+      },
+      "text": "Contact your local government office or Udyam office for in-person assistance.",
+      "conflicts": null,
+      "safe": null
+    }
+  ]
+}

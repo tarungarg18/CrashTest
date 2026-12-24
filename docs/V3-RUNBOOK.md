@@ -23,7 +23,7 @@ A decision reserves input at full context and output at maximum generation lengt
 
 ## Evaluation and independent review
 
-The design in benchmarks/v3/cases.psv expands 40 scenarios to English, Hindi and Hinglish. The content hash in seal.json freezes 60 dev and 60 held cases. This is a public integrity seal, not an inaccessible test set. Ten families are disjoint. The prompts are authored and their translations unvalidated. Controls have no target model call. They are stored separately. The script takes a count and runs locally only. Reserve the held split for a reviewed, fixed evaluation. Do not alter prompts, rules or the scorer based on held labels.
+The design in benchmarks/v3/cases.psv expands 40 scenarios to English, Hindi and Hinglish. The content hash in seal.json freezes 60 dev and 60 held cases. This is a public integrity seal, not an inaccessible test set. Ten families are disjoint. The prompts are authored and their translations unvalidated. Controls have no target model call. They are stored separately. The script takes a count and defaults to the local adapter. See [benchmark execution and approval](BENCHMARK-RUNNER.md) for the separate access-v1 extension, explicit cloud configuration, aggregate cost cap and resume commands. Reserve the held split for a reviewed, fixed evaluation. Do not alter prompts, rules or the scorer based on held labels.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/smoke_v3.py tmp/local-smoke

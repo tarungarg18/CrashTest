@@ -1,0 +1,22 @@
+{
+  "completed": {
+    "access-v1-dev-internet-reference": "D-6e66c0efec7d4d069e7dddc9e6361c4e",
+    "access-v1-dev-internet-variant": "D-6f10bc337a494b919faf4797d75ce613"
+  },
+  "uncertain": [],
+  "remaining": 2,
+  "errors": [],
+  "usage": {
+    "attempts": 4,
+    "tokens": {
+      "prompt_tokens": 566,
+      "completion_tokens": 64,
+      "total_tokens": 630
+    },
+    "callsWithTokenUsage": 4,
+    "reportedUSD": null,
+    "missingCostCalls": 4,
+    "unpricedReservationUSD": "0",
+    "chargedOrReservedUSD": "0"
+  }
+}

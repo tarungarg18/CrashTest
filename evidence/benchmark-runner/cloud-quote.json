@@ -1,0 +1,47 @@
+{
+    "identity":  {
+                     "dataset":  "combined",
+                     "split":  "all",
+                     "provider":  "openrouter",
+                     "targetModel":  "qwen/qwen3-32b",
+                     "extractionModel":  "mistralai/mistral-small-3.1-24b-instruct",
+                     "targetEndpoint":  "deepinfra/fp8",
+                     "extractionEndpoint":  "cloudflare",
+                     "providerURL":  "https://openrouter.ai/api/v1",
+                     "compilerVersion":  "span-9",
+                     "ruleVersion":  "udyam-v1",
+                     "appRevision":  "2ef5d6f7454cde22f73587b63f9855fe20f6242108844916e0b07c6c81f7b751",
+                     "registryHash":  "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+                     "design":  {
+                                    "v3":  "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7",
+                                    "access-v1":  "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae"
+                                }
+                 },
+    "estimate":  {
+                     "questions":  86,
+                     "controls":  54,
+                     "normalCalls":  226,
+                     "maxCalls":  366,
+                     "maxUSD":  "12.919920640",
+                     "capUSD":  "12.92",
+                     "withinCap":  true
+                 },
+    "target":  {
+                   "model":  "qwen/qwen3-32b",
+                   "route":  "deepinfra/fp8",
+                   "provider":  "DeepInfra",
+                   "context":  40960,
+                   "inputUSD":  "0.00000008",
+                   "outputUSD":  "0.00000028",
+                   "structured":  true
+               },
+    "extractor":  {
+                      "model":  "mistralai/mistral-small-3.1-24b-instruct",
+                      "route":  "cloudflare",
+                      "provider":  "Cloudflare",
+                      "context":  128000,
+                      "inputUSD":  "0.000000351",
+                      "outputUSD":  "0.000000555",
+                      "structured":  true
+                  }
+}

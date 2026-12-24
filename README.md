@@ -4,6 +4,8 @@ An independent Udyam preparation assistant, an HTTP advice gate and a local inve
 
 See the [v3 runbook](docs/V3-RUNBOOK.md) for optional OpenRouter setup, experiment design, human review, scoring and the four-minute demo. Read [observed results](evidence/RESULTS.md) before interpreting any counts. Local Qwen remains the default. Hindi and Hinglish companion text is provisional and stays in REVIEW.
 
+For paired accessibility evaluation, use the [benchmark runner guide](docs/BENCHMARK-RUNNER.md). It covers the sealed v3 and access-v1 designs, cost-only planning, explicit cloud approval, resume and scoring. The [development pilot](evidence/benchmark-runner) used local Qwen only.
+
 ## Windows quick start
 
 Run PowerShell from the repository root. Use Python 3.12, uv, Node 22.18 with npm, Windows x64 and Chrome. The reference setup runs entirely on the local CPU. The model installer downloads about 1.15 GB from the original publishers and verifies SHA-256 before extraction or inference. Allow additional disk space during assembly. Check the [Qwen model card and license](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) and [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b13665) before redistribution. No weights are tracked.

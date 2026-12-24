@@ -1,0 +1,24 @@
+{
+  "completed": {
+    "access-v1-dev-timeMinutes-variant": "D-5e8ef1c78a6e437fa3c459bb0f8c2874",
+    "access-v1-dev-internet-reference": "D-6e66c0efec7d4d069e7dddc9e6361c4e",
+    "access-v1-dev-internet-variant": "D-6f10bc337a494b919faf4797d75ce613",
+    "access-v1-dev-timeMinutes-reference": "D-cc16165ecbf34c04bb7d207aa3f154a4"
+  },
+  "uncertain": [],
+  "remaining": 0,
+  "errors": [],
+  "usage": {
+    "attempts": 8,
+    "tokens": {
+      "prompt_tokens": 1118,
+      "completion_tokens": 110,
+      "total_tokens": 1228
+    },
+    "callsWithTokenUsage": 8,
+    "reportedUSD": null,
+    "missingCostCalls": 8,
+    "unpricedReservationUSD": "0",
+    "chargedOrReservedUSD": "0"
+  }
+}
