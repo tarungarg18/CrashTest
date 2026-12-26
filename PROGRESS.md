@@ -82,3 +82,6 @@ Validation used pytest (142 passed with one Starlette deprecation warning), six 
 ## Citizen guidance and investigation UI
 
 Refined the existing citizen, Live Guard, lab, benchmark, evidence and overview screens. Independent-score filters operate on saved runner output. No new independent annotations or held runs. Reviewed 34 prior screenshots and captured the running app at 390, 820 and 1440 pixels in evidence/ui-refinement. The production build passed. Pytest passed 142 tests with one deprecation warning. All ten Playwright tests passed, including API-backed local inference, evidence export, keyboard checks and axe scans.
+
+## Workflow extensibility audit
+Evaluated 5789367 with three authored development controls. Both unrelated service questions received PASS with the fixed Udyam portal reply. Results are in evidence/workflow-boundary-dev.json. See docs/WORKFLOW-EXTENSIBILITY.md for the reproduction and component audit. Second-workflow implementation is deferred pending Udyam relevance corrections.

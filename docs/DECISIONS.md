@@ -63,3 +63,6 @@ Keep candidate mappings outside delivery and route authorization. An exact match
 ## Presenting independent results
 
 Load saved independent reports from fixed coordinator output paths. Expose numerators, eligible denominators and family-aware intervals from the runner. Keep original route feasibility and human-adjudicated safety visible in their respective views. Show review progress for the entire report and its source path. A live-model problem label requires target output and a source-grounded conflict or modeled avoidable failure.
+
+## Second workflow deferred
+The Udyam oracle can verify a starting route for a question about a different service. Require evidence of question-to-workflow relevance before extending delivery. Preserve existing independent study artifacts. See WORKFLOW-EXTENSIBILITY.md.
