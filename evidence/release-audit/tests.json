@@ -1,0 +1,15 @@
+{
+  "cleanPython": "142 passed, 1 warning in 13.56s",
+  "browser": "10 passed (3.2m)",
+  "routerAndBudget": "14 passed in 14.22s",
+  "testedCommit": "3060a63",
+  "modelFilesMatchedPins": true,
+  "cloudLive": "pending configured credential and cap",
+  "localDecision": {
+    "id": "D-25569a7911864da784aee1f4d0e62f83",
+    "verdict": "REVIEW",
+    "elapsedMs": 5671
+  },
+  "browserSetup": "First launch preceded asset build and timed out. Full run after server restart is reported.",
+  "heldInference": false
+}

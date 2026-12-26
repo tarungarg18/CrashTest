@@ -1,5 +1,31 @@
 # CrashTest AI
 
+**GHCI 2027 release candidate for a supervised local demonstration.** The app checks Udyam preparation guidance against five bounded official rules. A known relevance defect can allow an unrelated service question to receive a checked Udyam portal answer. See the [release findings and five jury claims](docs/RELEASE-AUDIT.md) and [four-minute demonstration](docs/GHCI-DEMO.md).
+
+| Citizen preparation | Live Guard investigation |
+| --- | --- |
+| ![Saved citizen decision with checklist](evidence/ui-refinement/after/citizen-1440.png) | ![Authored control with source-linked conflicts and recheck](evidence/ui-refinement/after/guard-1440.png) |
+
+```mermaid
+flowchart LR
+  Citizen --> API[FastAPI gate]
+  Client[External client] --> API
+  API --> Provider[Local Qwen or configured OpenRouter]
+  API --> Compiler[Typed claim and action compiler]
+  Compiler --> Verify[Source checks and feasibility oracle]
+  Verify --> Repair[Scoped repair and recheck]
+  Verify --> Decision
+  Repair --> Decision
+  Decision --> Store[SQLite evidence and replay]
+  Decision --> Citizen
+```
+
+The release audit replayed 178 stored modeled traces with 178 matches. Four additional files had no trace. Human judgments and the paired accessibility gap remain pending. Reproduce the wrong-service controls with `python -m scripts.workflow_boundary_audit` and the development scoring report as follows, using a new output path.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/benchmark_v3.py evaluate evidence/benchmark-runner/access-dev tmp/release-access-pending.json
+```
+
 [Independent evaluation and offline reviewer instructions](evaluation/v1/README.md). Held inference requires the frozen configuration and explicit budget approval. Legacy queue and score commands are for development only.
 
 An independent Udyam preparation assistant, an HTTP advice gate and a local investigation workspace. Built for Tara Chand’s GHCI 2027 Round 2 submission, PS 3. This project does not submit applications or determine eligibility.

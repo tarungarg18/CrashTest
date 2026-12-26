@@ -66,3 +66,6 @@ Load saved independent reports from fixed coordinator output paths. Expose numer
 
 ## Second workflow deferred
 The Udyam oracle can verify a starting route for a question about a different service. Require evidence of question-to-workflow relevance before extending delivery. Preserve existing independent study artifacts. See WORKFLOW-EXTENSIBILITY.md.
+
+## Release candidate disposition
+Prepare an annotated local candidate tag for the audited demo. A stable or public deployment release needs correction of the reproduced wrong-service PASS. The project license awaits owner selection. Archived provider output and mocked transport tests are distinct from fresh authenticated inference.

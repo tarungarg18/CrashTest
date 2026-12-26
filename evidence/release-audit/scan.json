@@ -1,0 +1,13 @@
+{
+  "scope": "Git index paths at audited commit, text content patterns and SQLite headers",
+  "tracked": 446,
+  "databaseOrEnvPaths": [],
+  "matchingPaths": {
+    "email": [
+      "tests/test_gate.py"
+    ],
+    "PAN": [
+      "tests/test_gate.py"
+    ]
+  }
+}

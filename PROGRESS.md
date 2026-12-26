@@ -85,3 +85,6 @@ Refined the existing citizen, Live Guard, lab, benchmark, evidence and overview 
 
 ## Workflow extensibility audit
 Evaluated 5789367 with three authored development controls. Both unrelated service questions received PASS with the fixed Udyam portal reply. Results are in evidence/workflow-boundary-dev.json. See docs/WORKFLOW-EXTENSIBILITY.md for the reproduction and component audit. Second-workflow implementation is deferred pending Udyam relevance corrections.
+
+## GHCI release candidate audit
+Clean clone, 142 Python tests, 10 browser tests, 14 cloud-routing and budget tests under explicit configuration, 178 matching traces and four files without traces. Model archive and GGUF hashes verified. See docs/RELEASE-AUDIT.md, docs/GHCI-DEMO.md and evidence/release-audit. Supervised loopback demo only. Pending release items are domain relevance, fresh cloud smoke, license selection and human evaluation.

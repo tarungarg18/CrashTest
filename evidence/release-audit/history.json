@@ -1,0 +1,5 @@
+{
+  "uniqueBlobsChecked": 538,
+  "matches": [],
+  "scope": "objects reachable from local refs at audited HEAD; token signatures and database/file checks"
+}
