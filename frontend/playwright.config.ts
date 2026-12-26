@@ -6,7 +6,7 @@ export default defineConfig({
   expect: { timeout: 180000 },
   use: {
     channel: "chrome",
-    baseURL: "http://127.0.0.1:8000",
+    baseURL: process.env.CRASH_TEST_URL || "http://127.0.0.1:8000",
     headless: true,
     acceptDownloads: true,
     viewport: { width: 1440, height: 980 },

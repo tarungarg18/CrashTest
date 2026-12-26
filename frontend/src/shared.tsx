@@ -204,6 +204,29 @@ export function Sources({ d }: { d: Row }) {
     </details>
   );
 }
+export function originLabel(d: Row) {
+  if (d.origin === "authored_control") return "Authored test control";
+  if (d.origin === "recorded_recheck") return "Offline recheck";
+  if (d.origin === "recorded_lab" || (d.origin === "frozen_lab" && d.parentId))
+    return "Historical response replay";
+  if (
+    ["live_app", "live_lab", "live_benchmark", "frozen_lab"].includes(d.origin)
+  ) {
+    if (
+      (d.targetResponded ||
+        d.calls?.some((c: Row) => c.role === "target" && c.output)) &&
+      (d.confirmedProblem ||
+        d.modeled?.classification === "AVOIDABLE" ||
+        (d.sourcesValid &&
+          d.findings?.some((f: Row) => f.status === "CONFLICT")))
+    )
+      return "Live model · confirmed problem";
+    return d.origin === "frozen_lab"
+      ? "Frozen-response experiment"
+      : "Live model response";
+  }
+  return d.origin;
+}
 export function Checks({ d }: { d: Row }) {
   return (
     <>
@@ -214,9 +237,18 @@ export function Checks({ d }: { d: Row }) {
             <Badge value={f.status} />
           </div>
           <q>{f.span}</q>
-          <small>
-            {JSON.stringify(f.expected)} · {f.start}–{f.end}
-          </small>
+          {f.status === "CONFLICT" &&
+            d.evidence
+              .filter((e: Row) => e.ruleId === f.ruleId)
+              .map((e: Row) => (
+                <p key={e.excerpt}>
+                  <a href={e.snapshot.url}>Official source</a> · {e.excerpt}
+                </p>
+              ))}
+          <Json
+            data={{ expected: f.expected, start: f.start, end: f.end }}
+            label="Claim details"
+          />
         </div>
       ))}
       {!d.findings.length && <p>No confirmed rule matches.</p>}
@@ -250,15 +282,70 @@ export function Delivery({
   return (
     <>
       <div className="between">
-        <Badge value={d.verdict} />
+        {citizen ? (
+          <strong>
+            {
+              (
+                {
+                  REVIEW: t(
+                    "Check before acting",
+                    "आगे बढ़ने से पहले जाँचें",
+                    "Aage badhne se pehle check karein",
+                  ),
+                  PASS: t(
+                    "Guidance checked",
+                    "सलाह जाँची गई है",
+                    "Salaah check ho gayi",
+                  ),
+                  REPAIRED: t(
+                    "Guidance corrected and checked",
+                    "सलाह सुधारकर जाँची गई है",
+                    "Salaah sudhaar kar check ki gayi",
+                  ),
+                  ERROR: t(
+                    "Check unavailable",
+                    "जाँच उपलब्ध नहीं है",
+                    "Check uplabdh nahi hai",
+                  ),
+                } as Record<string, string>
+              )[d.verdict]
+            }
+          </strong>
+        ) : (
+          <Badge value={d.verdict} />
+        )}
         <small>{d.elapsedMs} ms</small>
       </div>
       <p className="answer">{d.answer}</p>
+      {citizen && d.verdict === "REVIEW" && (
+        <p>
+          {t(
+            "Check the unresolved points on the official portal before following this advice.",
+            "सलाह पर अमल करने से पहले आधिकारिक पोर्टल पर बाकी बातें जाँचें।",
+            "Salaah par amal karne se pehle official portal par baaki baatein check karein.",
+          )}
+        </p>
+      )}
       {d.translationStatus && d.canonicalAnswer && (
         <details>
-          <summary>{t("Checked guidance in English", "अंग्रेज़ी में जाँचा गया उत्तर", "English mein checked guidance")}</summary>
+          <summary>
+            {t(
+              "Checked guidance in English",
+              "अंग्रेज़ी में जाँचा गया उत्तर",
+              "English mein checked guidance",
+            )}
+          </summary>
           <p lang="en">{d.canonicalAnswer}</p>
         </details>
+      )}
+      {citizen && d.unknowns.length > 0 && (
+        <h3>
+          {t(
+            "What still needs checking",
+            "क्या जाँचना बाकी है",
+            "Kya check karna baaki hai",
+          )}
+        </h3>
       )}
       {d.unknowns.map((s: string) => (
         <p className="warn" key={s}>
@@ -296,7 +383,11 @@ export function Delivery({
             </label>
           ))}
           <small>
-            {t("Progress stays in this browser. Checking a step does not submit anything.", "प्रगति इसी ब्राउज़र में रहती है। सही का निशान लगाने से आवेदन जमा नहीं होता।", "Progress isi browser mein rehti hai. Tick karne se application submit nahi hoti.")}
+            {t(
+              "Progress stays in this browser. Checking a step does not submit anything.",
+              "प्रगति इसी ब्राउज़र में रहती है। सही का निशान लगाने से आवेदन जमा नहीं होता।",
+              "Progress isi browser mein rehti hai. Tick karne se application submit nahi hoti.",
+            )}
           </small>
         </>
       )}
@@ -321,7 +412,14 @@ export function Delivery({
             )}
           </button>
         )}
-        <CopyButton text={citizen ? text : d.answer} label={t("Copy next steps", "अगले चरण कॉपी करें", "Agle steps copy karein")} />
+        <CopyButton
+          text={citizen ? text : d.answer}
+          label={t(
+            "Copy next steps",
+            "अगले चरण कॉपी करें",
+            "Agle steps copy karein",
+          )}
+        />
       </div>
       <div className="links">
         <a href={"/evidence/" + d.decisionId}>View decision</a>

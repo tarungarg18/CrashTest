@@ -17,6 +17,7 @@ import {
   Title,
   Logo,
   Checks,
+  originLabel,
   Delivery,
   Badge,
   pretty,
@@ -336,7 +337,28 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
             citizen ? (
               <Delivery key={d.decisionId} d={d} citizen />
             ) : (
-              <Checks d={d} />
+              <>
+                <h3>Original reply · unchecked</h3>
+                <blockquote>{d.original || "No reply received."}</blockquote>
+                <Checks d={d} />
+                <h3>
+                  {d.verdict === "REPAIRED"
+                    ? "Corrected guidance"
+                    : "Guidance returned"}
+                </h3>
+                <Delivery d={d} />
+                <p>
+                  <b>Revision check</b> ·{" "}
+                  {d.recheck
+                    ? d.verdict === "REPAIRED"
+                      ? "Checked and delivered"
+                      : "Revision did not clear the gate"
+                    : "No revision checked"}
+                </p>
+                {d.recheck && (
+                  <Json data={d.recheck} label="Revision check details" />
+                )}
+              </>
             )
           ) : (
             <div className="empty">
@@ -389,20 +411,13 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
         </section>
       </div>
       {!citizen && d && (
-        <div className="grid compare">
-          <section className="panel original">
-            <h2>Original reply · unchecked</h2>
-            <blockquote>{d.original || "No response received"}</blockquote>
-            <small>
-              {d.origin} · {d.model || "External text"} · {d.at}
-            </small>
-            <Json data={d.compiled?.spans} label="Inspect claim mapping" />
-          </section>
-          <section className="panel delivered">
-            <h2>Delivered answer</h2>
-            <Delivery d={d} />
-          </section>
-        </div>
+        <details className="panel compare">
+          <summary>Investigation metadata</summary>
+          <small>
+            {d.origin} · {d.model || "External text"} · {d.at}
+          </small>
+          <Json data={d.compiled?.spans} label="Inspect claim mapping" />
+        </details>
       )}
     </>
   );
@@ -430,8 +445,14 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
       >
         {content}
         <footer>
-          {t("Independent preparation tool. No government affiliation.", "यह स्वतंत्र तैयारी उपकरण है। यह सरकारी सेवा नहीं है।", "Yeh independent taiyari tool hai. Yeh sarkari seva nahi hai.")}{" "}
-          <a href="/workflows">{t("Sources and scope", "स्रोत और दायरा", "Sources aur scope")}</a>
+          {t(
+            "Independent preparation tool. No government affiliation.",
+            "यह स्वतंत्र तैयारी उपकरण है। यह सरकारी सेवा नहीं है।",
+            "Yeh independent taiyari tool hai. Yeh sarkari seva nahi hai.",
+          )}{" "}
+          <a href="/workflows">
+            {t("Sources and scope", "स्रोत और दायरा", "Sources aur scope")}
+          </a>
         </footer>
       </main>
     </>
@@ -644,6 +665,9 @@ export function Evidence({ caseId }: { caseId: string }) {
           Export JSON
         </button>
       </Title>
+      <p className="finding">
+        <strong>{originLabel(d)}</strong>
+      </p>
       <div className="grid">
         <section className="panel">
           <h2>Original · unchecked</h2>

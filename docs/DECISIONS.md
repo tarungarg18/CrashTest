@@ -59,3 +59,7 @@ Report conditional estimates with eligible counts and conservative family-level 
 ## Native-language candidates
 
 Keep candidate mappings outside delivery and route authorization. An exact match provides an auditable proposed reading, including conflicts, even when the language as a whole requires REVIEW. Every mapped clause links to its approved rule and current decision evidence. Independent native-language reviewers must resolve the wording and context before any future activation decision. This change has its own backend revision and does not update the held experiment freeze.
+
+## Presenting independent results
+
+Load saved independent reports from fixed coordinator output paths. Expose numerators, eligible denominators and family-aware intervals from the runner. Keep original route feasibility and human-adjudicated safety visible in their respective views. Show review progress for the entire report and its source path. A live-model problem label requires target output and a source-grounded conflict or modeled avoidable failure.

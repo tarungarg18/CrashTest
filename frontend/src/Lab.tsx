@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
+import { Scores } from "./Scores";
 import {
   ArrowRight,
   Play,
@@ -17,6 +18,7 @@ import {
   id,
   pretty,
   Checks,
+  originLabel,
   sensitive,
   type Row,
 } from "./shared";
@@ -667,8 +669,40 @@ function CaseDetails({ caseId }: { caseId: string }) {
   const { data: d, error } = useData("/decisions/" + caseId);
   if (!d) return <Wait error={error} />;
   const m = d.modeled;
+  const blocked = m?.execution?.trace.find(
+    (step: Row) => step.status === "blocked",
+  );
   return (
     <>
+      <section className="panel">
+        <h2>What changed in this case?</h2>
+        {Object.entries(d.experiment?.overrides || {}).length ? (
+          Object.entries(d.experiment.overrides).map(([field, value]) => (
+            <p key={field}>
+              <strong>{field}</strong> · baseline{" "}
+              {String(d.experiment.baseline[field])} → tested {String(value)}
+            </p>
+          ))
+        ) : (
+          <p>Baseline profile</p>
+        )}
+        <Json
+          label="Baseline resources"
+          data={d.experiment?.baseline || d.context}
+        />
+        <p>
+          <b>Blocked action</b> ·{" "}
+          {blocked
+            ? blocked.actionId + " · " + blocked.reasons.join(", ")
+            : "None recorded"}
+        </p>
+        <p>
+          <b>Verified feasible route</b> ·{" "}
+          {m?.oracle?.status === "SAT"
+            ? m.oracle.witness?.join(" → ")
+            : "No verified witness"}
+        </p>
+      </section>
       <div className="three">
         <section className="panel">
           <h2>Prompt and response</h2>
@@ -842,6 +876,7 @@ export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
           New crash test
         </a>
       </Title>
+      {benchmark && <Scores />}
       <section className="panel filters">
         {Object.entries(dimensions).map(([k, get]) => (
           <label key={k}>
@@ -926,6 +961,11 @@ export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
                     value={proof.certified ? "1-MINIMAL" : "Uncertified"}
                   />
                   <p>{proof.reason || proof.scope}</p>
+                  <p>
+                    {proof.certified
+                      ? "Removing any one remaining change stopped this failure in the tested profile."
+                      : "The recorded deletion checks do not establish a minimal failure."}
+                  </p>
                   <p>
                     {proof.decisionId} ·{" "}
                     {Object.keys(proof.overrides || {}).join(" + ")}
@@ -1124,6 +1164,27 @@ export function Overview({ section }: { section: string }) {
           {lab ? "New crash test" : "Open Live Guard"}
         </a>
       </Title>
+      {section === "overview" && (
+        <section className="panel">
+          <h2>Follow a response through verification</h2>
+          <ol>
+            <li>
+              <a href="/live">Check the advice</a> against official guidance.
+            </li>
+            <li>
+              <a href="/failures">Investigate a failure</a> under a changed
+              constraint.
+            </li>
+            <li>
+              <a href="/repair">Inspect the correction</a> and its second check.
+            </li>
+            <li>
+              <a href="/benchmarks">Examine independent scores</a> and their
+              review coverage.
+            </li>
+          </ol>
+        </section>
+      )}
       {!lab && g && (
         <>
           <section className="panel">
@@ -1216,7 +1277,10 @@ export function Overview({ section }: { section: string }) {
                     </a>
                   </td>
                   <td>
-                    <Badge value={d.verdict} />
+                    <Badge value={d.verdict} />{" "}
+                    {section === "evidence" && (
+                      <strong>{originLabel(d)}</strong>
+                    )}
                   </td>
                   <td>{d.elapsedMs} ms</td>
                   <td>{new Date(d.at).toLocaleString()}</td>

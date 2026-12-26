@@ -78,3 +78,7 @@ The gate exports languageAnalysis with original code-point offsets, canonical ru
 
 The citizen view includes draft guidance, a native-language warning and checklist, and an expandable English decision. The [native review sheet](docs/NATIVE-REVIEW.md) covers 18 proposed equivalents. External validation is pending for all wording and UI translations. Obtain independent native-language decisions before considering activation. The independent held evaluation remains pinned to the earlier backend revision. Use its frozen checkout for that study.
 Validation used pytest (142 passed with one Starlette deprecation warning), six focused language regressions and a 390-pixel Chrome keyboard test (one passed). No native reviewer judgments have been collected.
+
+## Citizen guidance and investigation UI
+
+Refined the existing citizen, Live Guard, lab, benchmark, evidence and overview screens. Independent-score filters operate on saved runner output. No new independent annotations or held runs. Reviewed 34 prior screenshots and captured the running app at 390, 820 and 1440 pixels in evidence/ui-refinement. The production build passed. Pytest passed 142 tests with one deprecation warning. All ten Playwright tests passed, including API-backed local inference, evidence export, keyboard checks and axe scans.
