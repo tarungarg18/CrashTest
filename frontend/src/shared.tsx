@@ -275,7 +275,7 @@ export function Delivery({
     ...d.checklist.map(
       (s: string, i: number) => (done.includes(i) ? "[x] " : "[ ] ") + s,
     ),
-    portal,
+    ...(d.scopeBlocked ? [] : [portal]),
     d.decisionId,
     "Independent preparation guidance only.",
   ].join("\n");
@@ -317,7 +317,7 @@ export function Delivery({
         <small>{d.elapsedMs} ms</small>
       </div>
       <p className="answer">{d.answer}</p>
-      {citizen && d.verdict === "REVIEW" && (
+      {citizen && d.verdict === "REVIEW" && !d.scopeBlocked && (
         <p>
           {t(
             "Check the unresolved points on the official portal before following this advice.",
@@ -392,13 +392,13 @@ export function Delivery({
         </>
       )}
       <div className="actions">
-        <Portal
+        {!d.scopeBlocked && <Portal
           label={t(
             "Open official portal",
             "आधिकारिक पोर्टल खोलें",
             "Official portal kholein",
           )}
-        />
+        />}
         {citizen && d.checklist.length > 0 && (
           <button
             className="secondary"

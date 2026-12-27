@@ -1,0 +1,32 @@
+{
+  "beforeRevision": "e47a22fee7b9d8ebd16c2333967abccbab273e44f5c0245d6f891fc1a73746fd",
+  "afterRevision": "dfaef8b8265d7297ffa0897d856fb8a433104df9ceabfe1d274d73b489b75307",
+  "origin": "authored_control",
+  "sourceMode": "fixture",
+  "comparisons": [
+    {
+      "question": "Where do I start Udyam registration?",
+      "before": "PASS",
+      "after": "PASS"
+    },
+    {
+      "question": "Where do I start passport renewal?",
+      "before": "PASS",
+      "after": "REVIEW"
+    },
+    {
+      "question": "Where can I register to vote?",
+      "before": "PASS",
+      "after": "REVIEW"
+    }
+  ],
+  "backend": "178 passed, 1 warning",
+  "browser": "8 passed, 2 failed (official source unavailable)",
+  "replay": {
+    "matched": 178,
+    "withoutTrace": 4,
+    "mismatches": 0
+  },
+  "heldCalls": 0,
+  "fingerprint": "0e1bd964a8de31a538c893f770881dffcbe4fdea6c2519c112d4efcaa4fc347a"
+}

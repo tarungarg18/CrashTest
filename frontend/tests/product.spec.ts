@@ -98,7 +98,8 @@ test("mobile Hindi review and persistent high contrast", async ({ page }) => {
   await page.getByLabel("आपका सवाल").fill("उद्यम के लिए क्या शुल्क है?");
   await page.getByText("सलाह जाँचें").click();
   await expect(page.getByText("आगे बढ़ने से पहले जाँचें", { exact: true })).toBeVisible();
-  await expect(page.getByText("सूची डाउनलोड करें")).toBeVisible();
+  await expect(page.getByText(/No service route has been verified/).first()).toBeVisible();
+  await expect(page.getByText("सूची डाउनलोड करें")).toHaveCount(0);
   await expect(page.locator("main")).toHaveAttribute("lang", "hi");
   expect(
     await page.evaluate(

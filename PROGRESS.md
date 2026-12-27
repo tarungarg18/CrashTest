@@ -88,3 +88,6 @@ Evaluated 5789367 with three authored development controls. Both unrelated servi
 
 ## GHCI release candidate audit
 Clean clone, 142 Python tests, 10 browser tests, 14 cloud-routing and budget tests under explicit configuration, 178 matching traces and four files without traces. Model archive and GGUF hashes verified. See docs/RELEASE-AUDIT.md, docs/GHCI-DEMO.md and evidence/release-audit. Supervised loopback demo only. Pending release items are domain relevance, fresh cloud smoke, license selection and human evaluation.
+
+## Critical scope correction
+Typed whole-utterance question boundary now binds workflow, source rule IDs, action rules and destination registry. Unsupported IDs return REVIEW. Blocked requests return a scope explanation without a portal or checklist. Historical controls now PASS/REVIEW/REVIEW. 178 backend tests pass, 178 replay traces match, four exports lack traces. Full Chrome run has eight passes and two source-dependent failures because official sources were unavailable. Frontend build passed. evaluation/v2 supersedes the old fingerprint and awaits approval. See docs/BOUNDARY-CORRECTION.md and evidence/boundary-correction.

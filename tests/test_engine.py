@@ -172,7 +172,7 @@ def test_budget_cancel_and_denominators(tmp_path, monkeypatch):
     monkeypatch.setattr(provider, "generate", fake)
     monkeypatch.setattr(provider, "extract", lambda p, l: ["PORTAL"] * len(p))
     req = lab.Run(
-        question="Where?",
+        question="Where can I start Udyam registration?",
         requestId="abcde",
         context=Context(**BASE),
         variant=Context(**(BASE | {"internet": "none"})),

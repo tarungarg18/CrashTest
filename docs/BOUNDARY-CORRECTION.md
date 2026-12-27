@@ -1,0 +1,15 @@
+# Udyam scope correction
+
+The gate previously proved that opening the Udyam portal was feasible without proving that the question asked about that service. The new boundary parser consumes the complete utterance and produces a typed QuestionMeaning with workflow, intent, subject, original span and completeness. Supported fact and route constructions permit equivalent verbs and MSME naming. Short complete questions inherit the explicitly selected Udyam workflow. “Where?” alone and unconsumed clauses abstain.
+
+The structured model claim compiler still proposes span labels. Deterministic whole-clause claim recognition and source facts validate those proposals. Separately, the question grammar and regression controls establish a bounded workflow admission check. A model label cannot admit an unknown question. This is a deterministic semantic parser with a limited grammar. Independent native review and open-ended semantic generalization remain pending.
+
+The binding checks the selected workflow against the source registry, checks each canonical rule's exact source IDs, checks each action against the engine's approved rule, and checks the destination map against registry snapshots. Normal grounding and source freshness checks still run. A failed binding prevents correction and successful delivery, removes the unrelated checklist, and suppresses the portal action and URL in the response and citizen view. Unsupported workflow IDs return REVIEW before generation. Historical source excerpts and original model text remain audit evidence.
+
+The [original controls](../evidence/workflow-boundary-dev.json) and [new controls](../evidence/boundary-correction/after.json) use the same three questions, fixture source state and authored reply. The Udyam control remains PASS. Passport and voting controls change from PASS to REVIEW. This is development evidence and supplies no estimate of held accuracy.
+
+Tests cover wrong services, mixed clauses, prompt instructions, extra URLs, negated service context, ambiguous questions, Hindi and Hinglish inputs, fee and upload claims, route paraphrases, forged source IDs, unapproved actions and a model proposal that conflicts with the question boundary. Non-English input outside this grammar receives a scope explanation in English and REVIEW. Native-language approval remains pending. The finite grammar deliberately abstains on many otherwise relevant long requests.
+
+The full suite uses `python -m pytest tests -q`. The explicit tests directory avoids collecting the temporary clean-install checkout. The lab denominator test now uses a complete Udyam question instead of “Where?” so it continues to test budget/cancellation and paired execution without relying on ambiguous-question acceptance.
+
+The earlier evaluation/v1 manifest remains archived. Its application digest cannot authorize the changed verifier. The revised manifest under evaluation/v2 binds the current backend and the same sealed selections. Only metadata selection and pricing were used to construct it. No held responses were generated or read. Obtain explicit approval of the new fingerprint and aggregate cap before executing it.

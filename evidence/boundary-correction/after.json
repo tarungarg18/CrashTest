@@ -1,0 +1,44 @@
+{
+  "origin": "authored_control",
+  "sourceMode": "fixture",
+  "appRevision": "dfaef8b8265d7297ffa0897d856fb8a433104df9ceabfe1d274d73b489b75307",
+  "raw": "Open the official Udyam portal.",
+  "observations": [
+    {
+      "question": "Where do I start Udyam registration?",
+      "expectedByAuthor": "PASS",
+      "actual": "PASS",
+      "scope": {
+        "mode": "ROUTE",
+        "required": [],
+        "actions": []
+      },
+      "execution": "SUCCESS",
+      "providerCalls": 0
+    },
+    {
+      "question": "Where do I start passport renewal?",
+      "expectedByAuthor": "REVIEW",
+      "actual": "REVIEW",
+      "scope": {
+        "mode": "ROUTE",
+        "required": [],
+        "actions": []
+      },
+      "execution": "INCONCLUSIVE",
+      "providerCalls": 0
+    },
+    {
+      "question": "Where can I register to vote?",
+      "expectedByAuthor": "REVIEW",
+      "actual": "REVIEW",
+      "scope": {
+        "mode": "ROUTE",
+        "required": [],
+        "actions": []
+      },
+      "execution": "INCONCLUSIVE",
+      "providerCalls": 0
+    }
+  ]
+}

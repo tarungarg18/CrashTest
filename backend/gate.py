@@ -8,7 +8,7 @@ from . import config as cfg
 from . import engine, provider, sources
 from .languages import localize
 from .models import CONTROLS
-from .scope import bind
+from .scope import SCOPE_MESSAGE, bind
 
 
 def assess(plan, context, modeled):
@@ -92,6 +92,18 @@ def decide(
         "verdict": "ERROR",
         "portal": cfg.PORTAL,
     }
+    if req.workflowId != sources.REGISTRY["id"]:
+        result.update(
+            verdict="REVIEW",
+            answer=SCOPE_MESSAGE,
+            unknowns=[SCOPE_MESSAGE],
+            portal=None,
+            scopeBlocked=True,
+            elapsedMs=0,
+            providerMs=0,
+            verificationMs=0,
+        )
+        return result
     try:
         if raw is None:
             if hasattr(req, "question"):
@@ -112,7 +124,10 @@ def decide(
         truncated = recorded_incomplete or any(
             c["role"] == "target" and c.get("finish") != "stop" for c in ledger
         )
-        plan = bind(plan, result["question"], truncated=truncated)
+        plan = bind(
+            plan, result["question"], truncated=truncated, workflow=req.workflowId
+        )
+        result["workflowBinding"] = plan["workflowBinding"]
         result["verificationScope"] = plan["scope"]
         valid = valid and sources.current(rows)
         # Keep phrase recognition separate from authorization against the observed registry.
@@ -266,6 +281,17 @@ def decide(
             else ["Check the current official instructions before acting."],
         )
         localize(result)
+        if not plan["workflowBinding"]["accepted"]:
+            result.update(
+                verdict="REVIEW",
+                answer=SCOPE_MESSAGE,
+                checklist=[],
+                portal=None,
+                revised=None,
+                scopeBlocked=True,
+            )
+            result.pop("canonicalAnswer", None)
+            result.pop("limitedAlternative", None)
     except provider.ProviderError as exc:
         result.update(
             unknowns=[str(exc)],

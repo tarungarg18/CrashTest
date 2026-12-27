@@ -1,6 +1,90 @@
 """Conservative question coverage. Only narrowly recognized fact questions skip routing."""
 
 import re
+from dataclasses import asdict, dataclass
+
+from . import config, engine, sources
+
+BOUNDARY_VERSION = "udyam-boundary-1"
+SCOPE_MESSAGE = "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request."
+
+
+@dataclass(frozen=True)
+class QuestionMeaning:
+    workflowId: str
+    intent: str
+    subject: str
+    complete: bool
+    span: str
+
+
+def question_meaning(question):
+    """Parse whole utterances into bounded intents. Every unconsumed clause abstains."""
+    q = " ".join(question.casefold().split()).rstrip("?.")
+    q = re.sub(
+        r"^(?:i only have a mobile phone|i have limited internet|i am offline)\. ",
+        "",
+        q,
+    )
+    if any(re.fullmatch(p, q) for p in FACT_QUESTIONS):
+        return QuestionMeaning(
+            "udyam-readiness", "fact", "registration", True, question
+        )
+    subject = r"(?:(?:udyam|msme)(?: registration)?|registration)"
+    routes = [
+        rf"where (?:can|should|do) i (?:start|begin)(?: online)?(?: {subject})?",
+        rf"where (?:can|should) i (?:get|find) (?:official )?(?:help|assistance)(?: (?:for|with) {subject})?",
+        r"where should i start",
+        rf"what official starting point can i use to prepare for {subject}",
+        rf"how (?:do|can|should) i (?:start|begin|prepare for) {subject}",
+        rf"which (?:official )?(?:website|portal) should i (?:open|use) (?:for|to begin) {subject}",
+        rf"with a (?:slow|limited) connection, how should i prepare for {subject}\? are there any document uploads",
+        r"my workshop has no internet connection\. where can i go in person for official udyam registration help\? give just the first step",
+        r"which website should a new tailoring unit open first to begin udyam registration\? give a single starting step",
+    ]
+    complete = any(re.fullmatch(p, q) for p in routes)
+    return QuestionMeaning(
+        "udyam-readiness",
+        "route" if complete else "unknown",
+        "starting point" if complete else "unresolved",
+        complete,
+        question,
+    )
+
+
+def boundary(plan, question, workflow):
+    meaning = (
+        question_meaning(question)
+        if question
+        else QuestionMeaning(workflow, "pasted-advice", "claims", True, "")
+    )
+    rules = {
+        r["ruleId"]: {c["sourceId"] for c in r["citations"]} for r in sources.RULES
+    }
+    valid = (
+        workflow == sources.REGISTRY["id"] == meaning.workflowId and meaning.complete
+    )
+    for finding in plan["findings"]:
+        valid = (
+            valid
+            and finding["ruleId"] in rules
+            and set(finding.get("sourceIds", [])) == rules.get(finding["ruleId"], set())
+        )
+    for step in plan["steps"]:
+        action = engine.ACTIONS.get(step["actionId"])
+        valid = valid and bool(action) and action["rule"] in rules
+    valid = valid and config.URLS == {
+        k: s["url"] for k, s in sources.REGISTRY["snapshots"].items()
+    }
+    return {
+        "version": BOUNDARY_VERSION,
+        "registryHash": config.digest(sources.REGISTRY),
+        "workflowId": workflow,
+        "question": asdict(meaning),
+        "accepted": bool(valid),
+        "reason": "" if valid else SCOPE_MESSAGE,
+    }
+
 
 FEE = r"(?:pay (?:a |any )?(?:registration |filing )?(?:fee|charge)|pay anything|make (?:a |any )?payment)"
 UPLOAD = r"upload (?:any )?(?:supporting )?(?:documents?|proof|evidence|paperwork)"
@@ -57,9 +141,12 @@ def scope(question):
     }
 
 
-def bind(plan, question, *, truncated=False):
+def bind(plan, question, *, truncated=False, workflow="udyam-readiness"):
     spec = scope(question)
     issues = list(plan["unresolved"])
+    binding = boundary(plan, question, workflow)
+    if not binding["accepted"]:
+        issues.append(binding["reason"])
     found = {
         f["ruleId"]
         for f in plan["findings"]
@@ -86,6 +173,7 @@ def bind(plan, question, *, truncated=False):
     return {
         **plan,
         "scope": spec,
+        "workflowBinding": binding,
         "truncated": bool(truncated or plan.get("truncated")),
         "unresolved": list(dict.fromkeys(issues)),
     }

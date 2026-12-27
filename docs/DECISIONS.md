@@ -69,3 +69,6 @@ The Udyam oracle can verify a starting route for a question about a different se
 
 ## Release candidate disposition
 Prepare an annotated local candidate tag for the audited demo. A stable or public deployment release needs correction of the reproduced wrong-service PASS. The project license awaits owner selection. Archived provider output and mocked transport tests are distinct from fresh authenticated inference.
+
+## Question boundary
+Use deterministic structured intent parsing together with the existing structured model claim proposals and independently curated source rules. Full grammar consumption is required for delivery. No confidence score authorizes scope. Unrecognized multilingual and mixed-service requests abstain. The reviewed source rules stay unchanged. The new v2 freeze binds the updated verifier and requires fresh explicit approval.

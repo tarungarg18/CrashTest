@@ -35,7 +35,9 @@ class Context(Strict):
 
 
 class BaseRequest(Strict):
-    workflowId: Literal["udyam-readiness"] = "udyam-readiness"
+    workflowId: str = Field(
+        default="udyam-readiness", max_length=80, pattern=r"^[a-z0-9-]+$"
+    )
     requestId: str = Field(min_length=4, max_length=80, pattern=r"^[A-Za-z0-9_-]+$")
     context: Context = Field(default_factory=Context)
     goal: Literal["prepare to register"] = "prepare to register"

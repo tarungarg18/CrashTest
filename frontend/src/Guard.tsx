@@ -708,7 +708,7 @@ export function Evidence({ caseId }: { caseId: string }) {
           {d.unknowns.map((u: string) => (
             <p key={u}>{u}</p>
           ))}
-          <Portal />
+          {!d.scopeBlocked && <Portal />}
         </section>
       </div>
       <section className="panel">
