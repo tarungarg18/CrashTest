@@ -1,24 +1,34 @@
 import hmac
 import json
 import time
-from collections import defaultdict, deque
+import uuid
+from contextlib import asynccontextmanager
+from decimal import Decimal
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import compiler, gate, lab, provider, sources, store
+from . import compiler, gate, jobs, lab, operations, provider, sources, store
 from . import config as cfg
 from .models import Advice, Control, Question
 
-app = FastAPI(title="CrashTest AI", version="3.0")
+
+@asynccontextmanager
+async def lifespan(app):
+    jobs.recover()
+    yield
+
+
+app = FastAPI(title="CrashTest AI", version="3.0", lifespan=lifespan)
 app.include_router(lab.router)
+app.include_router(jobs.router)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )
-requests = defaultdict(deque)
+requests = operations.buckets
 
 
 @app.exception_handler(RequestValidationError)
@@ -45,13 +55,23 @@ async def limits(req: Request, call_next):
             or int(req.headers["content-length"]) > 18000
         ):
             return JSONResponse({"detail": "Request too large."}, 413)
-        bucket = requests[req.client.host]
-        now = time.monotonic()
-        while bucket and bucket[0] < now - 60:
-            bucket.popleft()
-        if len(bucket) >= 40:
-            return JSONResponse({"detail": "40 requests per minute. Try later."}, 429)
-        bucket.append(now)
+    group = operations.policy(req.method, path)
+    limited = (
+        req.method != "GET"
+        or path.startswith(("/api/", "/v1/", "/decisions/", "/sources", "/runs/"))
+        or path.endswith((".json", ".csv"))
+    )
+    wait = operations.admit(req.client.host, group) if limited else None
+    if wait:
+        return JSONResponse(
+            {
+                "detail": "Request limit reached. Wait before retrying.",
+                "code": "RATE_LIMITED",
+                "retryAfter": wait,
+            },
+            429,
+            headers={"Retry-After": str(wait)},
+        )
     if (
         cfg.GATE_KEY
         and (
@@ -71,10 +91,42 @@ async def limits(req: Request, call_next):
         )
     ):
         return JSONResponse({"detail": "Gate key required."}, 401)
-    response = await call_next(req)
+    return await call_next(req)
+
+
+@app.middleware("http")
+async def observe(req: Request, call_next):
+    start = time.monotonic()
+    correlation = uuid.uuid4().hex
+    group = operations.policy(req.method, req.url.path)
+    try:
+        response = await call_next(req)
+    except Exception:  # noqa: BLE001 -- avoid exposing request data through unhandled errors
+        response = JSONResponse(
+            {
+                "detail": "Local service failure. Check the service and reconcile active work.",
+                "code": "INTERNAL_ERROR",
+            },
+            500,
+        )
+    elapsed = round((time.monotonic() - start) * 1000)
+    operations.observed(response.status_code, elapsed)
+    operations.log.info(
+        json.dumps(
+            {
+                "event": "http",
+                "requestId": correlation,
+                "category": group,
+                "method": req.method,
+                "status": response.status_code,
+                "elapsedMs": elapsed,
+            }
+        )
+    )
     response.headers.update(
         {
             "X-Content-Type-Options": "nosniff",
+            "X-Request-ID": correlation,
             "Referrer-Policy": "no-referrer",
             "Cache-Control": "no-store",
             "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
@@ -84,11 +136,15 @@ async def limits(req: Request, call_next):
 
 
 def protect(req, origin):
+    def create():
+        with operations.capacity(operations.inference, "synchronous"):
+            return gate.decide(req, origin)
+
     d, _ = store.once(
         "decision",
         "gate:" + req.requestId,
         {"input": req.model_dump(), "origin": origin},
-        lambda: gate.decide(req, origin),
+        create,
     )
     return JSONResponse(d, 503 if d["verdict"] == "ERROR" else 200)
 
@@ -138,11 +194,87 @@ def refresh():
 def status():
     return {
         "model": cfg.MODEL_ID,
-        **provider.status(),
+        **operations.metadata(
+            "provider",
+            (cfg.PROVIDER, cfg.MODEL_ID, id(provider.status)),
+            provider.status,
+        ),
         "version": sources.VERSION,
         "maxCalls": cfg.MAX_CALLS,
         "timeout": cfg.TIMEOUT,
     }
+
+
+@app.get("/api/health")
+def health():
+    observations = sources.cache
+    recent = store.page(limit=25)["items"]
+    calls = [c for d in recent for c in d.get("calls", [])]
+    priced = [c["costUSD"] for c in calls if c.get("costUSD") is not None]
+    return {
+        "backend": "available",
+        **operations.health(),
+        "sources": [
+            {k: r.get(k) for k in ("sourceId", "state", "observedAt", "status", "mode")}
+            for r in observations
+        ],
+        "recentDecisionSample": len(recent),
+        "providerCallsInSample": len(calls),
+        "reportedCostUSD": str(sum(Decimal(str(v)) for v in priced))
+        if priced
+        else None,
+        "unpricedCallsInSample": len(calls) - len(priced),
+    }
+
+
+@app.get("/api/history")
+def history(
+    kind: str = Query("decision", pattern="^(decision|run)$"),
+    limit: int = Query(25, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=100000),
+    verdict: str | None = Query(None, max_length=20),
+    origin: str | None = Query(None, max_length=40),
+    query: str | None = Query(None, max_length=120),
+):
+    result = store.page(kind, limit, offset, verdict, origin, query)
+    for row in result["items"]:
+        # Summary endpoint deliberately omits prompts, raw advice and calls.
+        row_keys = (
+            "decisionId",
+            "runId",
+            "at",
+            "origin",
+            "verdict",
+            "status",
+            "model",
+            "elapsedMs",
+            "ruleVersion",
+            "appRevision",
+        )
+        summary = {k: row[k] for k in row_keys if k in row}
+        if kind == "decision":
+            summary["cohort"] = lab.population(row)
+            summary["compatible"] = (
+                row.get("compiled", {}).get("compilerVersion") == compiler.VERSION
+                and row.get("ruleVersion") == sources.VERSION
+            )
+            summary["targetResponded"] = any(
+                c.get("role") == "target" and c.get("output")
+                for c in row.get("calls", [])
+            )
+            summary["confirmedProblem"] = row.get("modeled", {}).get(
+                "classification"
+            ) == "AVOIDABLE" or (
+                bool(row.get("sourcesValid"))
+                and any(f.get("status") == "CONFLICT" for f in row.get("findings", []))
+            )
+        else:
+            summary["profiles"] = len(row.get("cases", []))
+            summary["protocol"] = row.get("config", {}).get("protocol")
+            summary["method"] = row.get("config", {}).get("method")
+        row.clear()
+        row.update(summary)
+    return result
 
 
 @app.get("/api/independent-scores")

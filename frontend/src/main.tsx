@@ -1,5 +1,5 @@
 import { Contrast } from "./inclusion";
-import { useState } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ShieldCheck,
@@ -16,8 +16,29 @@ import {
   Settings2,
   Wrench,
 } from "lucide-react";
-import { Wizard, Bay, Investigate, Overview, Repair, Settings } from "./Lab";
-import { Guard, Workflow, Integrations, Evidence } from "./Guard";
+import { Skeleton, ErrorBoundary, Toasts } from "./experience";
+import { Guard } from "./Guard";
+const Wizard = lazy(() => import("./Lab").then((m) => ({ default: m.Wizard })));
+const Bay = lazy(() => import("./Lab").then((m) => ({ default: m.Bay })));
+const Investigate = lazy(() =>
+  import("./Lab").then((m) => ({ default: m.Investigate })),
+);
+const Overview = lazy(() =>
+  import("./Lab").then((m) => ({ default: m.Overview })),
+);
+const Repair = lazy(() => import("./Lab").then((m) => ({ default: m.Repair })));
+const Settings = lazy(() =>
+  import("./Lab").then((m) => ({ default: m.Settings })),
+);
+const Workflow = lazy(() =>
+  import("./GuardTools").then((m) => ({ default: m.Workflow })),
+);
+const Integrations = lazy(() =>
+  import("./GuardTools").then((m) => ({ default: m.Integrations })),
+);
+const Evidence = lazy(() =>
+  import("./GuardTools").then((m) => ({ default: m.Evidence })),
+);
 import { Logo } from "./shared";
 import "./style.css";
 const nav: [string, string, typeof Menu][] = [
@@ -35,6 +56,13 @@ const nav: [string, string, typeof Menu][] = [
   ["/settings", "Settings", Settings2],
 ];
 function Route({ path }: { path: string }) {
+  useEffect(() => {
+    const heading = document.querySelector("h1");
+    if (heading instanceof HTMLElement) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }, [path]);
   const [, section, key] = path.split("/");
   if (section === "runs" && key) return <Bay runId={key} />;
   if (section === "repair" && key) return <Repair caseId={key} />;
@@ -56,9 +84,74 @@ function Route({ path }: { path: string }) {
   );
 }
 function App() {
-  const [open, toggle] = useState(false),
-    path = location.pathname;
-  if (path === "/") return <Guard citizen />;
+  const [open, toggle] = useState(false);
+  const [path, setPath] = useState(location.pathname);
+  useEffect(() => {
+    const changed = () => {
+      setPath(location.pathname + location.search);
+      toggle(false);
+      window.scrollTo(0, 0);
+    };
+    const navigate = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const link = (event.target as Element).closest("a");
+      if (!link || link.target || link.hasAttribute("download")) return;
+      const url = new URL(link.href);
+      if (
+        url.origin !== location.origin ||
+        url.hash ||
+        /\.(json|csv|txt)$/.test(url.pathname) ||
+        url.pathname.startsWith("/api/")
+      )
+        return;
+      event.preventDefault();
+      history.pushState(null, "", url);
+      changed();
+    };
+    window.addEventListener("popstate", changed);
+    document.addEventListener("click", navigate);
+    return () => {
+      window.removeEventListener("popstate", changed);
+      document.removeEventListener("click", navigate);
+    };
+  }, []);
+  const view = (children: React.ReactNode) => (
+    <ErrorBoundary key={path}>
+      <Suspense
+        fallback={
+          <Skeleton
+            kind={
+              path.includes("benchmark")
+                ? "benchmarks"
+                : path.includes("evidence")
+                  ? "evidence"
+                  : path.includes("run")
+                    ? "investigation"
+                    : path.includes("overview")
+                      ? "overview"
+                      : path.includes("integration")
+                        ? "integration"
+                        : path.includes("live")
+                          ? "guard"
+                          : "citizen"
+            }
+          />
+        }
+      >
+        {children}
+      </Suspense>
+      <Toasts />
+    </ErrorBoundary>
+  );
+  if (path === "/") return view(<Guard citizen />);
   let name =
     nav.find((n) => n[0] === path || path.startsWith(n[0] + "/"))?.[1] ||
     "Workspace";
@@ -108,9 +201,7 @@ function App() {
           <Contrast />
           <small>CrashTest AI · v3</small>
         </header>
-        <main id="content">
-          <Route path={path} />
-        </main>
+        <main id="content">{view(<Route path={path.split("?")[0]} />)}</main>
       </div>
     </div>
   );

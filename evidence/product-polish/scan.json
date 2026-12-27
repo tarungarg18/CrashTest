@@ -1,0 +1,6 @@
+{
+  "scope": "New staged files, credential signatures and private database/env file checks. Pattern scan only.",
+  "filesChecked": 71,
+  "credentialMatches": [],
+  "privateDatabaseOrEnvFiles": []
+}

@@ -1,0 +1,17 @@
+{
+  "protocol": "Actual local Qwen requests through the normal service using synthetic questions. Unmodified original and delivered answers. No cloud inference.",
+  "decisions": [
+    {
+      "id": "D-87af19f00feb4993b651ca21dcdc7239",
+      "origin": "live_app",
+      "verdict": "REVIEW",
+      "latencyMs": 3375
+    },
+    {
+      "id": "D-ee7dd62e937d4643b14803cabfb6fa96",
+      "origin": "authored_control",
+      "verdict": "REPAIRED",
+      "latencyMs": 2562
+    }
+  ]
+}

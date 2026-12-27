@@ -91,3 +91,11 @@ Clean clone, 142 Python tests, 10 browser tests, 14 cloud-routing and budget tes
 
 ## Critical scope correction
 Typed whole-utterance question boundary now binds workflow, source rule IDs, action rules and destination registry. Unsupported IDs return REVIEW. Blocked requests return a scope explanation without a portal or checklist. Historical controls now PASS/REVIEW/REVIEW. 178 backend tests pass, 178 replay traces match, four exports lack traces. Full Chrome run has eight passes and two source-dependent failures because official sources were unavailable. Frontend build passed. evaluation/v2 supersedes the old fingerprint and awaits approval. See docs/BOUNDARY-CORRECTION.md and evidence/boundary-correction.
+
+## Product engineering and UX continuation from 159ff31
+
+Implemented route splitting with an eager citizen entry, browser history navigation, deferred JSON, abortable deduplicated reads, retained search focus and page skeletons. Verification uses persisted local jobs with actual gate stages, cooperative cancellation, reconnection and shared decision idempotency. Service limits replace the earlier shared POST bucket. Admission, indexed SQLite WAL histories, bounded listings and operational health are documented in docs/PRODUCT-POLISH.md.
+
+The full Python suite passed 189 tests with one deprecation warning. The fixture browser suite passed 23 tests. The normal local-model browser suite passed 10 with 13 fixture-only cases skipped. Production build passed. All 180 trace-bearing exports replayed, with four older files without traces. Source smoke observed current official sections. Actual local decisions and labeled fixture screenshots are in evidence/product-polish. Initial JS fell from 283,813 to 259,267 bytes, calculated gzip from 89,700 to 82,996. Final paired median heading readiness was 143.7 to 154.7 ms. No render-speed gain is claimed.
+
+Intermediate tests found a static-asset throttle, transient animation contrast, a focus-losing history refresh, and brittle test labels. These were corrected and the complete suites rerun. Performance artifacts retain the slower fully lazy entry experiment. Backend changes supersede the old freeze through evaluation/v3, awaiting fresh explicit configuration/cap approval. Human annotations and paid held inference remain pending. No public deployment or second workflow was added.

@@ -1,0 +1,413 @@
+{
+  "protocol": "Five new browser contexts, loopback Chrome, no throttling, wait for citizen heading and two animation frames",
+  "assets": [
+    {
+      "file": "index-84FwHiYR.js",
+      "bytes": 283813,
+      "gzip": 89700
+    }
+  ],
+  "runs": [
+    {
+      "citizenReadyAfterPaintMs": 699.3999999761581,
+      "navigation": {
+        "name": "http://127.0.0.1:8044/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 208.89999997615814,
+        "navigationId": 7628,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.7000000476837158,
+        "domainLookupStart": 0.7000000476837158,
+        "domainLookupEnd": 0.7000000476837158,
+        "connectStart": 0.7000000476837158,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.7000000476837158,
+        "requestStart": 2,
+        "responseStart": 149.10000002384186,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 149.10000002384186,
+        "responseEnd": 151.89999997615814,
+        "transferSize": 743,
+        "encodedBodySize": 443,
+        "decodedBodySize": 443,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 160.39999997615814,
+        "domContentLoadedEventStart": 208,
+        "domContentLoadedEventEnd": 208.10000002384186,
+        "domComplete": 208.89999997615814,
+        "loadEventStart": 208.89999997615814,
+        "loadEventEnd": 208.89999997615814,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "paint": [],
+      "scripts": [
+        {
+          "url": "index-84FwHiYR.js",
+          "transfer": 284113
+        }
+      ]
+    },
+    {
+      "citizenReadyAfterPaintMs": 181,
+      "navigation": {
+        "name": "http://127.0.0.1:8044/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 59.299999952316284,
+        "navigationId": 636,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.5,
+        "domainLookupStart": 0.5,
+        "domainLookupEnd": 0.5,
+        "connectStart": 0.5,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.5,
+        "requestStart": 1.600000023841858,
+        "responseStart": 5.399999976158142,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 5.399999976158142,
+        "responseEnd": 6.299999952316284,
+        "transferSize": 743,
+        "encodedBodySize": 443,
+        "decodedBodySize": 443,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 18,
+        "domContentLoadedEventStart": 58.699999928474426,
+        "domContentLoadedEventEnd": 58.699999928474426,
+        "domComplete": 59.199999928474426,
+        "loadEventStart": 59.299999952316284,
+        "loadEventEnd": 59.299999952316284,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "paint": [
+        {
+          "name": "first-paint",
+          "entryType": "paint",
+          "startTime": 80,
+          "duration": 0,
+          "navigationId": 636,
+          "paintTime": 59.699999928474426,
+          "presentationTime": 80
+        },
+        {
+          "name": "first-contentful-paint",
+          "entryType": "paint",
+          "startTime": 148,
+          "duration": 0,
+          "navigationId": 636,
+          "paintTime": 119.19999992847443,
+          "presentationTime": 148
+        }
+      ],
+      "scripts": [
+        {
+          "url": "index-84FwHiYR.js",
+          "transfer": 284113
+        }
+      ]
+    },
+    {
+      "citizenReadyAfterPaintMs": 209,
+      "navigation": {
+        "name": "http://127.0.0.1:8044/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 83.5,
+        "navigationId": 7275,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.7000000476837158,
+        "domainLookupStart": 0.7000000476837158,
+        "domainLookupEnd": 0.7000000476837158,
+        "connectStart": 0.7000000476837158,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.7000000476837158,
+        "requestStart": 2,
+        "responseStart": 6.399999976158142,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 6.399999976158142,
+        "responseEnd": 7.100000023841858,
+        "transferSize": 743,
+        "encodedBodySize": 443,
+        "decodedBodySize": 443,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 23.300000071525574,
+        "domContentLoadedEventStart": 83.20000004768372,
+        "domContentLoadedEventEnd": 83.30000007152557,
+        "domComplete": 83.39999997615814,
+        "loadEventStart": 83.5,
+        "loadEventEnd": 83.5,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "paint": [
+        {
+          "name": "first-paint",
+          "entryType": "paint",
+          "startTime": 68,
+          "duration": 0,
+          "navigationId": 7275,
+          "paintTime": 50,
+          "presentationTime": 68
+        },
+        {
+          "name": "first-contentful-paint",
+          "entryType": "paint",
+          "startTime": 184,
+          "duration": 0,
+          "navigationId": 7275,
+          "paintTime": 162.30000007152557,
+          "presentationTime": 184
+        }
+      ],
+      "scripts": [
+        {
+          "url": "index-84FwHiYR.js",
+          "transfer": 284113
+        }
+      ]
+    },
+    {
+      "citizenReadyAfterPaintMs": 206.30000007152557,
+      "navigation": {
+        "name": "http://127.0.0.1:8044/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 102.90000009536743,
+        "navigationId": 3285,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.6000000238418579,
+        "domainLookupStart": 0.6000000238418579,
+        "domainLookupEnd": 0.6000000238418579,
+        "connectStart": 0.6000000238418579,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.6000000238418579,
+        "requestStart": 1.7000000476837158,
+        "responseStart": 7.300000071525574,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 7.300000071525574,
+        "responseEnd": 8.700000047683716,
+        "transferSize": 743,
+        "encodedBodySize": 443,
+        "decodedBodySize": 443,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 20.300000071525574,
+        "domContentLoadedEventStart": 102.60000002384186,
+        "domContentLoadedEventEnd": 102.60000002384186,
+        "domComplete": 102.90000009536743,
+        "loadEventStart": 102.90000009536743,
+        "loadEventEnd": 102.90000009536743,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "paint": [
+        {
+          "name": "first-paint",
+          "entryType": "paint",
+          "startTime": 72,
+          "duration": 0,
+          "navigationId": 3285,
+          "paintTime": 61.40000009536743,
+          "presentationTime": 72
+        },
+        {
+          "name": "first-contentful-paint",
+          "entryType": "paint",
+          "startTime": 188,
+          "duration": 0,
+          "navigationId": 3285,
+          "paintTime": 169.30000007152557,
+          "presentationTime": 188
+        }
+      ],
+      "scripts": [
+        {
+          "url": "index-84FwHiYR.js",
+          "transfer": 284113
+        }
+      ]
+    },
+    {
+      "citizenReadyAfterPaintMs": 205.20000004768372,
+      "navigation": {
+        "name": "http://127.0.0.1:8044/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 72.90000009536743,
+        "navigationId": 6087,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.6000000238418579,
+        "domainLookupStart": 0.6000000238418579,
+        "domainLookupEnd": 0.6000000238418579,
+        "connectStart": 0.6000000238418579,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.6000000238418579,
+        "requestStart": 1.8000000715255737,
+        "responseStart": 8.100000023841858,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 8.100000023841858,
+        "responseEnd": 10,
+        "transferSize": 743,
+        "encodedBodySize": 443,
+        "decodedBodySize": 443,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 21.300000071525574,
+        "domContentLoadedEventStart": 72.60000002384186,
+        "domContentLoadedEventEnd": 72.70000004768372,
+        "domComplete": 72.90000009536743,
+        "loadEventStart": 72.90000009536743,
+        "loadEventEnd": 72.90000009536743,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "paint": [
+        {
+          "name": "first-paint",
+          "entryType": "paint",
+          "startTime": 52,
+          "duration": 0,
+          "navigationId": 6087,
+          "paintTime": 33.60000002384186,
+          "presentationTime": 52
+        },
+        {
+          "name": "first-contentful-paint",
+          "entryType": "paint",
+          "startTime": 168,
+          "duration": 0,
+          "navigationId": 6087,
+          "paintTime": 151.70000004768372,
+          "presentationTime": 168
+        }
+      ],
+      "scripts": [
+        {
+          "url": "index-84FwHiYR.js",
+          "transfer": 284113
+        }
+      ]
+    }
+  ]
+}

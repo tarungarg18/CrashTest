@@ -10,11 +10,11 @@ from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import Response
 from pydantic import Field, model_validator
 
-from . import compiler, engine, gate, search, sources, store
+from . import compiler, engine, gate, operations, search, sources, store
 from . import config as cfg
 from .models import Advice, Context, Question
 
@@ -199,6 +199,10 @@ def _execute_run(run, req):
 
 @router.post("/runs", status_code=202)
 def launch(req: Run):
+    return _admitted_launch(req)
+
+
+def _admitted_launch(req):
     if cfg.CLOUD and not req.recordedId:
         if os.getenv("OPENROUTER_ALLOW_LAB") != "true":
             raise HTTPException(403, "Cloud experiments disabled")
@@ -254,15 +258,66 @@ def launch(req: Run):
             "cases": [],
         }
 
-    obj, new = store.once("run", "run:" + req.requestId, req.model_dump(), create)
+    reserved = False
+
+    def admitted_create():
+        nonlocal reserved
+        if not operations.experiments.acquire(blocking=False):
+            raise HTTPException(
+                429,
+                {
+                    "code": "CAPACITY_EXHAUSTED",
+                    "message": "An experiment is already active.",
+                },
+                headers={"Retry-After": "2"},
+            )
+        try:
+            value = create()
+            reserved = True
+            return value
+        except Exception:
+            operations.experiments.release()
+            raise
+
+    try:
+        obj, new = store.once(
+            "run", "run:" + req.requestId, req.model_dump(), admitted_create
+        )
+    except Exception:
+        if reserved:
+            operations.experiments.release()
+        raise
     if new:
-        pool.submit(execute_run, obj, req)
+
+        def worker():
+            with operations.lock:
+                operations.inflight["experiments"] += 1
+            try:
+                execute_run(obj, req)
+            finally:
+                with operations.lock:
+                    operations.inflight["experiments"] -= 1
+                operations.experiments.release()
+
+        try:
+            pool.submit(worker)
+        except Exception:
+            operations.experiments.release()
+            obj.update(status="error", stopReason="Local worker could not start.")
+            store.update_run(obj)
+            raise
     return {"runId": obj["runId"]}
 
 
 @router.get("/api/runs")
 def runs():
     return store.items("run")
+
+
+@router.get("/api/run-metrics/{key}")
+def run_metrics(key: str):
+    value = store.read(key, "run")
+    return {**value, "stats": statistics_for(value)}
 
 
 @router.get("/api/runs/{key}")
@@ -507,8 +562,14 @@ def population(d):
 
 
 @router.get("/api/metrics")
-def metrics():
-    decisions = store.items()
+def metrics(limit: int | None = Query(None, ge=1, le=100)):
+    return operations.metadata(
+        "metrics", (str(cfg.DB), store.generation, limit), lambda: _metrics(limit)
+    )
+
+
+def _metrics(limit=None):
+    decisions = store.metric_rows()
     groups = []
     buckets = {}
     for d in decisions:
@@ -541,7 +602,11 @@ def metrics():
         )
     return {
         "groups": groups,
-        "runs": [dict(**r, stats=statistics_for(r)) for r in runs()],
+        "runs": [
+            dict(**r, stats=statistics_for(r))
+            for r in (store.page("run", limit)["items"] if limit else runs())
+        ],
+        "runLimit": limit,
     }
 
 

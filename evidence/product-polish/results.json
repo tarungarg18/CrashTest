@@ -1,0 +1,42 @@
+{
+  "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+  "python": {
+    "passed": 189,
+    "warnings": 1,
+    "command": "python -m pytest tests -q"
+  },
+  "browserFixtures": {
+    "passed": 23,
+    "configuration": "scripts.e2e_server, temporary SQLite, authored source/provider fixtures"
+  },
+  "browserGenuineLocal": {
+    "passed": 10,
+    "fixtureCasesSkipped": 13,
+    "configuration": "Normal loopback server on 8046, actual Qwen, live/cached official observations"
+  },
+  "productionBuild": "passed",
+  "replay": {
+    "matched": 180,
+    "withoutTrace": 4,
+    "mismatches": 0
+  },
+  "performance": {
+    "baseline": {
+      "initialJavaScriptBytes": 283813,
+      "initialJavaScriptGzipBytes": 89700,
+      "medianHeadingReadyMs": 143.70000004768372,
+      "medianDOMContentLoadedMs": 59.39999997615814
+    },
+    "current": {
+      "initialJavaScriptBytes": 259267,
+      "initialJavaScriptGzipBytes": 82996,
+      "medianHeadingReadyMs": 154.70000004768372,
+      "medianDOMContentLoadedMs": 75.70000004768372
+    }
+  },
+  "performanceLimitations": "Five alternating loopback pairs. Calculated gzip, uncompressed HTTP transfers. No demonstrated heading render speed gain. Earlier intermediate measurements retained.",
+  "heldCalls": 0,
+  "humanAnnotationsAdded": 0,
+  "newFreeze": "745063d771b1abe9fa075ab2519310b61f2307565297954975d4bf1b1d54f249",
+  "releaseScope": "Trusted local single-process demo. No public deployment review."
+}

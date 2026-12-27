@@ -72,3 +72,11 @@ Prepare an annotated local candidate tag for the audited demo. A stable or publi
 
 ## Question boundary
 Use deterministic structured intent parsing together with the existing structured model claim proposals and independently curated source rules. Full grammar consumption is required for delivery. No confidence score authorizes scope. Unrecognized multilingual and mixed-service requests abstain. The reviewed source rules stay unchanged. The new v2 freeze binds the updated verifier and requires fresh explicit approval.
+
+## Local product engineering
+
+Use an eager citizen component and lazy workspace chunks. The measured fully lazy citizen entry delayed readiness, so the entry route is eager. Browser navigation retains native exports and external links. Read deduplication applies only to in-flight metadata. History searches keep earlier rows visibly busy until the latest request resolves.
+
+Verification jobs wrap the existing gate and share its idempotency key. Stopping monitoring and cooperative backend cancellation are distinct actions. Jobs persist states and stage timestamps, withholding intermediate model text. Unfinished jobs after a process restart require reconciliation. Admission and rate limits are local to one process. SQLite migrations are additive, with WAL verified against an existing table.
+
+The explicit E2E executable supplies authored observations and provider outputs in private temporary storage. Normal app configuration has no fixture switch. Source and real-model smoke results are recorded separately. Scientific rules, pending human review and the sealed design remain in place. The revised backend digest requires the evaluation/v3 approval fingerprint.

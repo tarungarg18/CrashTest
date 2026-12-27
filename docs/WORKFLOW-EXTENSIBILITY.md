@@ -1,5 +1,7 @@
 # Workflow extensibility audit
 
+Historical findings at the commit named below. The wrong-service defect was corrected at 159ff31. See [the correction](BOUNDARY-CORRECTION.md) and [current engineering results](PRODUCT-POLISH.md).
+
 ## Decision
 
 Defer expansion at the audited application commit 5789367. The transport, persistence and state search can support multiple services. Adding a JSON file alone cannot make the advice relevant to the service the citizen asked about.

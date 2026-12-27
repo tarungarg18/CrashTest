@@ -1,5 +1,7 @@
 # GHCI release candidate audit
 
+Historical findings at the commit named below. The wrong-service defect was corrected at 159ff31. See [the correction](BOUNDARY-CORRECTION.md) and [current engineering results](PRODUCT-POLISH.md).
+
 **Disposition.** Suitable for a supervised, loopback-only demonstration with the scope defect disclosed. A general release remains blocked. The gate accepted an authored Udyam portal reply to both a passport and a voting question. Correct question-to-service binding and rerun the development boundary audit before promoting this candidate.
 
 ## Five claims for the jury

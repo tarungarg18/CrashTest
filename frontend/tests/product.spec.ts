@@ -17,14 +17,23 @@ test("citizen uses the real provider, official link and local preparation list",
   await expect(link).toBeVisible();
   const key = (await link.getAttribute("href"))!.split("/").pop();
   const d = await (await request.get("/decisions/" + key)).json();
-  expect(d.origin).toBe("live_app");
+  expect(d.origin).toBe(
+    process.env.CRASH_E2E_FIXTURES ? "fixture_e2e" : "live_app",
+  );
   expect(d.original).toBeTruthy();
   expect(d.calls[0].output).toBe(d.original);
   expect(
     d.calls.some((c: any) => c.role === "compiler" && c.output),
   ).toBeTruthy();
   expect(
-    d.linkChecks.every((r: any) => r.state === "current" && r.status === 200),
+    d.linkChecks.every(
+      (r: any) =>
+        r.state === "current" &&
+        r.status === 200 &&
+        (process.env.CRASH_E2E_FIXTURES
+          ? r.mode === "fixture"
+          : ["live", "cached"].includes(r.mode)),
+    ),
   ).toBeTruthy();
   await expect(page.locator(".answer")).toHaveText(d.answer);
   await page.getByRole("checkbox").first().check();
@@ -54,7 +63,7 @@ test("authored control and evidence export", async ({ page }) => {
   const event = page.waitForEvent("download");
   await page.getByText("Export JSON").click();
   const d = JSON.parse(fs.readFileSync(await (await event).path(), "utf8"));
-  expect(d.origin).toBe("authored_control");
+  expect(d.requestedOrigin || d.origin).toBe("authored_control");
   await page.getByText("Replay trace").click();
   await expect(page.getByText("Trace matches")).toBeVisible();
 });
@@ -97,8 +106,12 @@ test("mobile Hindi review and persistent high contrast", async ({ page }) => {
   await page.getByLabel("Language").selectOption("Hindi");
   await page.getByLabel("आपका सवाल").fill("उद्यम के लिए क्या शुल्क है?");
   await page.getByText("सलाह जाँचें").click();
-  await expect(page.getByText("आगे बढ़ने से पहले जाँचें", { exact: true })).toBeVisible();
-  await expect(page.getByText(/No service route has been verified/).first()).toBeVisible();
+  await expect(
+    page.getByText("आगे बढ़ने से पहले जाँचें", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/No service route has been verified/).first(),
+  ).toBeVisible();
   await expect(page.getByText("सूची डाउनलोड करें")).toHaveCount(0);
   await expect(page.locator("main")).toHaveAttribute("lang", "hi");
   expect(

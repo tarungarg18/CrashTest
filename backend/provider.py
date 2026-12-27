@@ -118,7 +118,7 @@ def call(messages, ledger, schema=None):
     policy = benchmark_policy.get()
     if policy:
         _check_benchmark(policy, record, ledger)
-    if not slots.acquire(timeout=cfg.TIMEOUT):
+    if not slots.acquire(blocking=False):
         raise ProviderError("provider busy")
     ledger.append(record)
     t = time.monotonic()

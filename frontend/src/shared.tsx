@@ -1,5 +1,12 @@
 import { words } from "./inclusion";
-import { useState, useEffect, type ReactNode } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  type ReactNode,
+} from "react";
+import { Skeleton, notify } from "./experience";
 import {
   CheckCircle2,
   AlertTriangle,
@@ -17,7 +24,11 @@ export const sensitive = (s: string) =>
     s,
   );
 export type Row = Record<string, any>;
-export async function api(path: string, body?: unknown): Promise<any> {
+export async function api(
+  path: string,
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<any> {
   if (
     body &&
     typeof body === "object" &&
@@ -27,6 +38,7 @@ export async function api(path: string, body?: unknown): Promise<any> {
   )
     throw Error("Remove identifiers, contact details and credentials.");
   const options: RequestInit = {
+    signal,
     headers: {
       "Content-Type": "application/json",
       ...(key ? { "X-Gate-Key": key } : {}),
@@ -42,33 +54,116 @@ export async function api(path: string, body?: unknown): Promise<any> {
       prompt(
         "Enter the server gate key for this page. Never enter a model key.",
       ) || "";
-    if (key) return api(path, body);
+    if (key) return api(path, body, signal);
   }
   if (res.ok && res.headers.get("content-type")?.includes("text/csv"))
     return res.text();
-  const data = await res.json();
-  if (!res.ok && !data.decisionId)
-    throw Error(data.detail || "Network request failed");
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    throw Error(
+      "The service returned an unreadable response. Check the local backend.",
+    );
+  }
+  if (!res.ok && !data.decisionId) {
+    const wait = res.headers.get("Retry-After");
+    const message =
+      typeof data.detail === "string"
+        ? data.detail
+        : data.detail?.message || "Request failed";
+    throw Error(
+      res.status === 429
+        ? message + " Retry after " + (wait || "a few") + " seconds."
+        : message,
+    );
+  }
   return data;
 }
 let key = "";
-export function useData(path: string) {
+const reads = new Map<
+  string,
+  { controller: AbortController; promise: Promise<any>; users: number }
+>();
+function acquire(path: string) {
+  let item = reads.get(path);
+  if (!item) {
+    const controller = new AbortController();
+    const entry = {
+      controller,
+      promise: api(path, undefined, controller.signal),
+      users: 0,
+    };
+    item = entry;
+    reads.set(path, entry);
+    entry.promise
+      .finally(() => {
+        if (reads.get(path) === entry) reads.delete(path);
+      })
+      .catch(() => {});
+  }
+  item.users++;
+  return item;
+}
+export function useData(path: string, keepPrevious = false) {
   const [data, set] = useState<any>();
   const [error, fail] = useState("");
-  function load() {
+  const [loading, setLoading] = useState(true);
+  const [generation, refresh] = useState(0);
+  const current = useRef(0);
+  const load = useCallback(() => refresh((n) => n + 1), []);
+  useEffect(() => {
+    const version = ++current.current;
     fail("");
-    api(path)
-      .then(set)
-      .catch((e) => fail(e.message));
-  }
-  useEffect(load, [path]);
-  return { data, set, load, error };
+    if (!keepPrevious) set(undefined);
+    setLoading(true);
+    const request = acquire(path);
+    let active = true;
+    request.promise
+      .then((value) => {
+        if (active && current.current === version) set(value);
+      })
+      .catch((e) => {
+        if (active && e.name !== "AbortError") fail(e.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+      if (--request.users === 0) {
+        request.controller.abort();
+        if (reads.get(path) === request) reads.delete(path);
+      }
+    };
+  }, [path, generation, keepPrevious]);
+  return { data, set, load, error, loading };
 }
 export function Wait({ error }: { error?: string }) {
   return (
-    <p role="status" className={error ? "warn" : "muted"}>
-      {error || "Loading…"}
-    </p>
+    <div role="status" className={error ? "warn" : "muted"}>
+      {error ? (
+        <>
+          {error} <button onClick={() => location.reload()}>Retry view</button>
+        </>
+      ) : (
+        <Skeleton
+          kind={
+            location.pathname.includes("overview")
+              ? "overview"
+              : location.pathname.includes("benchmark")
+                ? "benchmarks"
+                : location.pathname.includes("evidence")
+                  ? "evidence"
+                  : location.pathname.includes("run")
+                    ? "investigation"
+                    : location.pathname.includes("integration")
+                      ? "integration"
+                      : "content"
+          }
+        />
+      )}
+    </div>
   );
 }
 export function Badge({ value }: { value: string }) {
@@ -124,6 +219,7 @@ export function CopyButton({
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
+          notify("Copied to clipboard");
           set("Copied");
         } catch {
           set("Clipboard blocked");
@@ -150,6 +246,7 @@ export function download(name: string, text: string) {
   );
   a.download = name;
   a.click();
+  notify("Download requested");
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 export function Portal({ label = "Open official portal" }: { label?: string }) {
@@ -171,10 +268,11 @@ export function Json({
   data: any;
   label?: string;
 }) {
+  const [open, show] = useState(false);
   return (
-    <details>
+    <details onToggle={(e) => show(e.currentTarget.open)}>
       <summary>{label}</summary>
-      <pre>{pretty(data)}</pre>
+      {open && <pre>{pretty(data)}</pre>}
     </details>
   );
 }
@@ -317,6 +415,7 @@ export function Delivery({
         <small>{d.elapsedMs} ms</small>
       </div>
       <p className="answer">{d.answer}</p>
+      {d.testConfiguration && <p className="warn">{d.testConfiguration}</p>}
       {citizen && d.verdict === "REVIEW" && !d.scopeBlocked && (
         <p>
           {t(
@@ -392,13 +491,15 @@ export function Delivery({
         </>
       )}
       <div className="actions">
-        {!d.scopeBlocked && <Portal
-          label={t(
-            "Open official portal",
-            "आधिकारिक पोर्टल खोलें",
-            "Official portal kholein",
-          )}
-        />}
+        {!d.scopeBlocked && (
+          <Portal
+            label={t(
+              "Open official portal",
+              "आधिकारिक पोर्टल खोलें",
+              "Official portal kholein",
+            )}
+          />
+        )}
         {citizen && d.checklist.length > 0 && (
           <button
             className="secondary"

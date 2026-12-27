@@ -1,6 +1,43 @@
 # CrashTest AI
 
-**GHCI 2027 release candidate for a supervised local demonstration.** The app checks Udyam preparation guidance against five bounded official rules. A known relevance defect can allow an unrelated service question to receive a checked Udyam portal answer. See the [release findings and five jury claims](docs/RELEASE-AUDIT.md) and [four-minute demonstration](docs/GHCI-DEMO.md).
+**GHCI 2027 release candidate for a supervised local demonstration.** The app checks Udyam preparation guidance against five bounded official rules. The wrong-service defect was corrected at 159ff31 through bounded question/workflow binding. Unrecognized requests receive REVIEW. See the [correction evidence](docs/BOUNDARY-CORRECTION.md), [current engineering notes](docs/PRODUCT-POLISH.md) and [four-minute demonstration](docs/GHCI-DEMO.md).
+
+The citizen entry loads independently of the investigation workspace. Verification jobs expose actual stages, support reconnection to the same request and cooperative cancellation. History is paginated. The service remains loopback-only.
+
+Final checks passed 189 Python tests, 23 authored-fixture browser tests and 10 genuine local-model browser tests. The live run skipped its 13 fixture-only cases. All 180 stored modeled traces matched, with four older records lacking a trace. [Measured results](evidence/product-polish/results.json)
+
+| Initial citizen JavaScript | At 159ff31 | Current |
+| --- | ---: | ---: |
+| Bytes | 283,813 | 259,267 |
+| Calculated gzip bytes | 89,700 | 82,996 |
+| Median heading readiness, five local pairs | 143.7 ms | 154.7 ms |
+
+The payload is smaller. These measurements show no heading render-speed gain. The server transfers uncompressed JavaScript. [Paired measurements](evidence/product-polish/performance-verified-paired.json)
+
+### Deterministic UI checks and genuine live checks
+
+Build first. From PowerShell at the repository root, the following command starts a separate loopback server using temporary storage and explicitly labeled authored fixtures.
+
+```powershell
+$env:CRASH_E2E_FIXTURES = '1'
+npm.cmd --prefix frontend test -- --reporter=list
+Remove-Item Env:CRASH_E2E_FIXTURES
+```
+
+For genuine local-model checks, start the normal app with its own DATABASE and local Qwen. Set CRASH_TEST_URL to its loopback URL and run the same test command with CRASH_E2E_FIXTURES unset. Fixture-only tests skip explicitly. A genuine source smoke uses approved read-only GETs and a new artifact path.
+
+```powershell
+.venv/Scripts/python.exe scripts/live_source_smoke.py tmp/new-live-source-check.json
+.venv/Scripts/python.exe scripts/replay_all.py tmp/new-replay-report.json
+```
+
+Use the [current frozen configuration](evaluation/v3/README.md) for review before held execution. It requires a new explicit fingerprint and spending-cap approval.
+
+| Actual loading state | Source-unavailable review |
+| --- | --- |
+| ![Processing stages captured from the authored E2E server](evidence/product-polish/loading-1440.png) | ![Mobile review with explicit fixture label](evidence/product-polish/review-390.png) |
+
+These captures use the separate authored E2E configuration. Genuine local model and official-source results are recorded alongside them under evidence/product-polish.
 
 | Citizen preparation | Live Guard investigation |
 | --- | --- |
@@ -8,7 +45,8 @@
 
 ```mermaid
 flowchart LR
-  Citizen --> API[FastAPI gate]
+  Citizen --> Jobs[Persisted local verification jobs]
+  Jobs --> API[FastAPI gate]
   Client[External client] --> API
   API --> Provider[Local Qwen or configured OpenRouter]
   API --> Compiler[Typed claim and action compiler]
@@ -26,7 +64,7 @@ The release audit replayed 178 stored modeled traces with 178 matches. Four addi
 .\.venv\Scripts\python.exe scripts/benchmark_v3.py evaluate evidence/benchmark-runner/access-dev tmp/release-access-pending.json
 ```
 
-[Independent evaluation and offline reviewer instructions](evaluation/v1/README.md). Held inference requires the frozen configuration and explicit budget approval. Legacy queue and score commands are for development only.
+[Current frozen configuration](evaluation/v3/README.md) and [offline reviewer instructions](evaluation/v1/README.md). Held inference requires the frozen configuration and explicit budget approval. Legacy queue and score commands are for development only.
 
 An independent Udyam preparation assistant, an HTTP advice gate and a local investigation workspace. Built for Tara Chand’s GHCI 2027 Round 2 submission, PS 3. This project does not submit applications or determine eligibility.
 
@@ -97,7 +135,7 @@ PASS covers recognized claims in scope. REPAIRED requires a confirmed problem an
 ### Verification and experiments
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest tests -q
 npm.cmd --prefix frontend test -- --reporter=list
 .\.venv\Scripts\python.exe scripts/replay.py evidence/experiment
 .\.venv\Scripts\python.exe scripts/replay.py evidence/paired

@@ -28,3 +28,6 @@ P1 after core includes /settings, additional usable providers, independently rev
 ## V3 continuation
 
 The [upgrade plan and audit](docs/UPGRADE-v3.md) extends this baseline. Provider controls and span grounding precede language review, blind evaluation and UI validation. The [operator guide](docs/V3-RUNBOOK.md) covers reproduction. Independent bilingual review, full-budget runs and credible held-out quality remain prerequisites for widening scope.
+
+## Product engineering continuation
+The dependency milestones and verification procedures are recorded in docs/PRODUCT-POLISH-PLAN.md and docs/PRODUCT-POLISH.md. Citizen startup remains eager and light. Workspace chunks load by route. Persisted jobs precede cancellation/reconnect controls. Bounded operational admission, indexed histories and isolated browser fixtures are implemented. Independent annotations and paid held execution remain pending.

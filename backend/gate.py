@@ -64,7 +64,12 @@ def decide(
     compiled=None,
     live_compile=True,
     recorded_incomplete=False,
+    on_stage=None,
 ):
+    def stage(name, state):
+        if on_stage:
+            on_stage(name, state)
+
     start = time.monotonic()
     ledger = []
     result = {
@@ -107,20 +112,26 @@ def decide(
     try:
         if raw is None:
             if hasattr(req, "question"):
+                stage("target_model", "started")
                 raw = provider.generate(
                     req.question,
                     visible if visible is not None else result["context"],
                     ledger,
                 )
+                stage("target_model", "completed")
             elif hasattr(req, "sample"):
                 raw = CONTROLS[req.sample]
             else:
                 raw = req.advice
         result["original"] = raw
+        stage("official_sources", "started")
         rows = sources.probes() if rows is None else rows
         result.update(linkChecks=rows, evidence=sources.evidence(rows))
         valid = sources.current(rows) and req.sourceVersion in (None, sources.VERSION)
+        stage("official_sources", "completed")
+        stage("claim_extraction", "started")
         plan = compiled or cmp.compile_text(raw, ledger if live_compile else None)
+        stage("claim_extraction", "completed")
         truncated = recorded_incomplete or any(
             c["role"] == "target" and c.get("finish") != "stop" for c in ledger
         )
@@ -154,7 +165,9 @@ def decide(
             return {**parsed, "findings": items}
 
         plan = ground(plan)
+        stage("constraint_evaluation", "started")
         modeled = engine.analyze(result["context"], plan, valid)
+        stage("constraint_evaluation", "completed")
         result.update(
             compiled=plan,
             findings=plan["findings"],
@@ -201,9 +214,11 @@ def decide(
             if plan["steps"]:
                 sentences.append(route)
             revision = " ".join(sentences)
+            stage("repair_recheck", "started")
             check = cmp.compile_text(revision, ledger if live_compile else None)
             check = ground(bind(check, result["question"]))
             checked = engine.analyze(result["context"], check, valid)
+            stage("repair_recheck", "completed")
             result.update(revised=revision, recheck=check, recheckedModel=checked)
             remaining = assess(check, req.context, checked)
             if (

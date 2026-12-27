@@ -7,15 +7,32 @@ from fastapi import HTTPException
 
 from . import config
 
+generation = 0
+revision_lock = threading.Lock()
+
+
+def changed():
+    global generation
+    with revision_lock:
+        generation += 1
+
 
 @contextmanager
 def connection():
     config.DB.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(config.DB, timeout=8)
+    db.execute("PRAGMA journal_mode=WAL")
+    db.execute("PRAGMA busy_timeout=8000")
     try:
         with db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS artifacts (id TEXT PRIMARY KEY, kind TEXT NOT NULL, request TEXT UNIQUE, fingerprint TEXT, payload TEXT NOT NULL)"
+            )
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS artifacts_kind_id ON artifacts(kind,id)"
+            )
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS artifacts_history ON artifacts(kind,json_extract(payload,'$.at'),id)"
             )
             yield db
     finally:
@@ -28,6 +45,7 @@ def put(kind, key, payload, request=None, fingerprint=None):
             "INSERT INTO artifacts VALUES(?,?,?,?,?)",
             (key, kind, request, fingerprint, json.dumps(payload)),
         )
+    changed()
 
 
 def update_run(run):
@@ -36,6 +54,7 @@ def update_run(run):
             "UPDATE artifacts SET payload=? WHERE id=? AND kind='run'",
             (json.dumps(run), run["runId"]),
         )
+    changed()
 
 
 def read(key, kind="decision"):
@@ -57,6 +76,33 @@ def items(kind="decision"):
                 (kind,),
             )
         ]
+
+
+def metric_rows():
+    """Select only metadata used by the operations population summaries."""
+    fields = ("origin", "model", "ruleVersion", "appRevision", "elapsedMs", "verdict")
+    select = ", ".join("json_extract(payload,'$." + field + "')" for field in fields)
+    with connection() as db:
+        rows = db.execute(
+            "SELECT "
+            + select
+            + ", json_extract(payload,'$.context.language'), json_extract(payload,'$.linkChecks'), "
+            "COALESCE(length(json_extract(payload,'$.revised')),0)>0, "
+            "(SELECT json_extract(value,'$.request.model') FROM json_each(payload,'$.calls') WHERE json_extract(value,'$.role')='compiler' LIMIT 1) "
+            "FROM artifacts WHERE kind='decision'"
+        ).fetchall()
+    return [
+        {
+            **dict(zip(fields, row[:6], strict=True)),
+            "context": {"language": row[6]},
+            "linkChecks": json.loads(row[7] or "[]"),
+            "revised": bool(row[8]),
+            "calls": [{"role": "compiler", "request": {"model": row[9]}}]
+            if row[9]
+            else [],
+        }
+        for row in rows
+    ]
 
 
 locks = [threading.Lock() for _ in range(97)]
@@ -81,9 +127,57 @@ def once(kind, request, body, create):
         obj = create()
         put(
             kind,
-            obj["decisionId" if kind == "decision" else "runId"],
+            obj[{"decision": "decisionId", "job": "jobId"}.get(kind, "runId")],
             obj,
             request,
             fingerprint,
         )
         return obj, True
+
+
+def update_job(job):
+    with connection() as db:
+        db.execute(
+            "UPDATE artifacts SET payload=? WHERE id=? AND kind='job'",
+            (json.dumps(job), job["jobId"]),
+        )
+    changed()
+
+
+def request_artifact(request, kind="job"):
+    with connection() as db:
+        row = db.execute(
+            "SELECT payload FROM artifacts WHERE request=? AND kind=?",
+            (config.digest(request), kind),
+        ).fetchone()
+    if not row:
+        raise HTTPException(404, "Request not found")
+    return json.loads(row[0])
+
+
+def page(kind="decision", limit=25, offset=0, verdict=None, origin=None, query=None):
+    clauses, values = ["kind=?"], [kind]
+    for field, value in (("verdict", verdict), ("origin", origin)):
+        if value:
+            clauses.append("json_extract(payload, '$." + field + "')=?")
+            values.append(value)
+    if query:
+        clauses.append("(id LIKE ? OR json_extract(payload,'$.question') LIKE ?)")
+        values.extend(["%" + query + "%"] * 2)
+    where = " AND ".join(clauses)
+    with connection() as db:
+        total = db.execute(
+            "SELECT COUNT(*) FROM artifacts WHERE " + where, values
+        ).fetchone()[0]
+        rows = db.execute(
+            "SELECT payload FROM artifacts WHERE "
+            + where
+            + " ORDER BY json_extract(payload,'$.at') DESC,id DESC LIMIT ? OFFSET ?",
+            [*values, limit, offset],
+        ).fetchall()
+    return {
+        "items": [json.loads(r[0]) for r in rows],
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+    }

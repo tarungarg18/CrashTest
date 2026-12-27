@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Scores } from "./Scores";
+import { Health } from "./Health";
 import {
   ArrowRight,
   Play,
@@ -227,8 +228,9 @@ function Scenario({
   );
 }
 export function Wizard() {
+  const [recordingOffset, setRecordingOffset] = useState(0);
   const status = useData("/api/status"),
-    history = useData("/api/decisions");
+    history = useData("/api/history?limit=100&offset=" + recordingOffset);
   const [step, go] = useState(0),
     [state, set] = useState<Row>(
       () => JSON.parse(localStorage.getItem("lab-draft") || "null") || initial,
@@ -320,7 +322,7 @@ export function Wizard() {
               name="Target"
               choices={[
                 ["", "New model response"],
-                ...(history.data || [])
+                ...(history.data?.items || [])
                   .filter(
                     (d: Row) =>
                       ["live_app", "live_lab"].includes(d.origin) &&
@@ -352,6 +354,28 @@ export function Wizard() {
                 }
               }}
             />
+            <div className="actions">
+              <button
+                type="button"
+                className="secondary"
+                disabled={!recordingOffset}
+                onClick={() =>
+                  setRecordingOffset(Math.max(0, recordingOffset - 100))
+                }
+              >
+                Newer recordings
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                disabled={
+                  !history.data || recordingOffset + 100 >= history.data.total
+                }
+                onClick={() => setRecordingOffset(recordingOffset + 100)}
+              >
+                Earlier recordings
+              </button>
+            </div>
             <Select
               name="Evaluation protocol"
               choices={
@@ -845,13 +869,17 @@ export function Repair({ caseId }: { caseId: string }) {
   );
 }
 export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
-  const { data, error } = useData("/api/metrics");
+  const { data, error } = useData("/api/metrics?limit=25");
   const [key, pick] = useState(
       new URLSearchParams(location.search).get("run") || "",
     ),
     [proof, set] = useState<Row>(),
     [filters, filter] = useState<Row>({});
+  const selected = useData(
+    key ? "/api/run-metrics/" + key : "/api/metrics?limit=25",
+  );
   if (!data) return <Wait error={error} />;
+  if (key && !selected.data) return <Wait error={selected.error} />;
   const dimensions: Record<string, (x: Row) => string> = {
     Model: (x) => x.model,
     Protocol: (x) => x.config.protocol,
@@ -859,7 +887,12 @@ export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
     Origin: (x) => (x.config.recordedId ? "Recorded" : "Generated"),
     Rules: (x) => x.ruleVersion,
   };
-  const subset = data.runs.filter((x: Row) =>
+  const available =
+    selected.data?.runId &&
+    !data.runs.some((x: Row) => x.runId === selected.data.runId)
+      ? [selected.data, ...data.runs]
+      : data.runs;
+  const subset = available.filter((x: Row) =>
     Object.entries(dimensions).every(
       ([k, get]) => !filters[k] || get(x) === filters[k],
     ),
@@ -889,7 +922,7 @@ export function Investigate({ benchmark = false }: { benchmark?: boolean }) {
               }}
             >
               <option value="">All</option>
-              {Array.from(new Set<string>(data.runs.map(get))).map((v) => (
+              {Array.from(new Set<string>(available.map(get))).map((v) => (
                 <option key={v}>{v}</option>
               ))}
             </select>
@@ -1133,14 +1166,24 @@ function Bar({ name, n, total }: { name: string; n: number; total: number }) {
   );
 }
 export function Overview({ section }: { section: string }) {
-  const metrics = useData("/api/metrics"),
-    history = useData("/api/decisions");
+  const [offset, setOffset] = useState(0),
+    [query, setQuery] = useState("");
+  const metrics = useData("/api/metrics?limit=25"),
+    history = useData(
+      "/api/history?kind=" +
+        (section === "runs" ? "run" : "decision") +
+        "&limit=25&offset=" +
+        offset +
+        "&query=" +
+        encodeURIComponent(query),
+      true,
+    );
   const [group, pick] = useState(""),
     [filter, select] = useState("");
   if (!metrics.data || !history.data)
     return <Wait error={metrics.error || history.error} />;
   const groups = metrics.data.groups,
-    runs = metrics.data.runs;
+    runs = history.data.items;
   const g =
     groups.find((v: Row) => v.cohort === group) ||
     groups.find((v: Row) => v.origin === "live_app") ||
@@ -1238,8 +1281,30 @@ export function Overview({ section }: { section: string }) {
           </section>
         </>
       )}
-      <section className="panel">
+      <section className="panel" aria-busy={history.loading}>
         <h2>{lab ? "Runs" : "Decision history"}</h2>
+        {history.loading && <p role="status">Updating history…</p>}
+        {history.error && (
+          <p role="alert">
+            {history.error}
+            <button onClick={history.load}>Retry history</button>
+          </p>
+        )}
+        <label>
+          Search saved history
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setOffset(0);
+            }}
+          />
+        </label>
+        <p>
+          {history.data.total} matching artifacts · page{" "}
+          {Math.floor(offset / 25) + 1}
+        </p>
         {lab ? (
           runs.length ? (
             <Table
@@ -1250,9 +1315,9 @@ export function Overview({ section }: { section: string }) {
                   <td>
                     <a href={"/runs/" + x.runId}>{short(x.runId)}</a>
                   </td>
-                  <td>{x.config.protocol}</td>
-                  <td>{x.config.method}</td>
-                  <td>{x.cases.length}</td>
+                  <td>{x.protocol || "See run"}</td>
+                  <td>{x.method || "See run"}</td>
+                  <td>{x.profiles}</td>
                   <td>{x.status}</td>
                 </tr>
               ))}
@@ -1264,7 +1329,7 @@ export function Overview({ section }: { section: string }) {
           <p>No saved decisions yet.</p>
         ) : (
           <Table headers={["ID", "Verdict", "Latency", "Created", "Revision"]}>
-            {history.data
+            {history.data.items
               .filter(
                 (d: Row) =>
                   d.cohort === g.cohort && (!filter || d.verdict === filter),
@@ -1292,6 +1357,20 @@ export function Overview({ section }: { section: string }) {
           </Table>
         )}
       </section>
+      <div className="actions">
+        <button
+          disabled={!offset}
+          onClick={() => setOffset(Math.max(0, offset - 25))}
+        >
+          Previous page
+        </button>
+        <button
+          disabled={offset + 25 >= history.data.total}
+          onClick={() => setOffset(offset + 25)}
+        >
+          Next page
+        </button>
+      </div>
     </>
   );
 }
@@ -1318,6 +1397,7 @@ export function Settings() {
         )}
         <button onClick={load}>Test connection</button>
       </section>
+      <Health />
       <section className="panel">
         <h2>What is checked?</h2>
         <p>
