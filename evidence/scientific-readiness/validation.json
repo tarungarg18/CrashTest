@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests -q",
+      "result": [
+        "193 passed, 1 warning in 35.15s"
+      ],
+      "localLog": "tmp/science-release-tests.log",
+      "logSHA256": "9ad2bdd764c6808343b608cc99ac227559a5923f56e619af8f3f87a05c83e027"
+    },
+    {
+      "command": "npm.cmd --prefix frontend run build",
+      "result": [
+        "\u2713 built in 38.88s"
+      ],
+      "localLog": "tmp/science-build-final.log",
+      "logSHA256": "ce85e04420432e8388dedfa93db9e4497480ff2a236e094e6e7439f5c5785f5c"
+    },
+    {
+      "command": "CRASH_E2E_FIXTURES=1 npm.cmd --prefix frontend test -- --reporter=list",
+      "result": [
+        "24 passed (1.6m)"
+      ],
+      "localLog": "tmp/science-release-browser.log",
+      "logSHA256": "33e18078661a813a352a208816ae3739b683d7aadceb3057a80fe45181cb6f23"
+    },
+    {
+      "command": "CRASH_TEST_URL=http://127.0.0.1:8000 npm.cmd --prefix frontend test -- --reporter=list",
+      "result": [
+        "13 skipped",
+        "11 passed (4.1m)"
+      ],
+      "localLog": "tmp/science-live-browser.log",
+      "logSHA256": "e041854b5d77d022a245889d1fb2da6f6c37eadfbb9e63b3d237181dd4336c7a"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/replay.py data/independent-v3",
+      "result": [
+        "64 trace hashes match"
+      ],
+      "localLog": "tmp/held-replay.log",
+      "logSHA256": "7ece53150b752b04f731651548fc820837b79c197c484c14366ba8ace58027d5"
+    },
+    {
+      "command": "CRASH_TEST_URL=http://127.0.0.1:8000 npm.cmd --prefix frontend test -- scientific.spec.ts scores.spec.ts --reporter=list",
+      "result": "2 passed (9.6s); actual held group selected, desktop/mobile screenshots captured",
+      "localLog": "tmp/science-held-browser-verified.log",
+      "logSHA256": "0cebac9404baa5acb23f8113f5f1ef4d639f8e3bf858b79a34b8431f3a8e6553"
+    }
+  ],
+  "historicalReplay": {
+    "matched": 180,
+    "withoutTrace": 4,
+    "artifact": "evidence/scientific-readiness/replay.json"
+  },
+  "lint": "Ruff check and format checks passed for all four new Python files",
+  "frozenFilesChanged": false,
+  "correctedTestIssue": {
+    "before": "One failed / one passed: new held screenshot selector used exact label matching for a select whose label includes option text. No application failure established.",
+    "preservedLog": "evidence/scientific-readiness/screenshot-selector-failure.txt",
+    "correction": "Use getByLabel(\"Scoring group\") and select the actual saved held group.",
+    "after": "Both targeted tests passed."
+  },
+  "trackedFileScan": {
+    "files": 560,
+    "openRouterKeyPatternMatches": 0,
+    "privateDatabaseOrModelWeightFiles": 0,
+    "localEnvFiles": 0,
+    "limitation": "Pattern and file-signature checks, not a complete privacy audit."
+  },
+  "privateBackup": {
+    "path": "data/held-evaluation-v3-private.zip",
+    "sha256": "bcd2c947613d7a1a9e4f1abda671252464d33041ce0d2a3f3b363b81db53cf45"
+  }
+}

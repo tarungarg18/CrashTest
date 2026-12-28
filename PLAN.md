@@ -31,3 +31,10 @@ The [upgrade plan and audit](docs/UPGRADE-v3.md) extends this baseline. Provider
 
 ## Product engineering continuation
 The dependency milestones and verification procedures are recorded in docs/PRODUCT-POLISH-PLAN.md and docs/PRODUCT-POLISH.md. Citizen startup remains eager and light. Workspace chunks load by route. Persisted jobs precede cancellation/reconnect controls. Bounded operational admission, indexed histories and isolated browser fixtures are implemented. Independent annotations and paid held execution remain pending.
+
+## Scientific readiness continuation
+
+1. Validate the release and immutable v3 freeze. Completed: build, backend/browser suites, sources, historical replay and authenticated preflight.
+2. Execute only the explicitly approved USD 6.46 held run. Completed: all 70 cases preserved, six operational errors, zero uncertain calls, no verifier tuning. Aggregate evidence and private reviewer forms are ready; human scoring remains pending.
+3. Predeclare a separate development comparison. Completed: four-arm design and maximum-20-call quote. Its paid execution remains unapproved; implementation and independent review follow separate approval.
+4. Present genuine-evidence demonstrations and saved reports, preserve pending metrics and prepare a supervised loopback candidate. Implemented; see JURY_EVIDENCE.md and docs/SCIENTIFIC-RESULTS.md. No independent superiority, broad multilingual validation or public-deployment readiness is claimed.

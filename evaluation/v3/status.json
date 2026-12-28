@@ -1,8 +1,19 @@
 {
-  "status": "AWAITING_EXPLICIT_APPROVAL",
+  "status": "INFERENCE_COMPLETE_HUMAN_REVIEW_PENDING",
   "fingerprint": "745063d771b1abe9fa075ab2519310b61f2307565297954975d4bf1b1d54f249",
   "supersedesFingerprint": "0e1bd964a8de31a538c893f770881dffcbe4fdea6c2519c112d4efcaa4fc347a",
-  "approvedCapUSD": null,
+  "approvedCapUSD": "6.46",
   "proposedCapUSD": "6.46",
-  "heldInferenceExecuted": false
+  "heldInferenceExecuted": true,
+  "credentialVerifiedHTTP": 200,
+  "heldInferenceComplete": true,
+  "completedCases": 70,
+  "operationalErrors": 6,
+  "uncertainCalls": 0,
+  "reportedProviderUSD": "0.013434811",
+  "missingCostCalls": 2,
+  "totalActualProviderUSD": null,
+  "humanReviewFiles": 0,
+  "reviewItems": 105,
+  "pendingFields": 945
 }

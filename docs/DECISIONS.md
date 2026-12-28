@@ -80,3 +80,13 @@ Use an eager citizen component and lazy workspace chunks. The measured fully laz
 Verification jobs wrap the existing gate and share its idempotency key. Stopping monitoring and cooperative backend cancellation are distinct actions. Jobs persist states and stage timestamps, withholding intermediate model text. Unfinished jobs after a process restart require reconciliation. Admission and rate limits are local to one process. SQLite migrations are additive, with WAL verified against an existing table.
 
 The explicit E2E executable supplies authored observations and provider outputs in private temporary storage. Normal app configuration has no fixture switch. Source and real-model smoke results are recorded separately. Scientific rules, pending human review and the sealed design remain in place. The revised backend digest requires the evaluation/v3 approval fingerprint.
+
+## Frozen scientific run and reporting
+
+The user approved the exact v3 fingerprint and USD 6.46 aggregate ceiling. Execution used pinned routes without fallback. Completed operational errors stayed in the denominator and were never regenerated on resume. The final attempt's error exit did not invalidate the reconciled complete checkpoint. Preserve four adapter-withheld texts as absent rather than reconstructing them. Costs without provider confirmation stay unknown, with reservations retained separately against the cap.
+
+No verifier, compiler, registry, sealed inputs or frozen scoring code changed after approval. Zero checked deliveries among 43 genuine attempts does not authorize weakening the gate or tuning on held outputs. The two repaired held controls do not establish genuine model repair success. Future correction work requires a new development study and a separately versioned freeze before another held experiment.
+
+The UI consumes the existing scorer's saved reports. The display publisher adds observed compiler/latency metadata without new quality judgments, validates checkpoints/journals and archives old reports before activation. Human metrics retain pending status and eligible denominators. Requested-language groups do not prove linguistic quality. Raw held decisions and reviewer forms remain private while aggregate outputs and hashes are committed.
+
+The four-arm comparator is a separate predeclared development design and price quote, not an executed study. Its additional USD 0.74 cap is unapproved. No second-model output may substitute for human labels. Native-language activation, independent findings and licensing remain external prerequisites. The release candidate supports a supervised loopback demonstration only.

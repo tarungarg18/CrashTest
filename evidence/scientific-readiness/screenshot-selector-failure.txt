@@ -1,0 +1,44 @@
+
+> test
+> playwright test scientific.spec.ts scores.spec.ts --reporter=list
+
+
+Running 2 tests using 1 worker
+
+npm.cmd : (node:28076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:4 char:1
++ npm.cmd --prefix frontend test -- scientific.spec.ts scores.spec.ts - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:28076) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\scientific.spec.ts:4:1 › saved scoring comparisons preserve pending review and export provenance (4.0m)
+(node:36836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\scores.spec.ts:2:1 › independent results retain report eligibility at mobile width (1.8s)
+
+
+  1) tests\scientific.spec.ts:4:1 › saved scoring comparisons preserve pending review and export provenance
+
+    Test timeout of 240000ms exceeded.
+
+    Error: locator.selectOption: Test timeout of 240000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Scoring group', { exact: true })
+
+
+      23 |     await page
+      24 |       .getByLabel("Scoring group")
+    > 25 |       .selectOption(JSON.stringify(held.group));
+         |        ^
+      26 |   }
+      27 |   await page
+      28 |     .getByRole("button", { name: "Models and baselines", exact: true })
+        at D:\Offcampus\Crashtest\frontend\tests\scientific.spec.ts:25:8
+
+    Error Context: test-results\scientific-saved-scoring-c-027cc-eview-and-export-provenance\error-context.md
+
+  1 failed
+    tests\scientific.spec.ts:4:1 › saved scoring comparisons preserve pending review and export provenance
+  1 passed (4.1m)

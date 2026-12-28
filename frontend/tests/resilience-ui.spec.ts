@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+const captures = process.env.CRASH_CAPTURE_DIR || "../tmp/browser-captures";
 test.skip(!process.env.CRASH_E2E_FIXTURES, "Authored E2E fixtures required");
 test("malformed status, retry, copy and download confirmation", async ({
   page,
@@ -34,7 +35,7 @@ test("malformed status, retry, copy and download confirmation", async ({
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.screenshot({
-      path: "../evidence/product-polish/success-" + width + ".png",
+      path: captures + "/success-" + width + ".png",
       fullPage: true,
     });
   }
@@ -56,7 +57,7 @@ test("malformed status, retry, copy and download confirmation", async ({
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.screenshot({
-      path: "../evidence/product-polish/repair-" + width + ".png",
+      path: captures + "/repair-" + width + ".png",
       fullPage: true,
     });
   }

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+const captures = process.env.CRASH_CAPTURE_DIR || "../tmp/browser-captures";
 test.skip(
   !process.env.CRASH_E2E_FIXTURES,
   "Deterministic authored E2E configuration required",
@@ -67,7 +68,7 @@ test("actual job stages, reconnect and no duplicate submission", async ({
     page.getByRole("button", { name: /Checking guidance/ }),
   ).toBeDisabled();
   await page.screenshot({
-    path: "../evidence/product-polish/loading-390.png",
+    path: captures + "/loading-390.png",
     fullPage: true,
   });
   await page.reload();
@@ -96,7 +97,7 @@ for (const source of ["current", "unavailable", "changed", "stale"]) {
       expect(d.verdict).toBe(source === "current" ? "PASS" : "REVIEW");
       await page.setViewportSize({ width: 390, height: 844 });
       await page.screenshot({
-        path: "../evidence/product-polish/source-" + source + "-390.png",
+        path: captures + "/source-" + source + "-390.png",
         fullPage: true,
       });
     },
@@ -140,7 +141,7 @@ test("cancel backend and reconnect after network disconnection", async ({
     page.getByRole("button", { name: "Reconnect to saved request" }),
   ).toBeVisible();
   await page.screenshot({
-    path: "../evidence/product-polish/offline-390.png",
+    path: captures + "/offline-390.png",
     fullPage: true,
   });
   await context.setOffline(false);
@@ -170,7 +171,7 @@ test("rate cooldown, retry, malformed read and unsupported service", async ({
   await ask(page);
   await expect(page.getByText(/Retry after 2 seconds/).first()).toBeVisible();
   await page.screenshot({
-    path: "../evidence/product-polish/rate-limit-390.png",
+    path: captures + "/rate-limit-390.png",
     fullPage: true,
   });
   await page.getByRole("button", { name: "Get checked guidance" }).click();

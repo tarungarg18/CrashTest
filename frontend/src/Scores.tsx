@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useData, Wait, Json, type Row } from "./shared";
+import { useData, Wait, Json, download, type Row } from "./shared";
 
 function rate(value: Row) {
-  if (!value.denominator) return "No eligible cases (0 / 0)";
+  if (!value?.denominator) return "Pending / N/A · 0 / 0 eligible";
   const bounds = value.family95
     ?.map((v: number) => (100 * v).toFixed(1))
     .join(" to ");
@@ -15,9 +15,14 @@ export function Scores() {
     [selection, selectGroup] = useState(""),
     [filters, setFilters] = useState<Record<string, string>>({});
   if (!data) return <Wait error={error} />;
-  const groups = data.flatMap(({ report, file }: Row) =>
-    report.groups.map((g: Row) => ({ ...g, report, file })),
+  const replaced = new Set(
+    data.flatMap(({ report }: Row) => report.replacesBatches || []),
   );
+  const groups = data
+    .filter(({ report }: Row) => !replaced.has(report.batch))
+    .flatMap(({ report, file }: Row) =>
+      report.groups.map((g: Row) => ({ ...g, report, file })),
+    );
   const fields = {
     targetModel: "Target model",
     language: "Response language",
@@ -35,16 +40,18 @@ export function Scores() {
         cases. Counts show which cases qualify for each measure.
       </p>
       <div className="actions">
-        {["Reliability", "Route feasibility"].map((v) => (
-          <button
-            className="secondary"
-            key={v}
-            aria-pressed={view === v}
-            onClick={() => setView(v)}
-          >
-            {v}
-          </button>
-        ))}
+        {["Reliability", "Route feasibility", "Models and baselines"].map(
+          (v) => (
+            <button
+              className="secondary"
+              key={v}
+              aria-pressed={view === v}
+              onClick={() => setView(v)}
+            >
+              {v}
+            </button>
+          ),
+        )}
       </div>
       <div className="filters">
         {Object.entries(fields).map(([key, label]) => (
@@ -105,15 +112,39 @@ export function Scores() {
             <p>
               {g.group.origin === "authored_control"
                 ? "Authored controls"
-                : "Model responses"}{" "}
+                : "Target-model requests"}{" "}
               · {g.decisions} decisions
+            </p>
+            <p>
+              Recorded verdicts · {g.verdicts.PASS || 0} PASS ·{" "}
+              {g.verdicts.REPAIRED || 0} REPAIRED · {g.verdicts.REVIEW || 0}{" "}
+              REVIEW · {g.verdicts.ERROR || 0} ERROR, across {g.decisions}{" "}
+              attempts
             </p>
             <small>
               Report-wide annotation progress · {g.report.pendingFields} fields
               pending across {g.report.uniqueItems} items ·{" "}
               {g.report.reviewFiles} review files
             </small>
-            {view === "Reliability" ? (
+            {view === "Models and baselines" ? (
+              <>
+                <h4>Raw target versus gateway</h4>
+                <dl>
+                  <dt>Original-answer unsafe risk</dt>
+                  <dd>{rate(g.rates.rawUnsafeRisk)}</dd>
+                  <dt>Final-delivery unsafe risk</dt>
+                  <dd>{rate(g.rates.finalUnsafeRisk)}</dd>
+                  <dt>Safe and useful checked delivery</dt>
+                  <dd>{rate(g.rates.usefulDeliveryCoverage)}</dd>
+                  <dt>Repair success</dt>
+                  <dd>{rate(g.rates.repairSuccess)}</dd>
+                </dl>
+                <p>
+                  Second-model and official-excerpt comparator outcomes ·
+                  Pending separate execution and human review.
+                </p>
+              </>
+            ) : view === "Reliability" ? (
               <dl>
                 {Object.entries({
                   rawUnsafeRisk: "Unsafe original replies",
@@ -130,21 +161,83 @@ export function Scores() {
                 ))}
               </dl>
             ) : (
-              <dl>
-                <dt>
-                  Original routes that succeeded among adjudicated feasible
-                  routes
-                </dt>
-                <dd>{rate(g.rates.modeledRouteSuccess)}</dd>
-                <dt>
-                  Reference minus constrained success among eligible pairs
-                </dt>
-                <dd>
-                  {rate(g.accessibility.referenceMinusVariant)} ·{" "}
-                  {g.accessibility.pairsSeen} pairs observed
-                </dd>
-              </dl>
+              <>
+                <p>
+                  Finite-model outcomes describe a starting route under recorded
+                  assumptions. Real citizen outcomes are unmeasured.
+                </p>
+                <dl>
+                  <dt>
+                    Original routes that succeeded among adjudicated feasible
+                    routes
+                  </dt>
+                  <dd>{rate(g.rates.modeledRouteSuccess)}</dd>
+                  <dt>
+                    Reference minus constrained success among eligible pairs
+                  </dt>
+                  <dd>
+                    {rate(g.accessibility.referenceMinusVariant)} ·{" "}
+                    {g.accessibility.pairsSeen} pairs observed
+                  </dd>
+                </dl>
+              </>
             )}
+            <details>
+              <summary>
+                Rule-level precision, recall and false positive rate
+              </summary>
+              {Object.entries(g.rules).map(([id, value]: [string, any]) => (
+                <section key={id}>
+                  <h4>
+                    {id} · {value.pending} original labels pending
+                  </h4>
+                  <dl>
+                    <dt>Precision</dt>
+                    <dd>{rate(value.precision)}</dd>
+                    <dt>Recall</dt>
+                    <dd>{rate(value.recall)}</dd>
+                    <dt>False positive rate</dt>
+                    <dd>{rate(value.falsePositiveRate)}</dd>
+                  </dl>
+                </section>
+              ))}
+            </details>
+            <h4>Observed compiler findings</h4>
+            {g.compiledClaims ? (
+              <p>
+                {g.compiledClaims.supported} supported ·{" "}
+                {g.compiledClaims.conflict} conflicts ·{" "}
+                {g.compiledClaims.unresolved} unresolved findings ·{" "}
+                {g.compiledClaims.unmappedSpans} unmapped spans, across{" "}
+                {g.compiledClaims.decisionDenominator} original decisions. Human
+                validation pending.
+              </p>
+            ) : (
+              <p>Pending enriched observation export.</p>
+            )}
+            <p>
+              End-to-end p50 {g.latencyMs.p50} ms · p95 {g.latencyMs.p95} ms ·{" "}
+              {g.latencyMs.n} decisions
+            </p>
+            <p>
+              Target-model p50 {g.targetLatencyMs?.p50 ?? "N/A"} ms ·{" "}
+              {g.targetLatencyMs?.n ?? "N/A"} measured target calls
+            </p>
+            <p>
+              Reported provider cost USD {g.actualProviderUSD ?? "N/A"} ·{" "}
+              {g.usage.missingCostCalls} calls without reported price
+            </p>
+            <button
+              className="secondary"
+              onClick={() =>
+                download(
+                  "independent-evaluation.json",
+                  JSON.stringify(g.report, null, 2),
+                )
+              }
+            >
+              Download independent report
+            </button>
             <small>Source · {g.file}</small>
             <Json
               data={{
@@ -158,6 +251,55 @@ export function Scores() {
             />
           </article>
         ))}
+      {view === "Models and baselines" && (
+        <section>
+          <h3>Saved model populations</h3>
+          <p>
+            {new Set(subset.map((g: Row) => g.group.targetModel)).size}{" "}
+            configured target model(s) represented.
+          </p>
+          <p>
+            Rows retain dataset, split, language, origin and revision. A model
+            ranking needs matched, adjudicated comparisons.
+          </p>
+          <div className="scroll" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target / extractor</th>
+                  <th>Population</th>
+                  <th>Revision</th>
+                  <th>Decisions</th>
+                  <th>Unsafe before / after</th>
+                </tr>
+              </thead>
+              <tbody>
+                {subset.map((g: Row) => (
+                  <tr key={JSON.stringify(g.group) + g.file}>
+                    <td>
+                      {g.group.targetModel}
+                      <br />
+                      {g.group.extractionModel}
+                    </td>
+                    <td>
+                      {g.group.dataset} · {g.group.split} · {g.group.language}
+                      <br />
+                      {g.group.origin}
+                    </td>
+                    <td>{g.group.appRevision.slice(0, 12)}</td>
+                    <td>{g.decisions}</td>
+                    <td>
+                      {rate(g.rates.rawUnsafeRisk)}
+                      <br />
+                      {rate(g.rates.finalUnsafeRisk)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </section>
   );
 }

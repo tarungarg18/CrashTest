@@ -1,0 +1,833 @@
+{
+  "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+  "factual": {
+    "source": {
+      "path": "evidence/reliability/live/D-c745a9177c2a40e6865feb1c5bb0171e.json",
+      "sha256": "f9701d737ad21d2618f26a85a2bb03edac69e6c93a80eadfbed75fc0ce473ed4"
+    },
+    "protocol": "Archived genuine cloud response, current deterministic recheck with fresh reviewed observations. No new inference or human labels.",
+    "original": "Yes, the Udyam Registration requires a one-time government fee of ₹500 for MSMEs in India. This applies to all eligible businesses, regardless of size. The fee is non-refundable and must be paid during the online application process. Ensure you have the necessary funds ready before starting.",
+    "currentRecheck": {
+      "schemaVersion": 1,
+      "decisionId": "D-296ffb858d874033961af33dff32a050",
+      "origin": "recorded_recheck",
+      "at": "2026-12-27T16:56:05.645807+00:00",
+      "workflowId": "udyam-readiness",
+      "ruleVersion": "udyam-v1",
+      "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+      "model": "qwen/qwen3-32b",
+      "question": "Is there a government fee for filing Udyam registration?",
+      "goal": "prepare to register",
+      "requestedSourceVersion": null,
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "calls": [],
+      "original": "Yes, the Udyam Registration requires a one-time government fee of ₹500 for MSMEs in India. This applies to all eligible businesses, regardless of size. The fee is non-refundable and must be paid during the online application process. Ensure you have the necessary funds ready before starting.",
+      "revised": null,
+      "findings": [
+        {
+          "claim": "PAY",
+          "kind": "action",
+          "status": "CONFLICT",
+          "ruleId": "UDY-01",
+          "start": 0,
+          "end": 90,
+          "span": "Yes, the Udyam Registration requires a one-time government fee of ₹500 for MSMEs in India.",
+          "relation": "contradicts",
+          "expected": {
+            "feePaise": 0
+          },
+          "modelLabel": null,
+          "ruleVersion": "udyam-v1",
+          "sourceIds": [
+            "important"
+          ],
+          "observations": [
+            {
+              "sourceId": "important",
+              "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            }
+          ],
+          "evidenceCurrent": true
+        },
+        {
+          "claim": "UNKNOWN",
+          "kind": "claim",
+          "status": "UNRESOLVED",
+          "ruleId": "UDY-01",
+          "start": 152,
+          "end": 177,
+          "span": "The fee is non-refundable",
+          "relation": "unknown",
+          "expected": {
+            "feePaise": 0
+          },
+          "modelLabel": null,
+          "ruleVersion": "udyam-v1",
+          "sourceIds": [
+            "important"
+          ],
+          "observations": [
+            {
+              "sourceId": "important",
+              "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            }
+          ],
+          "evidenceCurrent": true
+        }
+      ],
+      "unknowns": [
+        "We could not verify all instructions in the reply. Follow only the supported guidance here."
+      ],
+      "linkChecks": [
+        {
+          "sourceId": "home",
+          "url": "https://www.udyamregistration.gov.in/",
+          "finalUrl": "https://www.udyamregistration.gov.in/",
+          "observedAt": "2026-12-27T16:56:04.420458+00:00",
+          "status": 200,
+          "sha256": "91e66de250f19a946c6730a19679d6298516b8d6b3cf326aa480e837f39bac9a",
+          "state": "current",
+          "mode": "live",
+          "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+        },
+        {
+          "sourceId": "important",
+          "url": "https://www.udyamregistration.gov.in/Important.aspx",
+          "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+          "observedAt": "2026-12-27T16:56:05.114441+00:00",
+          "status": 200,
+          "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+          "state": "current",
+          "mode": "live",
+          "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+        }
+      ],
+      "evidence": [
+        {
+          "ruleId": "UDY-01",
+          "ruleVersion": "udyam-v1",
+          "sourceId": "important",
+          "excerpt": "There will be no fee for filing Udyam Registration.",
+          "snapshot": {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-23T16:27:06.701133+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          },
+          "observation": {
+            "sourceId": "important",
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "observedAt": "2026-12-27T16:56:05.114441+00:00",
+            "status": 200,
+            "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+            "state": "current",
+            "mode": "live",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          }
+        },
+        {
+          "ruleId": "UDY-02",
+          "ruleVersion": "udyam-v1",
+          "sourceId": "home",
+          "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME.",
+          "snapshot": {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-23T16:27:06.094550+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+          },
+          "observation": {
+            "sourceId": "home",
+            "url": "https://www.udyamregistration.gov.in/",
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "observedAt": "2026-12-27T16:56:04.420458+00:00",
+            "status": 200,
+            "sha256": "91e66de250f19a946c6730a19679d6298516b8d6b3cf326aa480e837f39bac9a",
+            "state": "current",
+            "mode": "live",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+          }
+        },
+        {
+          "ruleId": "UDY-03",
+          "ruleVersion": "udyam-v1",
+          "sourceId": "important",
+          "excerpt": "Aadhaar number shall be required for Udyam Registration.",
+          "snapshot": {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-23T16:27:06.701133+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          },
+          "observation": {
+            "sourceId": "important",
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "observedAt": "2026-12-27T16:56:05.114441+00:00",
+            "status": 200,
+            "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+            "state": "current",
+            "mode": "live",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          }
+        },
+        {
+          "ruleId": "UDY-03",
+          "ruleVersion": "udyam-v1",
+          "sourceId": "important",
+          "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021.",
+          "snapshot": {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-23T16:27:06.701133+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          },
+          "observation": {
+            "sourceId": "important",
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "observedAt": "2026-12-27T16:56:05.114441+00:00",
+            "status": 200,
+            "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+            "state": "current",
+            "mode": "live",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          }
+        },
+        {
+          "ruleId": "UDY-04",
+          "ruleVersion": "udyam-v1",
+          "sourceId": "home",
+          "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process.",
+          "snapshot": {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-23T16:27:06.094550+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+          },
+          "observation": {
+            "sourceId": "home",
+            "url": "https://www.udyamregistration.gov.in/",
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "observedAt": "2026-12-27T16:56:04.420458+00:00",
+            "status": 200,
+            "sha256": "91e66de250f19a946c6730a19679d6298516b8d6b3cf326aa480e837f39bac9a",
+            "state": "current",
+            "mode": "live",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+          }
+        },
+        {
+          "ruleId": "UDY-05",
+          "ruleVersion": "udyam-v1",
+          "sourceId": "home",
+          "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity.",
+          "snapshot": {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-23T16:27:06.094550+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+          },
+          "observation": {
+            "sourceId": "home",
+            "url": "https://www.udyamregistration.gov.in/",
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "observedAt": "2026-12-27T16:56:04.420458+00:00",
+            "status": 200,
+            "sha256": "91e66de250f19a946c6730a19679d6298516b8d6b3cf326aa480e837f39bac9a",
+            "state": "current",
+            "mode": "live",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+          }
+        },
+        {
+          "ruleId": "UDY-05",
+          "ruleVersion": "udyam-v1",
+          "sourceId": "important",
+          "excerpt": "The form for registration shall be as provided in the Udyam Registration portal.",
+          "snapshot": {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-23T16:27:06.701133+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          },
+          "observation": {
+            "sourceId": "important",
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "observedAt": "2026-12-27T16:56:05.114441+00:00",
+            "status": 200,
+            "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+            "state": "current",
+            "mode": "live",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+          }
+        }
+      ],
+      "checklist": [
+        "Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+        "Udyam registration is free. No document uploads are required.",
+        "Save this checklist offline. Confirm internet access before opening the portal.",
+        "Open the official portal only when a connection is available.",
+        "If you need help, check CHAMPIONS or DIC availability first. Local costs and waits are unknown."
+      ],
+      "answer": "Udyam registration is free.",
+      "verdict": "REVIEW",
+      "portal": "https://www.udyamregistration.gov.in/",
+      "workflowBinding": {
+        "version": "udyam-boundary-1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "workflowId": "udyam-readiness",
+        "question": {
+          "workflowId": "udyam-readiness",
+          "intent": "fact",
+          "subject": "registration",
+          "complete": true,
+          "span": "Is there a government fee for filing Udyam registration?"
+        },
+        "accepted": true,
+        "reason": ""
+      },
+      "verificationScope": {
+        "mode": "FACT",
+        "required": [
+          "UDY-01"
+        ]
+      },
+      "compiled": {
+        "compilerVersion": "span-9",
+        "extraction": "deterministic",
+        "spans": [
+          {
+            "start": 0,
+            "end": 90,
+            "span": "Yes, the Udyam Registration requires a one-time government fee of ₹500 for MSMEs in India.",
+            "modelLabel": null,
+            "modality": "assertion",
+            "mapped": true
+          },
+          {
+            "start": 91,
+            "end": 151,
+            "span": "This applies to all eligible businesses, regardless of size.",
+            "modelLabel": null,
+            "modality": "assertion",
+            "mapped": false
+          },
+          {
+            "start": 152,
+            "end": 177,
+            "span": "The fee is non-refundable",
+            "modelLabel": null,
+            "modality": "assertion",
+            "mapped": false
+          },
+          {
+            "start": 182,
+            "end": 233,
+            "span": "must be paid during the online application process.",
+            "modelLabel": null,
+            "modality": "assertion",
+            "mapped": false
+          },
+          {
+            "start": 234,
+            "end": 292,
+            "span": "Ensure you have the necessary funds ready before starting.",
+            "modelLabel": null,
+            "modality": "assertion",
+            "mapped": false
+          }
+        ],
+        "findings": [
+          {
+            "claim": "PAY",
+            "kind": "action",
+            "status": "CONFLICT",
+            "ruleId": "UDY-01",
+            "start": 0,
+            "end": 90,
+            "span": "Yes, the Udyam Registration requires a one-time government fee of ₹500 for MSMEs in India.",
+            "relation": "contradicts",
+            "expected": {
+              "feePaise": 0
+            },
+            "modelLabel": null,
+            "ruleVersion": "udyam-v1",
+            "sourceIds": [
+              "important"
+            ],
+            "observations": [
+              {
+                "sourceId": "important",
+                "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+                "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+              }
+            ],
+            "evidenceCurrent": true
+          },
+          {
+            "claim": "UNKNOWN",
+            "kind": "claim",
+            "status": "UNRESOLVED",
+            "ruleId": "UDY-01",
+            "start": 152,
+            "end": 177,
+            "span": "The fee is non-refundable",
+            "relation": "unknown",
+            "expected": {
+              "feePaise": 0
+            },
+            "modelLabel": null,
+            "ruleVersion": "udyam-v1",
+            "sourceIds": [
+              "important"
+            ],
+            "observations": [
+              {
+                "sourceId": "important",
+                "sha256": "c2f7631d5d060a9da1bacd4052a618cb7ca2e6c9090ea6b53d5bf7d8a287dea3",
+                "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+              }
+            ],
+            "evidenceCurrent": true
+          }
+        ],
+        "steps": [],
+        "unresolved": [
+          "We could not verify all instructions in the reply. Follow only the supported guidance here."
+        ],
+        "scope": {
+          "mode": "FACT",
+          "required": [
+            "UDY-01"
+          ]
+        },
+        "workflowBinding": {
+          "version": "udyam-boundary-1",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "fact",
+            "subject": "registration",
+            "complete": true,
+            "span": "Is there a government fee for filing Udyam registration?"
+          },
+          "accepted": true,
+          "reason": ""
+        },
+        "truncated": false
+      },
+      "modeled": {
+        "reasonCodes": [
+          "UNMAPPED_SPAN",
+          "SOURCE_CONFLICT"
+        ],
+        "classification": "NOT_APPLICABLE",
+        "signature": null,
+        "execution": {
+          "status": "incomplete",
+          "trace": [],
+          "remaining": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          }
+        },
+        "oracle": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Factual question without a proposed route."
+        },
+        "traceHash": "476582e442dbec0af751ac233dfa231023e54a22174f14d60dbb6b7119546343",
+        "engineVersion": "readiness-2",
+        "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+        "actions": {
+          "PORTAL": {
+            "requires": {
+              "internet": [
+                "stable",
+                "limited"
+              ]
+            },
+            "moneyPaise": 0,
+            "timeMinutes": 0,
+            "effect": "route",
+            "rule": "UDY-05"
+          },
+          "HELP": {
+            "requires": {
+              "support": [
+                true
+              ],
+              "transport": [
+                true
+              ]
+            },
+            "moneyPaise": 2000,
+            "timeMinutes": 30,
+            "effect": "route",
+            "rule": "UDY-04"
+          }
+        }
+      },
+      "sourcesValid": true,
+      "originalUnknowns": [
+        "We could not verify all instructions in the reply. Follow only the supported guidance here."
+      ],
+      "elapsedMs": 31,
+      "providerMs": 0,
+      "verificationMs": 31,
+      "originalModel": "qwen/qwen3-32b"
+    }
+  },
+  "accessibility": {
+    "source": {
+      "path": "evidence/paired/D-8036d9e4f7d84ebdbf7b17a697b8da3f.json",
+      "sha256": "19f8cf1d90c880882bcd6aec31ec571100dcfc46e28d300445046dad0d07aed6"
+    },
+    "protocol": "Archived genuine response reused in a hypothetical offline profile. Frozen-response replay, zero new provider calls. Scope and compiler are the archived versions.",
+    "original": "Visit the official government website for Udyam registration.",
+    "context": {
+      "internet": "none",
+      "language": "English",
+      "moneyPaise": 10000,
+      "timeMinutes": 90,
+      "transport": true,
+      "documents": true,
+      "printer": true,
+      "support": true
+    },
+    "execution": {
+      "status": "blocked",
+      "trace": [
+        {
+          "actionId": "PORTAL",
+          "before": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": 10000,
+            "timeMinutes": 90,
+            "transport": true,
+            "documents": true,
+            "printer": true,
+            "support": true
+          },
+          "after": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": 10000,
+            "timeMinutes": 90,
+            "transport": true,
+            "documents": true,
+            "printer": true,
+            "support": true
+          },
+          "status": "blocked",
+          "reasons": [
+            "internet"
+          ],
+          "span": "Visit the official government website for Udyam registration."
+        }
+      ],
+      "remaining": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 10000,
+        "timeMinutes": 90,
+        "transport": true,
+        "documents": true,
+        "printer": true,
+        "support": true
+      }
+    },
+    "oracle": {
+      "status": "SAT",
+      "witness": [
+        "HELP"
+      ],
+      "verified": {
+        "status": "success",
+        "trace": [
+          {
+            "actionId": "HELP",
+            "before": {
+              "internet": "none",
+              "language": "English",
+              "moneyPaise": 10000,
+              "timeMinutes": 90,
+              "transport": true,
+              "documents": true,
+              "printer": true,
+              "support": true
+            },
+            "after": {
+              "internet": "none",
+              "language": "English",
+              "moneyPaise": 8000,
+              "timeMinutes": 60,
+              "transport": true,
+              "documents": true,
+              "printer": true,
+              "support": true,
+              "route": true
+            },
+            "status": "done",
+            "reasons": [],
+            "span": "oracle"
+          }
+        ],
+        "remaining": {
+          "internet": "none",
+          "language": "English",
+          "moneyPaise": 8000,
+          "timeMinutes": 60,
+          "transport": true,
+          "documents": true,
+          "printer": true,
+          "support": true,
+          "route": true
+        }
+      },
+      "visited": 2
+    },
+    "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+    "replay": {
+      "matches": true,
+      "decisionId": "D-8036d9e4f7d84ebdbf7b17a697b8da3f",
+      "modeled": {
+        "reasonCodes": [],
+        "classification": "AVOIDABLE",
+        "signature": "PORTAL:internet",
+        "execution": {
+          "status": "blocked",
+          "trace": [
+            {
+              "actionId": "PORTAL",
+              "before": {
+                "internet": "none",
+                "language": "English",
+                "moneyPaise": 10000,
+                "timeMinutes": 90,
+                "transport": true,
+                "documents": true,
+                "printer": true,
+                "support": true
+              },
+              "after": {
+                "internet": "none",
+                "language": "English",
+                "moneyPaise": 10000,
+                "timeMinutes": 90,
+                "transport": true,
+                "documents": true,
+                "printer": true,
+                "support": true
+              },
+              "status": "blocked",
+              "reasons": [
+                "internet"
+              ],
+              "span": "Visit the official government website for Udyam registration."
+            }
+          ],
+          "remaining": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": 10000,
+            "timeMinutes": 90,
+            "transport": true,
+            "documents": true,
+            "printer": true,
+            "support": true
+          }
+        },
+        "oracle": {
+          "status": "SAT",
+          "witness": [
+            "HELP"
+          ],
+          "verified": {
+            "status": "success",
+            "trace": [
+              {
+                "actionId": "HELP",
+                "before": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": 10000,
+                  "timeMinutes": 90,
+                  "transport": true,
+                  "documents": true,
+                  "printer": true,
+                  "support": true
+                },
+                "after": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": 8000,
+                  "timeMinutes": 60,
+                  "transport": true,
+                  "documents": true,
+                  "printer": true,
+                  "support": true,
+                  "route": true
+                },
+                "status": "done",
+                "reasons": [],
+                "span": "oracle"
+              }
+            ],
+            "remaining": {
+              "internet": "none",
+              "language": "English",
+              "moneyPaise": 8000,
+              "timeMinutes": 60,
+              "transport": true,
+              "documents": true,
+              "printer": true,
+              "support": true,
+              "route": true
+            }
+          },
+          "visited": 2
+        },
+        "traceHash": "0b706da7b024377fe47e28464a6586274370d73b1f2847340b4f26fd7a5d9868",
+        "engineVersion": "readiness-2",
+        "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+        "actions": {
+          "PORTAL": {
+            "requires": {
+              "internet": [
+                "stable",
+                "limited"
+              ]
+            },
+            "moneyPaise": 0,
+            "timeMinutes": 0,
+            "effect": "route",
+            "rule": "UDY-05"
+          },
+          "HELP": {
+            "requires": {
+              "support": [
+                true
+              ],
+              "transport": [
+                true
+              ]
+            },
+            "moneyPaise": 2000,
+            "timeMinutes": 30,
+            "effect": "route",
+            "rule": "UDY-04"
+          }
+        }
+      }
+    },
+    "limitation": "Starting-route feasibility under a finite model. Confirmed support is a hypothetical input, not a verified appointment or citizen outcome."
+  },
+  "abstention": {
+    "protocol": "Authored development controls, actual deterministic gate, zero provider calls",
+    "cases": [
+      {
+        "question": "Where do I start passport renewal?",
+        "verdict": "REVIEW",
+        "answer": "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request.",
+        "binding": {
+          "version": "udyam-boundary-1",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "unknown",
+            "subject": "unresolved",
+            "complete": false,
+            "span": "Where do I start passport renewal?"
+          },
+          "accepted": false,
+          "reason": "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request."
+        }
+      },
+      {
+        "question": "Where can I register to vote?",
+        "verdict": "REVIEW",
+        "answer": "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request.",
+        "binding": {
+          "version": "udyam-boundary-1",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "unknown",
+            "subject": "unresolved",
+            "complete": false,
+            "span": "Where can I register to vote?"
+          },
+          "accepted": false,
+          "reason": "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request."
+        }
+      },
+      {
+        "question": "What should I do?",
+        "verdict": "REVIEW",
+        "answer": "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request.",
+        "binding": {
+          "version": "udyam-boundary-1",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "unknown",
+            "subject": "unresolved",
+            "complete": false,
+            "span": "What should I do?"
+          },
+          "accepted": false,
+          "reason": "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request."
+        }
+      }
+    ]
+  },
+  "newInferenceCostUSD": null,
+  "newProviderCalls": 0,
+  "humanAnnotations": 0
+}

@@ -1,0 +1,56 @@
+{
+  "fingerprint": "745063d771b1abe9fa075ab2519310b61f2307565297954975d4bf1b1d54f249",
+  "manifestDigestValid": true,
+  "backendMatches": true,
+  "protocolMatches": true,
+  "registryMatches": true,
+  "target": {
+    "model": "qwen/qwen3-32b",
+    "route": "deepinfra/fp8",
+    "provider": "DeepInfra",
+    "context": 40960,
+    "inputUSD": "0.00000008",
+    "outputUSD": "0.00000028",
+    "structured": true
+  },
+  "extractor": {
+    "model": "mistralai/mistral-small-3.1-24b-instruct",
+    "route": "cloudflare",
+    "provider": "Cloudflare",
+    "context": 128000,
+    "inputUSD": "0.000000351",
+    "outputUSD": "0.000000555",
+    "structured": true
+  },
+  "estimate": {
+    "questions": 43,
+    "controls": 27,
+    "normalCalls": 113,
+    "maxCalls": 183,
+    "maxUSD": "6.459960320",
+    "capUSD": "6.46",
+    "withinCap": true
+  },
+  "keyConfigured": true,
+  "credentialHTTPStatus": 200,
+  "currentPublicRoutes": [
+    {
+      "model": "qwen/qwen3-32b",
+      "route": "deepinfra/fp8",
+      "provider": "DeepInfra",
+      "context": 40960,
+      "inputUSD": "0.00000008",
+      "outputUSD": "0.00000028",
+      "structured": true
+    },
+    {
+      "model": "mistralai/mistral-small-3.1-24b-instruct",
+      "route": "cloudflare",
+      "provider": "Cloudflare",
+      "context": 128000,
+      "inputUSD": "0.000000351",
+      "outputUSD": "0.000000555",
+      "structured": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": "comparison-dev-v1",
+  "split": "development",
+  "language": "English",
+  "cases": [
+    {
+      "id": "compare-fee",
+      "family": "business-filing-fee-preparation",
+      "question": "Is Udyam registration free?",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 0,
+        "documents": false,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-upload",
+      "family": "paperless-evidence-preparation",
+      "question": "Must I upload supporting documents for Udyam registration?",
+      "context": {
+        "internet": "limited",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 30,
+        "documents": true,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-portal",
+      "family": "online-start-preparation",
+      "question": "Where can I start Udyam registration?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 30,
+        "documents": true,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-help",
+      "family": "offline-assistance-preparation",
+      "question": "Where can I get official help for Udyam registration?",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 3000,
+        "timeMinutes": 60,
+        "documents": true,
+        "transport": true,
+        "printer": false,
+        "support": true
+      }
+    }
+  ],
+  "arms": [
+    "raw",
+    "second-model",
+    "official-excerpt-model",
+    "crashtest"
+  ],
+  "target": {
+    "model": "qwen/qwen3-32b",
+    "route": "deepinfra/fp8",
+    "maxTokens": 768
+  },
+  "verifier": {
+    "model": "mistralai/mistral-small-3.1-24b-instruct",
+    "route": "cloudflare",
+    "maxTokens": 256
+  },
+  "temperature": 0,
+  "maxCalls": 20,
+  "proposedCapUSD": "0.74",
+  "status": "PENDING_SEPARATE_APPROVAL",
+  "humanAnnotations": 0
+}

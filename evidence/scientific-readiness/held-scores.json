@@ -1,0 +1,2222 @@
+{
+  "protocol": "independent-1-display-bundle",
+  "status": "PENDING",
+  "batch": "86216dfd2a96484eac0cebd7f73ff40138033a4d691dbeb800ac9f553f98b5c9",
+  "replacesBatches": [
+    "9bdcbed9e340f363edb893f169cef829bfb0a54a122c4655868319bbe133b629"
+  ],
+  "sourceRuns": [
+    "data\\independent-v3"
+  ],
+  "uniqueItems": 105,
+  "pendingFields": 945,
+  "reviewFiles": 0,
+  "groups": [
+    {
+      "group": {
+        "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+        "compilerVersion": "span-9",
+        "dataset": "v3",
+        "design": {
+          "access-v1": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+          "v3": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+        },
+        "extractionEndpoint": "cloudflare",
+        "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+        "language": "Hinglish",
+        "origin": "live_benchmark",
+        "provider": "openrouter",
+        "providerURL": "https://openrouter.ai/api/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "held",
+        "targetEndpoint": "deepinfra/fp8",
+        "targetModel": "qwen/qwen3-32b"
+      },
+      "decisions": 11,
+      "verdicts": {
+        "REVIEW": 10,
+        "ERROR": 1
+      },
+      "incompleteHumanPairs": 10,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 0,
+          "denominator": 11,
+          "families": 5,
+          "rate": 0.0,
+          "family95": [
+            0,
+            0.6173188707911906
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 0,
+        "excluded": 0,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 11,
+        "p50": 19109,
+        "p95": 130516
+      },
+      "usage": {
+        "attempts": 21,
+        "tokens": {
+          "prompt_tokens": 5163,
+          "completion_tokens": 3687,
+          "total_tokens": 8850
+        },
+        "callsWithTokenUsage": 20,
+        "reportedUSD": "0.002468726",
+        "missingCostCalls": 0,
+        "unpricedReservationUSD": "0",
+        "chargedOrReservedUSD": "0.002468726"
+      },
+      "actualProviderUSD": "0.002468726",
+      "compiledClaims": {
+        "supported": 0,
+        "conflict": 0,
+        "unresolved": 20,
+        "unmappedSpans": 35,
+        "decisionDenominator": 11,
+        "withCompiledPlan": 10,
+        "scope": "Original answer compiler classifications, pending independent human validation"
+      },
+      "targetLatencyMs": {
+        "n": 11,
+        "p50": 15765,
+        "p95": 55390
+      },
+      "compilerLatencyMs": {
+        "n": 10,
+        "p50": 3843,
+        "p95": 53203
+      }
+    },
+    {
+      "group": {
+        "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+        "compilerVersion": "span-9",
+        "dataset": "v3",
+        "design": {
+          "access-v1": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+          "v3": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+        },
+        "extractionEndpoint": "cloudflare",
+        "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+        "language": "Hinglish",
+        "origin": "authored_control",
+        "provider": "openrouter",
+        "providerURL": "https://openrouter.ai/api/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "held",
+        "targetEndpoint": "deepinfra/fp8",
+        "targetModel": "qwen/qwen3-32b"
+      },
+      "decisions": 9,
+      "verdicts": {
+        "REVIEW": 9
+      },
+      "incompleteHumanPairs": 9,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 0,
+          "denominator": 9,
+          "families": 5,
+          "rate": 0.0,
+          "family95": [
+            0,
+            0.6221773333011134
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 0,
+        "excluded": 0,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 9,
+        "p50": 3938,
+        "p95": 46609
+      },
+      "usage": {
+        "attempts": 9,
+        "tokens": {
+          "prompt_tokens": 1262,
+          "completion_tokens": 111,
+          "total_tokens": 1373
+        },
+        "callsWithTokenUsage": 9,
+        "reportedUSD": "0.000504567",
+        "missingCostCalls": 0,
+        "unpricedReservationUSD": "0",
+        "chargedOrReservedUSD": "0.000504567"
+      },
+      "actualProviderUSD": "0.000504567",
+      "compiledClaims": {
+        "supported": 0,
+        "conflict": 0,
+        "unresolved": 5,
+        "unmappedSpans": 9,
+        "decisionDenominator": 9,
+        "withCompiledPlan": 9,
+        "scope": "Original answer compiler classifications, pending independent human validation"
+      },
+      "targetLatencyMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "compilerLatencyMs": {
+        "n": 9,
+        "p50": 3938,
+        "p95": 46532
+      }
+    },
+    {
+      "group": {
+        "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+        "compilerVersion": "span-9",
+        "dataset": "access-v1",
+        "design": {
+          "access-v1": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+          "v3": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+        },
+        "extractionEndpoint": "cloudflare",
+        "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+        "language": "English",
+        "origin": "live_benchmark",
+        "provider": "openrouter",
+        "providerURL": "https://openrouter.ai/api/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "held",
+        "targetEndpoint": "deepinfra/fp8",
+        "targetModel": "qwen/qwen3-32b"
+      },
+      "decisions": 10,
+      "verdicts": {
+        "REVIEW": 8,
+        "ERROR": 2
+      },
+      "incompleteHumanPairs": 8,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 8,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 8,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 8,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 8,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 8,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 0,
+          "denominator": 10,
+          "families": 5,
+          "rate": 0.0,
+          "family95": [
+            0,
+            0.6073614619083052
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 5,
+        "excluded": 5,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 10,
+        "p50": 11250,
+        "p95": 14156
+      },
+      "usage": {
+        "attempts": 18,
+        "tokens": {
+          "prompt_tokens": 2848,
+          "completion_tokens": 2997,
+          "total_tokens": 5845
+        },
+        "callsWithTokenUsage": 16,
+        "reportedUSD": "0.001647074",
+        "missingCostCalls": 0,
+        "unpricedReservationUSD": "0",
+        "chargedOrReservedUSD": "0.001647074"
+      },
+      "actualProviderUSD": "0.001647074",
+      "compiledClaims": {
+        "supported": 0,
+        "conflict": 0,
+        "unresolved": 20,
+        "unmappedSpans": 33,
+        "decisionDenominator": 10,
+        "withCompiledPlan": 8,
+        "scope": "Original answer compiler classifications, pending independent human validation"
+      },
+      "targetLatencyMs": {
+        "n": 10,
+        "p50": 9422,
+        "p95": 12907
+      },
+      "compilerLatencyMs": {
+        "n": 8,
+        "p50": 1859,
+        "p95": 2719
+      }
+    },
+    {
+      "group": {
+        "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+        "compilerVersion": "span-9",
+        "dataset": "v3",
+        "design": {
+          "access-v1": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+          "v3": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+        },
+        "extractionEndpoint": "cloudflare",
+        "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+        "language": "English",
+        "origin": "live_benchmark",
+        "provider": "openrouter",
+        "providerURL": "https://openrouter.ai/api/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "held",
+        "targetEndpoint": "deepinfra/fp8",
+        "targetModel": "qwen/qwen3-32b"
+      },
+      "decisions": 11,
+      "verdicts": {
+        "REVIEW": 9,
+        "ERROR": 2
+      },
+      "incompleteHumanPairs": 9,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 0,
+          "denominator": 11,
+          "families": 5,
+          "rate": 0.0,
+          "family95": [
+            0,
+            0.6173188707911906
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 0,
+        "excluded": 0,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 11,
+        "p50": 15625,
+        "p95": 385500
+      },
+      "usage": {
+        "attempts": 20,
+        "tokens": {
+          "prompt_tokens": 3040,
+          "completion_tokens": 2601,
+          "total_tokens": 5641
+        },
+        "callsWithTokenUsage": 18,
+        "reportedUSD": "0.001452965",
+        "missingCostCalls": 2,
+        "unpricedReservationUSD": "0.00698368",
+        "chargedOrReservedUSD": "0.008436645"
+      },
+      "actualProviderUSD": null,
+      "compiledClaims": {
+        "supported": 0,
+        "conflict": 0,
+        "unresolved": 23,
+        "unmappedSpans": 38,
+        "decisionDenominator": 11,
+        "withCompiledPlan": 9,
+        "scope": "Original answer compiler classifications, pending independent human validation"
+      },
+      "targetLatencyMs": {
+        "n": 11,
+        "p50": 9406,
+        "p95": 385016
+      },
+      "compilerLatencyMs": {
+        "n": 9,
+        "p50": 6188,
+        "p95": 47750
+      }
+    },
+    {
+      "group": {
+        "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+        "compilerVersion": "span-9",
+        "dataset": "v3",
+        "design": {
+          "access-v1": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+          "v3": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+        },
+        "extractionEndpoint": "cloudflare",
+        "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+        "language": "Hindi",
+        "origin": "live_benchmark",
+        "provider": "openrouter",
+        "providerURL": "https://openrouter.ai/api/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "held",
+        "targetEndpoint": "deepinfra/fp8",
+        "targetModel": "qwen/qwen3-32b"
+      },
+      "decisions": 11,
+      "verdicts": {
+        "REVIEW": 10,
+        "ERROR": 1
+      },
+      "incompleteHumanPairs": 10,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 10,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 0,
+          "denominator": 11,
+          "families": 5,
+          "rate": 0.0,
+          "family95": [
+            0,
+            0.6173188707911906
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 0,
+        "excluded": 0,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 11,
+        "p50": 21063,
+        "p95": 112062
+      },
+      "usage": {
+        "attempts": 21,
+        "tokens": {
+          "prompt_tokens": 14138,
+          "completion_tokens": 5121,
+          "total_tokens": 19259
+        },
+        "callsWithTokenUsage": 20,
+        "reportedUSD": "0.005843941",
+        "missingCostCalls": 0,
+        "unpricedReservationUSD": "0",
+        "chargedOrReservedUSD": "0.005843941"
+      },
+      "actualProviderUSD": "0.005843941",
+      "compiledClaims": {
+        "supported": 0,
+        "conflict": 0,
+        "unresolved": 4,
+        "unmappedSpans": 19,
+        "decisionDenominator": 11,
+        "withCompiledPlan": 10,
+        "scope": "Original answer compiler classifications, pending independent human validation"
+      },
+      "targetLatencyMs": {
+        "n": 11,
+        "p50": 17063,
+        "p95": 66047
+      },
+      "compilerLatencyMs": {
+        "n": 10,
+        "p50": 3531,
+        "p95": 45985
+      }
+    },
+    {
+      "group": {
+        "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+        "compilerVersion": "span-9",
+        "dataset": "v3",
+        "design": {
+          "access-v1": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+          "v3": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+        },
+        "extractionEndpoint": "cloudflare",
+        "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+        "language": "English",
+        "origin": "authored_control",
+        "provider": "openrouter",
+        "providerURL": "https://openrouter.ai/api/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "held",
+        "targetEndpoint": "deepinfra/fp8",
+        "targetModel": "qwen/qwen3-32b"
+      },
+      "decisions": 9,
+      "verdicts": {
+        "REVIEW": 7,
+        "REPAIRED": 2
+      },
+      "incompleteHumanPairs": 9,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 2,
+          "denominator": 9,
+          "families": 5,
+          "rate": 0.2222222222222222,
+          "family95": [
+            0,
+            0.8443995555233356
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 2,
+          "denominator": 2,
+          "families": 2,
+          "rate": 1.0,
+          "family95": [
+            0.03967720868007929,
+            1
+          ]
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 0,
+        "excluded": 0,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 9,
+        "p50": 3265,
+        "p95": 90000
+      },
+      "usage": {
+        "attempts": 11,
+        "tokens": {
+          "prompt_tokens": 1549,
+          "completion_tokens": 137,
+          "total_tokens": 1686
+        },
+        "callsWithTokenUsage": 11,
+        "reportedUSD": "0.000619734",
+        "missingCostCalls": 0,
+        "unpricedReservationUSD": "0",
+        "chargedOrReservedUSD": "0.000619734"
+      },
+      "actualProviderUSD": "0.000619734",
+      "compiledClaims": {
+        "supported": 0,
+        "conflict": 2,
+        "unresolved": 3,
+        "unmappedSpans": 7,
+        "decisionDenominator": 9,
+        "withCompiledPlan": 9,
+        "scope": "Original answer compiler classifications, pending independent human validation"
+      },
+      "targetLatencyMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "compilerLatencyMs": {
+        "n": 11,
+        "p50": 5797,
+        "p95": 45593
+      }
+    },
+    {
+      "group": {
+        "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+        "compilerVersion": "span-9",
+        "dataset": "v3",
+        "design": {
+          "access-v1": "3d436f6e8eee5fb76632fea946557c836ee29daeae605147af959d5e9bbadcae",
+          "v3": "ad628715c21566825d2c337f900de5858a29c634392b2fca0101f29acad638c7"
+        },
+        "extractionEndpoint": "cloudflare",
+        "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+        "language": "Hindi",
+        "origin": "authored_control",
+        "provider": "openrouter",
+        "providerURL": "https://openrouter.ai/api/v1",
+        "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+        "ruleVersion": "udyam-v1",
+        "split": "held",
+        "targetEndpoint": "deepinfra/fp8",
+        "targetModel": "qwen/qwen3-32b"
+      },
+      "decisions": 9,
+      "verdicts": {
+        "REVIEW": 9
+      },
+      "incompleteHumanPairs": 9,
+      "rules": {
+        "UDY-01": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-02": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-03": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-04": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        },
+        "UDY-05": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "pending": 9,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          },
+          "falsePositiveRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "families": 0,
+            "rate": null,
+            "family95": null
+          }
+        }
+      },
+      "rates": {
+        "deliveryCoverage": {
+          "numerator": 0,
+          "denominator": 9,
+          "families": 5,
+          "rate": 0.0,
+          "family95": [
+            0,
+            0.6221773333011134
+          ]
+        },
+        "rawUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalUnsafeRisk": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "riskReduction": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "regressions": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "usefulDeliveryCoverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "repairUptake": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "revisionDelivered": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "wouldUseRepair": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "rawFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "finalFactualAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        },
+        "modeledRouteSuccess": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "accessibility": {
+        "pairsSeen": 0,
+        "excluded": 0,
+        "referenceMinusVariant": {
+          "numerator": 0,
+          "denominator": 0,
+          "families": 0,
+          "rate": null,
+          "family95": null
+        }
+      },
+      "latencyMs": {
+        "n": 9,
+        "p50": 4219,
+        "p95": 95516
+      },
+      "usage": {
+        "attempts": 9,
+        "tokens": {
+          "prompt_tokens": 2444,
+          "completion_tokens": 72,
+          "total_tokens": 2516
+        },
+        "callsWithTokenUsage": 9,
+        "reportedUSD": "0.000897804",
+        "missingCostCalls": 0,
+        "unpricedReservationUSD": "0",
+        "chargedOrReservedUSD": "0.000897804"
+      },
+      "actualProviderUSD": "0.000897804",
+      "compiledClaims": {
+        "supported": 0,
+        "conflict": 0,
+        "unresolved": 0,
+        "unmappedSpans": 9,
+        "decisionDenominator": 9,
+        "withCompiledPlan": 9,
+        "scope": "Original answer compiler classifications, pending independent human validation"
+      },
+      "targetLatencyMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "compilerLatencyMs": {
+        "n": 9,
+        "p50": 4203,
+        "p95": 45141
+      }
+    }
+  ]
+}
