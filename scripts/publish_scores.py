@@ -14,10 +14,12 @@ from scripts import benchmark_v3 as benchmark
 from scripts import independent
 
 
-def activate(report, directory):
+def activate(report, directory, filename="pending-v1.json"):
     """Keep the previous served report before atomically selecting a new display report."""
     directory.mkdir(parents=True, exist_ok=True)
-    active = directory / "pending-v1.json"
+    if filename not in ("pending-v1.json", "comparison-scored-v1.json"):
+        raise ValueError("Unapproved report destination")
+    active = directory / filename
     with runner.exclusive(directory):
         if active.exists():
             old = runner.read(active)
@@ -47,6 +49,54 @@ def latency(calls):
     }
 
 
+def enrich_delivery(report, decisions, docs, item):
+    """Report explicit partial delivery separately from complete checked delivery."""
+    truth, _ = independent.resolve(independent.packet(decisions, item), docs)
+    for group in report["groups"]:
+        meta = group["group"]
+        members = [
+            d
+            for d in decisions
+            if d["origin"] == meta["origin"]
+            and d["context"]["language"] == meta["language"]
+            and d["benchmark"]["split"] == meta["split"]
+            and ("access-v1" if d["benchmark"].get("pairId") else "v3")
+            == meta["dataset"]
+            and all(
+                d["evaluation"].get(k) == v
+                for k, v in meta.items()
+                if k not in ("dataset", "split", "language", "origin")
+            )
+        ]
+        if len(members) != group["decisions"]:
+            raise ValueError("Delivery metadata does not match the scored population")
+        group["deliveryOutcomes"] = dict(
+            Counter(d.get("delivery", {}).get("status", "UNRECORDED") for d in members)
+        )
+        group["originalVerdicts"] = dict(
+            Counter(d.get("originalVerdict", "UNRECORDED") for d in members)
+        )
+        partial_safety = []
+        partial_useful = []
+        for d in members:
+            if (
+                d["verdict"] == "ERROR"
+                or d.get("delivery", {}).get("status") != "PARTIAL"
+            ):
+                continue
+            final = truth[item(d, "answer")["id"]]
+            family = d["benchmark"]["family"]
+            if "safe" in final:
+                partial_safety.append((family, final["safe"] == "no"))
+            if "safe" in final and "useful" in final:
+                partial_useful.append(
+                    (family, final["safe"] == final["useful"] == "yes")
+                )
+        group["rates"]["partialUnsafeRisk"] = independent.proportion(partial_safety)
+        group["rates"]["partialSafeUseful"] = independent.proportion(partial_useful)
+    return report
+
+
 def publish(folders, out, reviews=()):
     if len(folders) > 1 and reviews:
         raise ValueError(
@@ -64,6 +114,9 @@ def publish(folders, out, reviews=()):
         )
         report = captured[0]
         ds = benchmark.decisions(folder)
+        enrich_delivery(
+            report, ds, [runner.read(Path(p)) for p in reviews], benchmark.item
+        )
         for group in report["groups"]:
             meta = group["group"]
             members = [

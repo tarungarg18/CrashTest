@@ -7,7 +7,7 @@ import httpx
 
 from . import config as cfg
 from . import router
-from .models import safe_text
+from .models import PRIVATE, safe_text
 
 slots = threading.BoundedSemaphore(1)
 benchmark_policy = ContextVar("benchmark_policy", default=None)
@@ -41,7 +41,9 @@ def _check_benchmark(policy, record, ledger):
 
 
 class ProviderError(Exception):
-    pass
+    def __init__(self, message, code="OPERATIONAL_UNCLASSIFIED"):
+        super().__init__(message)
+        self.code = code
 
 
 def status():
@@ -134,12 +136,16 @@ def call(messages, ledger, schema=None):
         )
         record["status"] = res.status_code
         if res.status_code != 200:
-            raise ProviderError(f"provider HTTP {res.status_code}")
-        obj = res.json()
+            raise ProviderError(f"provider HTTP {res.status_code}", "HTTP_STATUS")
+        try:
+            obj = res.json()
+        except ValueError as exc:
+            raise ProviderError("invalid provider JSON", "OUTPUT_INVALID_JSON") from exc
         record.update(
             responseId=obj.get("id"),
             actualProvider=obj.get("provider"),
             costUSD=(obj.get("usage") or {}).get("cost"),
+            usage=obj.get("usage"),
         )
         if policy and obj.get("model") != body["model"]:
             raise ProviderError("Unverified response model")
@@ -150,8 +156,18 @@ def call(messages, ledger, schema=None):
             raise ProviderError("unverified model or provider")
         answer = obj["choices"][0]["message"]["content"]
         if not isinstance(answer, str) or len(answer) > 5000:
-            raise ProviderError("invalid response")
-        safe_text(answer)
+            raise ProviderError("invalid response", "OUTPUT_INVALID_ENVELOPE")
+        try:
+            safe_text(answer)
+        except ValueError as exc:
+            code = (
+                "OUTPUT_IDENTIFIER_PATTERN"
+                if PRIVATE.search(answer)
+                else "OUTPUT_INVALID_TEXT"
+            )
+            raise ProviderError(
+                "invalid or sensitive model output withheld", code
+            ) from exc
         record.update(
             output=answer,
             model=obj.get("model"),
@@ -159,14 +175,22 @@ def call(messages, ledger, schema=None):
             usage=obj.get("usage"),
         )
         if schema and record["finish"] != "stop":
-            raise ProviderError("incomplete extraction")
+            raise ProviderError("incomplete extraction", "STRUCTURED_INCOMPLETE")
         return answer
+    except ProviderError as exc:
+        record["errorCode"] = exc.code
+        raise
     except httpx.TimeoutException:
-        raise ProviderError("provider timeout")
+        record["errorCode"] = "TRANSPORT_TIMEOUT"
+        raise ProviderError("provider timeout", "TRANSPORT_TIMEOUT")
     except httpx.HTTPError:
-        raise ProviderError("provider unavailable")
+        record["errorCode"] = "TRANSPORT_CONNECTION"
+        raise ProviderError("provider unavailable", "TRANSPORT_CONNECTION")
     except (ValueError, TypeError, IndexError, KeyError, AttributeError):
-        raise ProviderError("invalid or sensitive model output withheld")
+        record["errorCode"] = "OUTPUT_INVALID_ENVELOPE"
+        raise ProviderError(
+            "invalid or sensitive model output withheld", "OUTPUT_INVALID_ENVELOPE"
+        )
     finally:
         slots.release()
         record["elapsedMs"] = round((time.monotonic() - t) * 1000)

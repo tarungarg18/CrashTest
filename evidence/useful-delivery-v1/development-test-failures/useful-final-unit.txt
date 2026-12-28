@@ -1,0 +1,38 @@
+....F........................                                            [100%]
+================================== FAILURES ===================================
+_____________ test_new_validation_adapter_binds_authored_question _____________
+
+transport = [{'model': 'qwen/qwen3-32b', 'messages': [{'role': 'system', 'content': "Answer the user's Udyam registration preparat...}, {'role': 'user', 'content': '{"0": "Open the official Udyam portal."}'}], 'temperature': 0, 'max_tokens': 256, ...}]
+tmp_path = WindowsPath('C:/Users/HP/AppData/Local/Temp/pytest-of-HP/pytest-57/test_new_validation_adapter_bi0')
+
+    def test_new_validation_adapter_binds_authored_question(transport, tmp_path):
+        from scripts import validation_next
+
+        cs = [dict(study.cases()[0], split="held")]
+        cs.append(
+            {
+                "id": "synthetic-unsupported-control",
+                "family": "synthetic-scope",
+                "split": "held",
+                "kind": "control",
+                "question": "Where can I renew a passport?",
+                "text": "Open the official Udyam portal.",
+                "context": cs[0]["context"],
+            }
+        )
+        out = tmp_path / "new-validation"
+        m = validation_next.plan(cs, out)
+        done = validation_next.execute(cs, out, m, m["approval"])
+        assert done["remaining"] == 0 and not done["uncertain"]
+        ds = io.records(out, m)
+        wrong = ds["synthetic-unsupported-control"]
+        assert wrong["question"] == cs[1]["question"] and wrong["scopeBlocked"]
+>       assert wrong["delivery"]["status"] == "WITHHELD" and not wrong["calls"]
+E       AssertionError: assert ('WITHHELD' == 'WITHHELD'
+E
+E           WITHHELD and not [{'role': 'compiler', 'request': {'model': 'mistralai/mistral-small-3.1-24b-instruct', 'messages': [{'role': 'system',...}], 'temperature': 0, 'max_tokens': 256, ...}, 'at': '2026-12-28T18:57:41.218494+00:00', 'adapter': 'openrouter', ...}])
+
+tests\test_comparison_run.py:186: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_comparison_run.py::test_new_validation_adapter_binds_authored_question
+1 failed, 28 passed in 5.61s

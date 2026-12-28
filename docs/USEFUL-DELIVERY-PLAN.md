@@ -1,0 +1,9 @@
+# Reliability and useful delivery revision
+
+1. Preserve rc.2 and all v3 held artifacts by hash, retain a frozen checkout for scoring/review, and inventory only explicitly allowlisted development recordings. No held content is used for implementation decisions.
+2. Record a development-only before report and failure taxonomy. Distinguish observed operational/compiler signals from human judgments. Inspect mismatches and build authored positive and adversarial regressions before widening recognition.
+3. Implement bounded clause improvements and provider diagnostics. Add independently checked limited delivery using the shared compiler, scope binder, source observations and resource model. Keep the original assessment separate, the verdict conservative and unmet question coverage explicit. Do not activate unreviewed languages.
+4. Validate the existing four-arm comparator with checkpointing, journals, spending bounds, blind forms and real-label import. Preserve the original declaration and quote; any revised implementation requires a fresh execution fingerprint and explicit approval. No paid calls during development.
+5. Obtain public model metadata for explicit stronger alternatives and predeclare fixed development comparisons. Quote all calls and require separate approval before inference. Model selection requires independent quality evidence, not PASS counts.
+6. After development is final, seal a separate new evaluation without executing or tuning on its cases. Freeze the revised backend, runner and protocol. Compare old and revised verifiers on identical available responses; retain genuine requests and controls separately.
+7. Run backend, browser, production build and historical replay checks, update evidence, README, limitations and jury demonstrations. Report partial guidance separately from complete verified delivery. Human review and paid experiments remain pending until real inputs and approvals arrive.

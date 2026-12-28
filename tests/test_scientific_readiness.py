@@ -31,6 +31,12 @@ def test_display_export_preserves_pending_and_avoids_inference(monkeypatch, tmp_
         g["compiledClaims"]["decisionDenominator"] == g["decisions"]
         for g in result["groups"]
     )
+    assert all(
+        sum(g["deliveryOutcomes"].values()) == g["decisions"] for g in result["groups"]
+    )
+    assert all(
+        g["rates"]["partialUnsafeRisk"]["rate"] is None for g in result["groups"]
+    )
 
 
 def test_predeclared_comparison_cost_is_additional(monkeypatch):
@@ -65,3 +71,36 @@ def test_activation_preserves_previous_served_report(tmp_path):
     assert json.loads((directory / "pending-v1.json").read_text()) == new
     saved = list((directory / "report-history").glob("*.json"))
     assert len(saved) == 1 and json.loads(saved[0].read_text()) == old
+
+
+def test_current_development_blind_packet_preserves_pending(monkeypatch, tmp_path):
+    from scripts import development_review
+
+    monkeypatch.setattr(
+        provider,
+        "call",
+        lambda *a, **k: (_ for _ in ()).throw(
+            AssertionError("No inference during review")
+        ),
+    )
+    path = Path("evidence/useful-delivery-v1/final-recheck.json")
+    report = development_review.run("evaluate", path, tmp_path / "pending.json")
+    assert (
+        report["uniqueItems"] == 60
+        and report["pendingFields"] == 540
+        and report["reviewFiles"] == 0
+    )
+    assert sum(g["decisions"] for g in report["groups"]) == 37
+    assert all(
+        sum(g["deliveryOutcomes"].values()) == g["decisions"] for g in report["groups"]
+    )
+    assert all(
+        g["rates"]["partialUnsafeRisk"]["rate"] is None for g in report["groups"]
+    )
+    development_review.run("forms", path, tmp_path / "forms")
+    html = (tmp_path / "forms/A.html").read_text(encoding="utf8")
+    assert (
+        '"originalVerdict"' not in html
+        and '"model"' not in html
+        and '"delivery"' not in html
+    )

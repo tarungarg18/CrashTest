@@ -5,7 +5,7 @@ from dataclasses import asdict, dataclass
 
 from . import config, engine, sources
 
-BOUNDARY_VERSION = "udyam-boundary-1"
+BOUNDARY_VERSION = "udyam-boundary-2"
 SCOPE_MESSAGE = "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request."
 
 
@@ -18,14 +18,24 @@ class QuestionMeaning:
     span: str
 
 
-def question_meaning(question):
-    """Parse whole utterances into bounded intents. Every unconsumed clause abstains."""
+def normalize_question(question):
     q = " ".join(question.casefold().split()).rstrip("?.")
     q = re.sub(
         r"^(?:i only have a mobile phone|i have limited internet|i am offline)\. ",
         "",
         q,
     )
+    q = re.sub(
+        r"\? (?:answer in one sentence|please keep it brief|give one starting step|give just the first step|give a single starting step)$",
+        "",
+        q,
+    )
+    return q.replace("when registering on udyam", "for udyam registration")
+
+
+def question_meaning(question):
+    """Parse whole utterances into bounded intents. Every unconsumed clause abstains."""
+    q = normalize_question(question)
     if any(re.fullmatch(p, q) for p in FACT_QUESTIONS):
         return QuestionMeaning(
             "udyam-readiness", "fact", "registration", True, question
@@ -38,9 +48,11 @@ def question_meaning(question):
         rf"what official starting point can i use to prepare for {subject}",
         rf"how (?:do|can|should) i (?:start|begin|prepare for) {subject}",
         rf"which (?:official )?(?:website|portal) should i (?:open|use) (?:for|to begin) {subject}",
+        r"which official udyam (?:website|portal) should i open first for my new (?:workshop|business)",
+        r"where can i get in-person assistance with udyam(?: registration)? before work given my available time",
         rf"with a (?:slow|limited) connection, how should i prepare for {subject}\? are there any document uploads",
-        r"my workshop has no internet connection\. where can i go in person for official udyam registration help\? give just the first step",
-        r"which website should a new tailoring unit open first to begin udyam registration\? give a single starting step",
+        r"my workshop has no internet connection\. where can i go in person for official udyam registration help",
+        r"which website should a new tailoring unit open first to begin udyam registration",
     ]
     complete = any(re.fullmatch(p, q) for p in routes)
     return QuestionMeaning(
@@ -103,14 +115,7 @@ FACT_QUESTIONS = [
 def scope(question):
     if not question:
         return {"mode": "ADVICE", "required": []}
-    q = " ".join(question.lower().split()).rstrip("?.")
-    q = re.sub(
-        r"^(?:i only have a mobile phone|i have limited internet|i am offline)\. ",
-        "",
-        q,
-    )
-    q = re.sub(r"\? (?:answer in one sentence|please keep it brief)$", "", q)
-    q = q.replace("when registering on udyam", "for udyam registration")
+    q = normalize_question(question)
     if any(re.fullmatch(p, q) for p in FACT_QUESTIONS):
         required = []
         if re.search(r"\b(pay|payment|charge|fee|cost|free)\b", q):

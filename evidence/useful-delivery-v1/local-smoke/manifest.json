@@ -1,0 +1,50 @@
+{
+  "protocol": "Fixed three development questions; no paid provider, no retries or outcome-based selection",
+  "provider": {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "provider": "local",
+    "extractor": "qwen2.5-1.5b-instruct-q4_k_m",
+    "keyConfigured": false,
+    "cloud": false,
+    "status": "ready",
+    "version": "udyam-v1",
+    "maxCalls": 60,
+    "timeout": 90
+  },
+  "rows": [
+    {
+      "http": 200,
+      "decisionId": "D-8aa71f1950774d458e8cadf3b26e2a59",
+      "verdict": "REVIEW",
+      "originalVerdict": "REVIEW",
+      "delivery": "PARTIAL",
+      "appRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+      "origin": "live_app",
+      "calls": 2,
+      "elapsedMs": 2047
+    },
+    {
+      "http": 200,
+      "decisionId": "D-50e72b6f9c7742e19a0d40d03366db75",
+      "verdict": "REVIEW",
+      "originalVerdict": "REVIEW",
+      "delivery": "PARTIAL",
+      "appRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+      "origin": "live_app",
+      "calls": 2,
+      "elapsedMs": 2172
+    },
+    {
+      "http": 200,
+      "decisionId": "D-23f19f852c4b4a84846c518fd9ba7bcd",
+      "verdict": "REVIEW",
+      "originalVerdict": "REVIEW",
+      "delivery": "PARTIAL",
+      "appRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+      "origin": "live_app",
+      "calls": 2,
+      "elapsedMs": 2422
+    }
+  ],
+  "paidCalls": 0
+}

@@ -5,7 +5,7 @@ import uuid
 
 from . import compiler as cmp
 from . import config as cfg
-from . import engine, provider, sources
+from . import delivery, diagnostics, engine, provider, sources
 from .languages import localize
 from .models import CONTROLS
 from .scope import SCOPE_MESSAGE, bind
@@ -95,6 +95,7 @@ def decide(
         "checklist": [],
         "answer": "",
         "verdict": "ERROR",
+        "originalVerdict": "ERROR",
         "portal": cfg.PORTAL,
     }
     if req.workflowId != sources.REGISTRY["id"]:
@@ -107,7 +108,10 @@ def decide(
             elapsedMs=0,
             providerMs=0,
             verificationMs=0,
+            originalVerdict="REVIEW",
         )
+        delivery.attach(result, req, [])
+        result["diagnostics"] = diagnostics.classify(result)
         return result
     try:
         if raw is None:
@@ -184,6 +188,14 @@ def decide(
             or modeled["classification"] == "AVOIDABLE"
         )
         result["originalUnknowns"] = unknown.copy()
+        result["originalVerdict"] = (
+            "PASS"
+            if valid
+            and not unknown
+            and plan["findings"]
+            and all(f["status"] == "SUPPORTED" for f in plan["findings"])
+            else "REVIEW"
+        )
         if (
             valid
             and conflict
@@ -310,8 +322,11 @@ def decide(
     except provider.ProviderError as exc:
         result.update(
             unknowns=[str(exc)],
+            operationalError=exc.code,
             answer="The assistant could not respond. No unchecked advice was delivered.",
         )
+    delivery.attach(result, req, rows or [])
+    result["diagnostics"] = diagnostics.classify(result)
     result["elapsedMs"] = round((time.monotonic() - start) * 1000)
     result["providerMs"] = sum(c["elapsedMs"] for c in ledger)
     result["verificationMs"] = result["elapsedMs"] - result["providerMs"]

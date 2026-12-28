@@ -1,0 +1,11 @@
+# Preserve byte-level frozen backend identities on every checkout.
+backend/*.py text eol=crlf
+backend/__init__.py text eol=lf
+backend/delivery.py text eol=lf
+backend/diagnostics.py text eol=lf
+backend/jobs.py text eol=lf
+backend/language_scope.py text eol=lf
+backend/languages.py text eol=lf
+backend/operations.py text eol=lf
+backend/search.py text eol=lf
+backend/store.py text eol=lf

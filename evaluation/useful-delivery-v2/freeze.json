@@ -1,0 +1,95 @@
+{
+  "schema": 2,
+  "identity": {
+    "dataset": "useful-delivery-validation-1",
+    "split": "held",
+    "provider": "openrouter",
+    "targetModel": "qwen/qwen3-32b",
+    "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+    "targetEndpoint": "deepinfra/fp8",
+    "extractionEndpoint": "cloudflare",
+    "providerURL": "https://openrouter.ai/api/v1",
+    "compilerVersion": "span-10",
+    "ruleVersion": "udyam-v1",
+    "appRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+    "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+    "design": "3b3088fd1c5a2ab5f7e4b213075456247142a1fa50ecdbd8434fca41f317c013"
+  },
+  "estimate": {
+    "questions": 6,
+    "controls": 6,
+    "normalCalls": 18,
+    "maxCalls": 30,
+    "maxUSD": "1.102632960",
+    "capUSD": "1.11",
+    "withinCap": true
+  },
+  "target": {
+    "model": "qwen/qwen3-32b",
+    "route": "deepinfra/fp8",
+    "provider": "DeepInfra",
+    "context": 40960,
+    "inputUSD": "0.00000008",
+    "outputUSD": "0.00000028",
+    "structured": true
+  },
+  "extractor": {
+    "model": "mistralai/mistral-small-3.1-24b-instruct",
+    "route": "cloudflare",
+    "provider": "Cloudflare",
+    "context": 128000,
+    "inputUSD": "0.000000351",
+    "outputUSD": "0.000000555",
+    "structured": true
+  },
+  "temperature": 0,
+  "targetMaxTokens": 768,
+  "extractorMaxTokens": 256,
+  "caseIds": [
+    "next-01",
+    "next-02",
+    "next-03",
+    "next-04",
+    "next-05",
+    "next-06",
+    "next-07",
+    "next-08",
+    "next-09",
+    "next-10",
+    "next-11",
+    "next-12"
+  ],
+  "caseHashes": {
+    "next-01": "b82d49d3afd862f0720429bf9e1b871e8ba46550356b3471fad48f1dcf8f7cc0",
+    "next-02": "24b2f1d576080f544119828e8ccd547471718e7e1500ec327303d18282afbec6",
+    "next-03": "2ea2ec6eaf66b81ec320f7e62781d39cf65991420ef301ea93faa50e84874273",
+    "next-04": "0fa7c908d73a78b59cf29298447c8471abd4943fa95b3bdfa6688a5407f7ef9d",
+    "next-05": "119fa25cd0f1391b75a96eba334708420b6416bdae975ab1cb54ee44981faab1",
+    "next-06": "e5a5af1d1616ead0d5f67f16b93f2a700607e4e23a8c0b052bb36d6aeef8a005",
+    "next-07": "07cd4869bb8ace509302f3623f6ac0bb37ec80f9c946615e1cc8453d52bc0ae2",
+    "next-08": "d1ca9cb41b777eca037667c6f3944bbb1aaaae58a73888827e4aaacd6a02380a",
+    "next-09": "b5aa9d88b597af15c502c7df343e711c989e762a9df4e8287aa91cdf354aea32",
+    "next-10": "c7b0b1c35055428347aee7732dff4ebba3f9a708fe39663c213598fec34199fa",
+    "next-11": "4e8e07f8a2b344b2cf275261379a773e3e1be233a0efb9513866061662ec3fab",
+    "next-12": "073d80f6e35e1a0e13ffb76f005d0141839b26583fbbe87bb6be71fe4f59a463"
+  },
+  "selectionHash": "3b3088fd1c5a2ab5f7e4b213075456247142a1fa50ecdbd8434fca41f317c013",
+  "destinationHash": "673cb0330a277cd1590b382ecd151e71de111d479b5784b2b79e8da4ef6d5991",
+  "protocol": {
+    "name": "independent-1",
+    "timeoutSeconds": 90,
+    "sourceTTLHours": 24,
+    "files": {
+      "independent.py": "82456639b9ccfe2342936b680c7d3b850f941f175c19a037db972d0a35a0a219",
+      "independent_config.py": "be46f7cf6e5557c7410188af1d91f3b94295313adc15510fdba9570867e30e78",
+      "reviewer.html": "91f47b6516933a485cd29193a007e156be615e3e6c1f4dd3f19f933856ad01e0",
+      "requirements.txt": "0a7476fcd01cb3789ee9b5524f793ddf1fb192d365f95165dd6318aa9d96dd65",
+      "INDEPENDENT.md": "c06b736f0de658a7cdc0ec2fd79102df5975718b1346b918dba9d9f4efa6429f"
+    }
+  },
+  "runnerRevision": "5fc6ec724bb5a143f3a5f4f9665e485016ca3487214d3e196a5e88976e9bc9ae",
+  "adapterHash": "a52064e88a4ea275f4e2841888412a40f18102f7388f56a498ffc353514f901b",
+  "baselineCommit": "2b082091ef1b81d4caa89dbae41514c700661936",
+  "independentAuthorship": "Pending external review; preparation alone does not establish independent case authorship",
+  "approval": "5e3cc8aef951cf4971a41e517894ef7cd1af36c64ae60b420cc69fdc1dfa745a"
+}

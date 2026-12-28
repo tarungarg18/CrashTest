@@ -7,7 +7,7 @@ from backend import provider, router
 
 @pytest.fixture
 def cloud(monkeypatch):
-    a, b = router.MODELS
+    a, b = "qwen/qwen3-32b", "mistralai/mistral-small-3.1-24b-instruct"
     for k, v in {
         "PROVIDER": "openrouter",
         "CLOUD": True,

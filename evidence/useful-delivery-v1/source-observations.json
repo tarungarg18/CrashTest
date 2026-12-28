@@ -1,0 +1,31 @@
+{
+  "origin": "live_source_smoke",
+  "at": "2026-12-28T18:39:00.833586+00:00",
+  "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+  "current": true,
+  "observations": [
+    {
+      "sourceId": "home",
+      "url": "https://www.udyamregistration.gov.in/",
+      "finalUrl": "https://www.udyamregistration.gov.in/",
+      "observedAt": "2026-12-28T18:38:59.568027+00:00",
+      "status": 200,
+      "sha256": "9986e31a3491382960c38212424fe2924c0cd64802503f24761cf4bee2a55d40",
+      "state": "current",
+      "mode": "live",
+      "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+    },
+    {
+      "sourceId": "important",
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "observedAt": "2026-12-28T18:39:00.333568+00:00",
+      "status": 200,
+      "sha256": "facc2308d78ffab4f2ab379d1814fbf39cf29cfaaaa9976ea3eb4f6b7b1f9d72",
+      "state": "current",
+      "mode": "live",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    }
+  ],
+  "providerCalls": 0
+}

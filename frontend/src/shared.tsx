@@ -367,6 +367,11 @@ export function Delivery({
     JSON.parse(localStorage.getItem(k) || "[]"),
   );
   const text = [
+    ...(d.delivery?.status === "PARTIAL"
+      ? [
+          "Separately checked limited guidance. The complete original reply remains unverified.",
+        ]
+      : []),
     d.answer,
     ...(d.translationStatus && d.canonicalAnswer ? [d.canonicalAnswer] : []),
     ...d.unknowns,
@@ -415,6 +420,39 @@ export function Delivery({
         <small>{d.elapsedMs} ms</small>
       </div>
       <p className="answer">{d.answer}</p>
+      {d.delivery?.status === "PARTIAL" && (
+        <section
+          aria-label="Separately checked limited guidance"
+          className="finding"
+        >
+          <h3>Separately checked limited guidance</h3>
+          <p>
+            Only the listed statements were checked. This is a partial answer;
+            the complete reply remains unverified.
+          </p>
+          <p>
+            Original answer: {d.originalVerdict}. Whole-reply verdict:{" "}
+            {d.verdict}.
+          </p>
+          <ul>
+            {d.delivery.statements.map((s: Row) => (
+              <li key={s.text}>
+                {s.text}{" "}
+                <small>
+                  {Array.from(
+                    new Set(s.evidence.map((e: Row) => e.ruleId)),
+                  ).join(", ")}
+                </small>
+              </li>
+            ))}
+          </ul>
+          {d.delivery.remainingRequirements?.length > 0 && (
+            <p>
+              Still unanswered: {d.delivery.remainingRequirements.join(", ")}
+            </p>
+          )}
+        </section>
+      )}
       {d.testConfiguration && <p className="warn">{d.testConfiguration}</p>}
       {citizen && d.verdict === "REVIEW" && !d.scopeBlocked && (
         <p>
@@ -440,7 +478,9 @@ export function Delivery({
       {citizen && d.unknowns.length > 0 && (
         <h3>
           {t(
-            "What still needs checking",
+            d.delivery?.status === "PARTIAL"
+              ? "Why the complete reply still needs review"
+              : "What still needs checking",
             "क्या जाँचना बाकी है",
             "Kya check karna baaki hai",
           )}

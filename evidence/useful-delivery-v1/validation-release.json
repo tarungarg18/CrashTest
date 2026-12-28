@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests -q",
+      "result": [
+        "226 passed, 1 warning in 17.14s"
+      ],
+      "log": "tmp/useful-final-all-tests.log",
+      "logSHA256": "d485e53ab5b94c55f68cff6b70beba3e0d5829aa7d9c2be4ed6db7feba5857c4"
+    },
+    {
+      "command": "npm.cmd --prefix frontend run build",
+      "result": [
+        "\u2713 built in 6.74s"
+      ],
+      "log": "tmp/useful-delivery-final-build.log",
+      "logSHA256": "a024ee3005cecd30c924a8fb9361e29372996b315b340e4493f4f8ff39301145"
+    },
+    {
+      "command": "CRASH_E2E_FIXTURES=1 npm.cmd --prefix frontend test -- --reporter=list",
+      "result": [
+        "26 passed (1.6m)"
+      ],
+      "log": "tmp/useful-release-browser.log",
+      "logSHA256": "1609ec41e5a7ffb8a1e30b70133c0403b36a2f078a78bb5df66db54769599c33"
+    },
+    {
+      "command": "CRASH_TEST_URL=http://127.0.0.1:8050 npm.cmd --prefix frontend test -- --reporter=list",
+      "result": [
+        "14 skipped",
+        "12 passed (1.4m)"
+      ],
+      "log": "tmp/useful-release-live-browser.log",
+      "logSHA256": "430732dd9d74b92f6a841d644e2fcd36c90339d6483fc82c58ff8ad1c27bc6ae"
+    }
+  ],
+  "correctedDevelopmentTestFailures": [
+    {
+      "log": "tmp/useful-initial-tests.log",
+      "logSHA256": "21691cfe70fa67013f2d349b2aad1ec94d38f80095e1bda0edf037dc62b7b3c9",
+      "summary": [
+        "FAILED tests/test_reliability.py::test_recorded_openrouter_development_regression",
+        "1 failed, 118 passed, 1 warning in 5.89s"
+      ]
+    },
+    {
+      "log": "tmp/useful-regressions.log",
+      "logSHA256": "8a6ddfa3daa14e1ea17778ebfaa4c6960f40ebde03d61bd75b0ebac0842c7325",
+      "summary": [
+        "FAILED tests/test_useful_delivery.py::test_paraphrase_tails_cannot_inherit_verification[ and upload your documents]",
+        "1 failed, 146 passed, 1 warning in 4.77s"
+      ]
+    },
+    {
+      "log": "tmp/useful-final-unit.log",
+      "logSHA256": "56d10cf0bec2a74f1dedccf9939ca47cd446dbea7d5a62eee07ec5da60e4a36c",
+      "summary": [
+        "FAILED tests/test_comparison_run.py::test_new_validation_adapter_binds_authored_question",
+        "1 failed, 28 passed in 5.61s"
+      ]
+    }
+  ],
+  "lint": "Ruff check passed for modified backend and study scripts/tests",
+  "replay": {
+    "historicalMatched": 180,
+    "legacyWithoutTrace": 4,
+    "record": "evidence/useful-delivery-v1/replay-final.json",
+    "totalIncludingNewLocalSmoke": 183,
+    "currentArtifact": "evidence/useful-delivery-v1/replay-with-local.json"
+  },
+  "freshLocalSmoke": {
+    "attempts": 3,
+    "providerCalls": 6,
+    "wholeAnswerVerdicts": {
+      "REVIEW": 3
+    },
+    "deliveryAssessments": {
+      "PARTIAL": 3
+    },
+    "provider": "local Qwen; zero paid calls",
+    "manifest": "evidence/useful-delivery-v1/local-smoke/manifest.json"
+  },
+  "paidStudyExecution": "PENDING_EXPLICIT_APPROVAL",
+  "humanReviewFilesCreated": 0,
+  "note": "Human annotations were not synthesized; reviewer forms for unexecuted studies await actual responses.",
+  "developmentReview": {
+    "items": 60,
+    "pendingFields": 540,
+    "completedReviewerFiles": 0,
+    "privateForms": [
+      "data/useful-delivery-review-v1/A.html",
+      "data/useful-delivery-review-v1/B.html"
+    ]
+  },
+  "frozenRuntimeRestoredAndOriginalReportReproducedExactly": true
+}

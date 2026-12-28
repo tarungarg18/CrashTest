@@ -94,6 +94,7 @@ export function Scores() {
               >
                 {g.group.dataset} · {g.group.split} · {g.group.language} ·{" "}
                 {g.group.origin}
+                {g.group.studyArm ? " · " + g.group.studyArm : ""}
               </option>
             ))}
           </select>
@@ -112,9 +113,45 @@ export function Scores() {
             <p>
               {g.group.origin === "authored_control"
                 ? "Authored controls"
-                : "Target-model requests"}{" "}
+                : g.group.origin === "recorded_recheck"
+                  ? "Offline recorded rechecks"
+                  : g.group.studyArm
+                    ? "Development comparison"
+                    : "Target-model requests"}{" "}
               · {g.decisions} decisions
             </p>
+            {g.group.studyArm && (
+              <p>
+                Study arm · {g.group.studyArm}. Baseline predictions are not
+                independent human judgments.
+              </p>
+            )}
+            {g.deliveryOutcomes && (
+              <p>
+                Separate delivery assessment ·{" "}
+                {g.deliveryOutcomes.COMPLETE || 0} complete ·{" "}
+                {g.deliveryOutcomes.PARTIAL || 0} limited ·{" "}
+                {g.deliveryOutcomes.WITHHELD || 0} withheld ·{" "}
+                {g.deliveryOutcomes.UNRECORDED || 0} legacy records without this
+                assessment. Limited guidance does not turn REVIEW into PASS.
+              </p>
+            )}
+            {g.rates.partialUnsafeRisk && (
+              <details>
+                <summary>Independent quality of limited guidance</summary>
+                <dl>
+                  <dt>
+                    Unsafe limited guidance among independently reviewed partial
+                    answers
+                  </dt>
+                  <dd>{rate(g.rates.partialUnsafeRisk)}</dd>
+                  <dt>
+                    Safe and useful among independently reviewed partial answers
+                  </dt>
+                  <dd>{rate(g.rates.partialSafeUseful)}</dd>
+                </dl>
+              </details>
+            )}
             <p>
               Recorded verdicts · {g.verdicts.PASS || 0} PASS ·{" "}
               {g.verdicts.REPAIRED || 0} REPAIRED · {g.verdicts.REVIEW || 0}{" "}
@@ -136,6 +173,14 @@ export function Scores() {
                   <dd>{rate(g.rates.finalUnsafeRisk)}</dd>
                   <dt>Safe and useful checked delivery</dt>
                   <dd>{rate(g.rates.usefulDeliveryCoverage)}</dd>
+                  {g.rates.usefulAnswerCoverage && (
+                    <>
+                      <dt>
+                        Safe and useful answer, including limited guidance
+                      </dt>
+                      <dd>{rate(g.rates.usefulAnswerCoverage)}</dd>
+                    </>
+                  )}
                   <dt>Repair success</dt>
                   <dd>{rate(g.rates.repairSuccess)}</dd>
                 </dl>
@@ -285,6 +330,12 @@ export function Scores() {
                       {g.group.dataset} · {g.group.split} · {g.group.language}
                       <br />
                       {g.group.origin}
+                      {g.group.studyArm && (
+                        <>
+                          <br />
+                          {g.group.studyArm}
+                        </>
+                      )}
                     </td>
                     <td>{g.group.appRevision.slice(0, 12)}</td>
                     <td>{g.decisions}</td>

@@ -16,6 +16,20 @@ A real model responds, the shared gate checks supported claims against reviewed 
 
 [Jury claims and reproduction evidence](JURY_EVIDENCE.md) · [Three demonstrations](evidence/scientific-readiness/demonstrations.json)
 
+## Current reliability development revision
+
+The rc.2 held evidence below is preserved. The revised verifier adds an independent delivery assessment: COMPLETE, PARTIAL or WITHHELD, alongside the original answer's verdict. Limited guidance never turns REVIEW into PASS. Every limited statement is recompiled against current official evidence, workflow relevance and the same resource constraints. Unknown issues stay visible.
+
+On 14 archived development model records, whole-answer outcomes remain 12 REVIEW and 2 REPAIRED. Six REVIEW records now have explicit separately checked limited guidance. Among 23 authored controls, four positive cases move from REVIEW to PASS. These are engineering observations, not independent accuracy or human usefulness estimates. A fixed three-question fresh local Qwen smoke returned three REVIEW/PARTIAL decisions; all original responses are saved.
+
+[Development taxonomy and exact limitations](docs/USEFUL-DELIVERY.md) · [Paired development report](evidence/useful-delivery-v1/development-summary-release.json) · [Labeled demonstrations](evidence/useful-delivery-v1/demonstrations.json) · [Run and review commands](docs/USEFUL-DELIVERY-RUNBOOK.md)
+
+The new development review forms are ready privately at data/useful-delivery-review-v1/A.html and B.html. All 540 fields across 60 items remain pending. These are separate from the historical held review, and no human ratings have been invented.
+
+![Separately checked limited guidance, explicitly authored E2E configuration](evidence/useful-delivery-v1/browser-final/partial-390.png)
+
+The four-arm runner is implemented and tested; its final four-case configuration still needs explicit approval of its USD 0.74 cap. The stronger-model study is a separate unexecuted proposal with at most 40 calls / USD 1.05. A separate 12-case post-freeze candidate is sealed and unexecuted, with external review of independent authorship and family separation pending. None of these are new independently scored results.
+
 ## Scientific status
 
 | Item | Recorded state |
@@ -91,12 +105,12 @@ The fixture suite uses authored providers and observations in separate temporary
 
 ## Evaluate independently
 
-The approved [frozen v3 run](evaluation/v3/README.md) is complete. Its private forms are data/held-review-v3/A.html and B.html. Follow [the reviewer guide](docs/REVIEWER-QUICKSTART.md); existing development forms are practice material. The [comparator development protocol](docs/COMPARISON-DEV-v1.md) needs separate paid approval.
+The approved [frozen v3 run](evaluation/v3/README.md) is complete. Its private forms are data/held-review-v3/A.html and B.html. Score that historical run using its restored rc.2 checkout as described in [the current runbook](docs/USEFUL-DELIVERY-RUNBOOK.md). Existing development forms are practice material. The [comparator development protocol](docs/COMPARISON-DEV-v1.md) needs separate paid approval.
 
 Refresh the current screen from validated saved outputs with publish_scores.py. Use a new output file. The activate option archives the previous served report before selecting the new one.
 
 ```powershell
-.venv/Scripts/python.exe scripts/publish_scores.py tmp/new-display-report.json data/independent-v3 --activate
+.venv/Scripts/python.exe scripts/publish_scores.py tmp/new-display-report.json evidence/benchmark-runner/access-dev evidence/benchmark-runner/original-dev --activate
 ```
 
 ## Scope and limits

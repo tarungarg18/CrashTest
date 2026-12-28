@@ -1,5 +1,7 @@
 # Independent review in a local browser
 
+The current development packet is data/useful-delivery-review-v1/A.html and B.html, with 60 items / 540 pending fields. It is a development pilot, not a held-out study. The original v3 packet remains data/held-review-v3/A.html and B.html, with its separate 105 items / 945 pending fields. Never mix reviewer JSON between packets. Use docs/USEFUL-DELIVERY-RUNBOOK.md for current import commands and the restored frozen checkout when scoring historical v3 material.
+
 The coordinator gives reviewer A only A.html and reviewer B only B.html. A separate person handles C.html if adjudication is needed. Choose reviewers who can read all languages assigned to them and understand the official excerpts. Keep identity and conflicts of interest private.
 
 1. Open your assigned HTML file in Chrome or Edge. It works offline. Enter your assigned anonymous reviewer code.

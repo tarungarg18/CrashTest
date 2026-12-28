@@ -1,0 +1,17 @@
+{
+  "dataset": "useful-delivery-validation-1",
+  "caseCount": 12,
+  "genuineRequestsPlanned": 6,
+  "authoredControls": 6,
+  "families": 6,
+  "sha256": "3b3088fd1c5a2ab5f7e4b213075456247142a1fa50ecdbd8434fca41f317c013",
+  "fingerprint": "5e3cc8aef951cf4971a41e517894ef7cd1af36c64ae60b420cc69fdc1dfa745a",
+  "backendRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+  "inferenceExecuted": false,
+  "author": "Coding agent, post-development",
+  "independentAuthorshipValidated": false,
+  "semanticFamilySeparationValidated": false,
+  "tuningUse": false,
+  "limitation": "A sealed post-freeze candidate, not an independently authored or validated benchmark. Obtain external review before approval. No model answers or human labels exist.",
+  "note": "Same unexecuted post-development candidate, refrozen after final development-only safety regressions. No candidate outputs exist and no candidate was evaluated for tuning."
+}

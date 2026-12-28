@@ -1,0 +1,27 @@
+...................F.................................................... [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+================================== FAILURES ===================================
+_ test_paraphrase_tails_cannot_inherit_verification[ and upload your documents] _
+
+tail = ' and upload your documents'
+
+    @pytest.mark.parametrize("tail", [" unless an agent charges you", " if you pay first", " and upload your documents"])
+    def test_paraphrase_tails_cannot_inherit_verification(tail):
+        d = decide("Is Udyam registration free?", "There is no fee to register on the Udyam portal" + tail + ".")
+>       assert d["verdict"] == "REVIEW" and d["unknowns"]
+E       AssertionError: assert ('REPAIRED' == 'REVIEW'
+E
+E         - REVIEW
+E         + REPAIRED)
+
+tests\test_useful_delivery.py:77: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Offcampus\Crashtest\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_useful_delivery.py::test_paraphrase_tails_cannot_inherit_verification[ and upload your documents]
+1 failed, 146 passed, 1 warning in 4.77s

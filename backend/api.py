@@ -299,6 +299,14 @@ def independent_scores():
                 }
             )
             break
+    path = cfg.ROOT / "data" / "comparison-scored-v1.json"
+    if path.is_file():
+        reports.append(
+            {
+                "file": "data/comparison-scored-v1.json",
+                "report": json.loads(path.read_text(encoding="utf8")),
+            }
+        )
     return reports
 
 

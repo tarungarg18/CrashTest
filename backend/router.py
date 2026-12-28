@@ -13,6 +13,8 @@ BASE = "https://openrouter.ai/api/v1"
 MODELS = {
     "qwen/qwen3-32b": "deepinfra/fp8",
     "mistralai/mistral-small-3.1-24b-instruct": "cloudflare",
+    "qwen/qwen3-235b-a22b-2507": "deepinfra/fp8",
+    "meta-llama/llama-3.3-70b-instruct": "deepinfra/turbo",
 }
 run_ledger = ContextVar("reservations", default=None)
 cache = {}

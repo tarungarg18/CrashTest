@@ -41,6 +41,8 @@ def generate(question, context, ledger):
     if scenario["provider"] == "malformed":
         raise provider.ProviderError("invalid response (E2E fixture)")
     text = compiler.FREE + " " + compiler.PAPER + " " + compiler.VISIT
+    if scenario["provider"] == "mixed":
+        text = compiler.FREE + " Your approval is guaranteed today."
     ledger.append(
         {
             "role": "target",
