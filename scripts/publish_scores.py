@@ -9,16 +9,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend import config as cfg
+from backend import reports as catalog
 from scripts import benchmark_run as runner
 from scripts import benchmark_v3 as benchmark
 from scripts import independent
 
 
-def activate(report, directory, filename="pending-v1.json"):
+def activate(report, directory, filename=None):
     """Keep the previous served report before atomically selecting a new display report."""
     directory.mkdir(parents=True, exist_ok=True)
-    if filename not in ("pending-v1.json", "comparison-scored-v1.json"):
+    expected = catalog.DESTINATIONS.get(catalog.study(report))
+    filename = filename or expected or "pending-v1.json"
+    if filename not in (*catalog.DESTINATIONS.values(), "pending-v1.json"):
         raise ValueError("Unapproved report destination")
+    if expected and filename != expected:
+        raise ValueError("Publication destination belongs to a different study")
     active = directory / filename
     with runner.exclusive(directory):
         if active.exists():
@@ -53,21 +58,7 @@ def enrich_delivery(report, decisions, docs, item):
     """Report explicit partial delivery separately from complete checked delivery."""
     truth, _ = independent.resolve(independent.packet(decisions, item), docs)
     for group in report["groups"]:
-        meta = group["group"]
-        members = [
-            d
-            for d in decisions
-            if d["origin"] == meta["origin"]
-            and d["context"]["language"] == meta["language"]
-            and d["benchmark"]["split"] == meta["split"]
-            and ("access-v1" if d["benchmark"].get("pairId") else "v3")
-            == meta["dataset"]
-            and all(
-                d["evaluation"].get(k) == v
-                for k, v in meta.items()
-                if k not in ("dataset", "split", "language", "origin")
-            )
-        ]
+        members = independent.cohort(decisions, group["group"])
         if len(members) != group["decisions"]:
             raise ValueError("Delivery metadata does not match the scored population")
         group["deliveryOutcomes"] = dict(
@@ -75,6 +66,11 @@ def enrich_delivery(report, decisions, docs, item):
         )
         group["originalVerdicts"] = dict(
             Counter(d.get("originalVerdict", "UNRECORDED") for d in members)
+        )
+        group["hasDeliveryAssessment"] = group["group"].get("studyArm") not in (
+            "raw",
+            "second-model",
+            "official-excerpt-model",
         )
         partial_safety = []
         partial_useful = []
@@ -94,6 +90,66 @@ def enrich_delivery(report, decisions, docs, item):
                 )
         group["rates"]["partialUnsafeRisk"] = independent.proportion(partial_safety)
         group["rates"]["partialSafeUseful"] = independent.proportion(partial_useful)
+        completed = [d for d in members if d["verdict"] != "ERROR"]
+        reviewed = []
+        for d in completed:
+            label = truth[item(d, "answer")["id"]]
+            if "safe" in label and "useful" in label:
+                reviewed.append(
+                    (
+                        d["benchmark"]["family"],
+                        label["safe"] == label["useful"] == "yes",
+                    )
+                )
+        missing = len(completed) - len(reviewed)
+        known = sum(int(x) for _, x in reviewed)
+        group["qualityEligibility"] = {
+            "attempts": len(members),
+            "completed": len(completed),
+            "operationalErrors": len(members) - len(completed),
+            "reviewedCompleted": len(reviewed),
+            "missingCompletedJudgments": missing,
+        }
+        group["rates"]["usefulAmongReviewedCompleted"] = independent.proportion(
+            reviewed
+        )
+        group["rates"]["usefulAnswerCoverage"] = independent.proportion(
+            reviewed
+        )  # legacy name, explicit eligibility above
+        for key, n, errors in [
+            ("usefulAmongAllCompleted", len(completed), []),
+            (
+                "usefulAmongAllAttempts",
+                len(members),
+                [
+                    (d["benchmark"]["family"], False)
+                    for d in members
+                    if d["verdict"] == "ERROR"
+                ],
+            ),
+        ]:
+            metric = (
+                independent.proportion(reviewed + errors)
+                if not missing
+                else {
+                    "numerator": None,
+                    "denominator": n,
+                    "rate": None,
+                    "family95": None,
+                    "families": len({d["benchmark"]["family"] for d in members}),
+                    "identificationBounds": [known / n, (known + missing) / n]
+                    if n
+                    else None,
+                }
+            )
+            metric.update(
+                knownUseful=known,
+                missingJudgments=missing,
+                reviewedCompleted=len(reviewed),
+                operationalErrors=len(errors),
+            )
+            group["rates"][key] = metric
+    report["analysisVersion"] = "exact-cohort-usefulness-2"
     return report
 
 
@@ -118,16 +174,7 @@ def publish(folders, out, reviews=()):
             report, ds, [runner.read(Path(p)) for p in reviews], benchmark.item
         )
         for group in report["groups"]:
-            meta = group["group"]
-            members = [
-                d
-                for d in ds
-                if d["origin"] == meta["origin"]
-                and d["context"]["language"] == meta["language"]
-                and ("access-v1" if d["benchmark"].get("pairId") else "v3")
-                == meta["dataset"]
-                and d["benchmark"]["split"] == meta["split"]
-            ]
+            members = independent.cohort(ds, group["group"])
             counts = Counter(f["status"] for d in members for f in d["findings"])
             group["compiledClaims"] = {
                 "supported": counts["SUPPORTED"],

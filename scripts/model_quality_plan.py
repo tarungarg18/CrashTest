@@ -18,7 +18,7 @@ EXTRACTORS = (
 )
 
 
-def plan():
+def plan(out=None):
     base = io.read(cfg.ROOT / "benchmarks/comparison-dev-v1/design.json")
     endpoints = {
         m: {k: v for k, v in router.discover(m).items() if k != "checkedAt"}
@@ -63,6 +63,22 @@ def plan():
             "requireParameters": True,
         },
         "catalogLimitation": "Advertised support and route availability are not authenticated inference or ZDR success guarantees.",
+        "destinationHash": cfg.digest(
+            str((out or cfg.ROOT / "data/model-quality-dev-v1").resolve())
+        ),
+        "runnerHashes": {
+            name: cfg.digest((cfg.ROOT / "scripts" / name).read_text(encoding="utf8"))
+            for name in (
+                "model_quality_run.py",
+                "model_quality_plan.py",
+                "comparison_run.py",
+                "independent.py",
+                "publish_scores.py",
+            )
+        },
+        "scoringProtocol": __import__(
+            "scripts.independent_config", fromlist=["signature"]
+        ).signature(),
     }
     return {**m, "approval": cfg.digest(m)}
 

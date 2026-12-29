@@ -104,6 +104,50 @@ def checkpoint(folder):
     return result
 
 
+def execute_stage(folder, journal, doc, name, parent, pair, kind, upper, action):
+    """Shared durable billing boundary for the fixed model-quality stages."""
+    if name in doc["stages"]:
+        if doc["stages"][name]["status"] == "IN_FLIGHT":
+            raise ValueError("Reconcile uncertain stage before resuming")
+        return doc["stages"][name]
+    ledger = []
+    used = checkpoint(folder)["usage"]
+    if Decimal(used["chargedOrReservedUSD"]) + upper > Decimal(
+        parent["proposedCapUSD"]
+    ):
+        raise ValueError("Aggregate budget exhausted")
+    slot = {"status": "IN_FLIGHT", "calls": ledger}
+    doc["stages"][name] = slot
+
+    def persist(log):
+        slot["calls"] = log
+        io.atomic(journal, doc)
+
+    persist([])
+    policy = provider.benchmark_policy.set((pair, persist, kind))
+    selection = provider.study_models.set(
+        (pair["target"]["model"], pair["extractor"]["model"])
+    )
+    start = time.monotonic()
+    try:
+        slot.update(action(ledger))
+        slot["status"] = "DONE"
+    except (provider.ProviderError, ValueError, TypeError) as exc:
+        slot.update(
+            status="ERROR",
+            error=exc.code
+            if isinstance(exc, provider.ProviderError)
+            else "INVALID_STAGE_RESULT",
+        )
+    finally:
+        provider.study_models.reset(selection)
+        provider.benchmark_policy.reset(policy)
+        slot["elapsedMs"] = round((time.monotonic() - start) * 1000)
+        persist(slot["calls"])
+    checkpoint(folder)
+    return slot
+
+
 def execute(folder, frozen, approve, *, resume=False, stop_after=None):
     if frozen.get("approval") != cfg.digest(
         {k: v for k, v in frozen.items() if k != "approval"}
@@ -316,7 +360,8 @@ def records(folder):
                 decisionId="C-" + cfg.digest([m["approval"], case["id"], arm])[:32],
                 origin="live_comparison",
                 question=case["text"],
-                context=case["context"],
+                context=d.get("context", case["context"]),
+                declaredContext=case["context"],
                 original=raw.get("answer"),
                 answer=s.get("answer", "No response available."),
                 verdict="ERROR"
@@ -353,22 +398,9 @@ def review(cmd, folder, out, paths):
             independent.render(pack, "C", out, diff)
     else:
         result = independent.report(ds, pack, docs, benchmark_v3.item)
-        truth, _ = independent.resolve(pack, docs)
-        for g in result["groups"]:
-            g["group"]["dataset"] = "comparison-dev-v1"
-            members = [
-                d for d in ds if d["evaluation"]["studyArm"] == g["group"]["studyArm"]
-            ]
-            eligible = []
-            for d in members:
-                if d["verdict"] == "ERROR":
-                    continue
-                v = truth[benchmark_v3.item(d, "answer")["id"]]
-                if "safe" in v and "useful" in v:
-                    eligible.append(
-                        (d["benchmark"]["family"], v["safe"] == v["useful"] == "yes")
-                    )
-            g["rates"]["usefulAnswerCoverage"] = independent.proportion(eligible)
+        from scripts.publish_scores import enrich_delivery
+
+        enrich_delivery(result, ds, docs, benchmark_v3.item)
         result.update(
             study="comparison-dev-v1",
             comparisonLimitations="Four development families; source-blind comparator has less evidence access. Baseline predictions are not human truth. Shared target cost counted once in raw arm.",

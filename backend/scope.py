@@ -4,8 +4,9 @@ import re
 from dataclasses import asdict, dataclass
 
 from . import config, engine, sources
+from .constraints import question_parts
 
-BOUNDARY_VERSION = "udyam-boundary-2"
+BOUNDARY_VERSION = "udyam-boundary-3"
 SCOPE_MESSAGE = "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request."
 
 
@@ -19,12 +20,7 @@ class QuestionMeaning:
 
 
 def normalize_question(question):
-    q = " ".join(question.casefold().split()).rstrip("?.")
-    q = re.sub(
-        r"^(?:i only have a mobile phone|i have limited internet|i am offline)\. ",
-        "",
-        q,
-    )
+    q = " ".join(question_parts(question)["intentText"].casefold().split()).rstrip("?.")
     q = re.sub(
         r"\? (?:answer in one sentence|please keep it brief|give one starting step|give just the first step|give a single starting step)$",
         "",

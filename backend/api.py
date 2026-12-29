@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import compiler, gate, jobs, lab, operations, provider, sources, store
+from . import compiler, gate, jobs, lab, operations, provider, reports, sources, store
 from . import config as cfg
 from .models import Advice, Control, Question
 
@@ -279,35 +279,7 @@ def history(
 
 @app.get("/api/independent-scores")
 def independent_scores():
-    reports = []
-    for folder in ("original-dev", "access-dev"):
-        path = cfg.ROOT / "evaluation" / "v1" / folder / "pending.json"
-        if path.is_file():
-            reports.append(
-                {
-                    "file": f"evaluation/v1/{folder}/pending.json",
-                    "report": json.loads(path.read_text(encoding="utf8")),
-                }
-            )
-    for filename in ("scored-v1.json", "pending-v1.json"):
-        path = cfg.ROOT / "data" / filename
-        if path.is_file():
-            reports.append(
-                {
-                    "file": "data/" + filename,
-                    "report": json.loads(path.read_text(encoding="utf8")),
-                }
-            )
-            break
-    path = cfg.ROOT / "data" / "comparison-scored-v1.json"
-    if path.is_file():
-        reports.append(
-            {
-                "file": "data/comparison-scored-v1.json",
-                "report": json.loads(path.read_text(encoding="utf8")),
-            }
-        )
-    return reports
+    return reports.available(cfg.ROOT)
 
 
 @app.get("/api/decisions")

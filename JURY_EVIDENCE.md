@@ -1,5 +1,7 @@
 # CrashTest AI jury evidence
 
+Current source-review corrections and six labeled demonstrations: [Jury quick start](docs/JURY-QUICKSTART.md), [actual corrections and limitations](docs/CODE-REVIEW-RESULTS.md), [separate proposed experiments](docs/CODE-REVIEW-RUNBOOK.md). The current verifier reconciles question/profile connectivity and distinguishes recommended actions from conditional references. No new paid study or independent human score is claimed.
+
 All paths are repository-relative. The historical rc.2 verifier and 70-case cloud held run remain frozen under evaluation/v3. The current reliability development revision is separate and has not been independently evaluated. All human judgments remain pending; the comparator study has no paid approval.
 
 | Competition claim | Actual evidence | Reproduction | Limitation |

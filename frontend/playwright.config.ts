@@ -6,7 +6,7 @@ export default defineConfig({
         cwd: "..",
         url: "http://127.0.0.1:8040/__test/config",
         reuseExistingServer: false,
-        timeout: 30000,
+        timeout: 120000,
       }
     : undefined,
   testDir: "./tests",

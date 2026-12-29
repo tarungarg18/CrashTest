@@ -1,5 +1,15 @@
 # Engineering decisions
 
+## Resource and delivery consistency
+
+Intent normalization must never erase a resource statement. Keep exact original-language spans and declared/effective contexts separately; apply a bounded deterministic reconciliation before provider generation, verification, finite-model execution, repair and partial guidance. Known contradictions and device limitations remain unresolved for route advice. Pure factual correctness can remain independent of connectivity when no route is supplied. This does not claim general natural-language resource understanding.
+
+The backend owns citizen action and export semantics. RECOMMENDED portal access requires current reviewed evidence, accepted workflow/question, a verified portal step, usable reconciled connectivity and no unresolved resource issue. Otherwise legitimate official links are conditional references, or hidden for wrong/unknown scope. WITHHELD has no checked checklist. Copy and download share exportText, apart from user-confirmed local checklist ticks and operating-system clipboard newline conversion. Historical records without actionPolicy are reference-only; do not invent retroactive checks.
+
+Each study publishes to its own versioned filename. Legacy filenames are classified by content and retained unchanged. Read-only committed report fallbacks let a fresh checkout display actual aggregate evidence without private data. Scoring enrichments must use the same full cohort identity as primary analysis. Missing completed judgments are unknown; operational errors reduce all-attempt delivery availability but are not model factual/accessibility failures. RAW/BASELINE outputs have no gateway delivery assessment.
+
+The quality study selects models only under an explicit frozen internal study policy. Share exact target generations, preserve every failure, retain uncertain cost reservations and never retry completed stages. Shared generation cost appears once overall, separate from per-pair gate costs. Freeze scorer publication code as well as inference code. Changed verifier/scorer fingerprints supersede unexecuted proposals, never rewrite historical approvals or evidence. New studies require separate explicit spending approvals; independent human labels cannot be replaced with model predictions.
+
 - The repository contract overrides the illustrative origin field on page 20. The server owns origin. Authored examples get their own endpoint and population. No mock KPI, second workflow or user-selected live status.
 - Keep the citizen view standalone, and use the navy rail in the engineering workspace. The checked answer is primary. Raw model text belongs in an explicit evidence view only.
 - Prefer local inference over requesting a credential when possible. A provider failure yields an operational artifact. External text can still be inspected. The verifier owns policy and actions, even when a model proposes mappings.

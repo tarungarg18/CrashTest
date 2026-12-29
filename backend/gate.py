@@ -5,7 +5,7 @@ import uuid
 
 from . import compiler as cmp
 from . import config as cfg
-from . import delivery, diagnostics, engine, provider, sources
+from . import constraints, delivery, diagnostics, engine, provider, sources
 from .languages import localize
 from .models import CONTROLS
 from .scope import SCOPE_MESSAGE, bind
@@ -72,6 +72,11 @@ def decide(
 
     start = time.monotonic()
     ledger = []
+    declared = req.context.model_dump()
+    effective, reconciliation = constraints.reconcile(
+        getattr(req, "question", None), req.context
+    )
+    req = req.model_copy(update={"context": effective})
     result = {
         "schemaVersion": 1,
         "decisionId": "D-" + uuid.uuid4().hex,
@@ -85,6 +90,8 @@ def decide(
         "goal": req.goal,
         "requestedSourceVersion": req.sourceVersion,
         "context": req.context.model_dump(),
+        "declaredContext": declared,
+        "constraintReconciliation": reconciliation,
         "calls": ledger,
         "original": None,
         "revised": None,
@@ -119,7 +126,16 @@ def decide(
                 stage("target_model", "started")
                 raw = provider.generate(
                     req.question,
-                    visible if visible is not None else result["context"],
+                    {
+                        **visible,
+                        **(
+                            {"internet": effective.internet}
+                            if reconciliation["statements"]
+                            else {}
+                        ),
+                    }
+                    if visible is not None
+                    else result["context"],
                     ledger,
                 )
                 stage("target_model", "completed")
@@ -144,6 +160,10 @@ def decide(
         )
         result["workflowBinding"] = plan["workflowBinding"]
         result["verificationScope"] = plan["scope"]
+        if plan["scope"]["mode"] != "FACT" or plan["steps"]:
+            plan["unresolved"] = list(
+                dict.fromkeys(plan["unresolved"] + reconciliation["routeUnresolved"])
+            )
         valid = valid and sources.current(rows)
         # Keep phrase recognition separate from authorization against the observed registry.
         by_source = {r.get("sourceId"): r for r in rows if isinstance(r, dict)}

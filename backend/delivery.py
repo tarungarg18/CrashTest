@@ -1,13 +1,13 @@
 """Separately check bounded guidance; never promote a REVIEW original to PASS."""
 
 from . import compiler, config, engine, sources
-from .scope import bind
+from .scope import bind, question_meaning, scope
 
-VERSION = "limited-delivery-1"
+VERSION = "limited-delivery-2"
 FACTS = {"UDY-01": compiler.FREE, "UDY-02": compiler.PAPER}
 
 
-def attach(result, req, rows):
+def _assess(result, req, rows):
     original = result.setdefault(
         "originalVerdict", "ERROR" if result["verdict"] == "ERROR" else "REVIEW"
     )
@@ -61,7 +61,11 @@ def attach(result, req, rows):
         return
     spec = plan["scope"]
     candidates = [text for rule, text in FACTS.items() if rule in spec["required"]]
-    if spec["mode"] == "ROUTE" and req.context.documents is not False:
+    if (
+        spec["mode"] == "ROUTE"
+        and req.context.documents is not False
+        and not result.get("constraintReconciliation", {}).get("routeUnresolved")
+    ):
         witness = result["modeled"]["oracle"].get("witness")
         if witness in (["PORTAL"], ["HELP"]):
             candidates.append(
@@ -139,3 +143,165 @@ def attach(result, req, rows):
         )
         result["checklist"] = []
     delivery["contextHash"] = config.digest(result["context"])
+
+
+def attach(result, req, rows):
+    _assess(result, req, rows)
+    delivery = result["delivery"]
+    if result.get("sourcesValid") and not sources.current(rows):
+        result.update(sourcesValid=False, verdict="REVIEW")
+        delivery.update(
+            status="WITHHELD",
+            completeQuestion=False,
+            statements=[],
+            reason="Official evidence expired before delivery.",
+        )
+        result["unknowns"] = list(
+            dict.fromkeys(result["unknowns"] + [delivery["reason"]])
+        )
+    current = bool(result.get("sourcesValid"))
+    known = (
+        result.get("workflowId") == sources.REGISTRY["id"]
+        and not result.get("scopeBlocked")
+        and (
+            not result.get("question") or question_meaning(result["question"]).complete
+        )
+    )
+    withheld = delivery["status"] == "WITHHELD"
+    if withheld:
+        result["checklist"] = []
+        if result.get("scopeBlocked"):
+            delivery["reason"] = "This request is outside the approved workflow scope."
+        elif result["verdict"] == "ERROR":
+            delivery["reason"] = (
+                "The provider could not complete the request. No checked guidance was delivered."
+            )
+        elif not current:
+            delivery["reason"] = (
+                "Current official evidence could not be verified. No checked actionable guidance is available."
+            )
+            result["answer"] = delivery["reason"]
+        else:
+            result["answer"] = delivery["reason"]
+        if result.get("translationStatus") and not result.get("scopeBlocked"):
+            result["draftCompanion"] = {
+                "status": "UNVERIFIED",
+                "text": result["answer"],
+                "canonical": result.get("canonicalAnswer"),
+            }
+            result["canonicalAnswer"] = delivery["reason"]
+            from .languages import DRAFTS
+
+            result["answer"] = DRAFTS[result["context"]["language"]][0]
+    check = delivery.get("check", {})
+    proof = (
+        result.get("recheckedModel")
+        if result["verdict"] == "REPAIRED"
+        else result.get("modeled", {})
+    )
+    verified_portal = (
+        delivery["status"] == "COMPLETE"
+        and proof
+        and proof.get("classification") == "SUCCESS"
+        and any(s["actionId"] == "PORTAL" for s in check.get("steps", []))
+    )
+    verified_portal = verified_portal or any(
+        s["modeled"]
+        and s["modeled"]["classification"] == "SUCCESS"
+        and any(a["actionId"] == "PORTAL" for a in s["check"]["steps"])
+        for s in delivery["statements"]
+    )
+    resources = result.get("constraintReconciliation", {})
+    requested = scope(result.get("question"))["mode"] in ("ROUTE", "ADVICE")
+    connected = result["context"]["internet"] in ("stable", "limited")
+    recommended = bool(
+        known
+        and current
+        and verified_portal
+        and connected
+        and requested
+        and not resources.get("routeUnresolved")
+    )
+    reason = (
+        "A portal step was verified under the reconciled profile."
+        if recommended
+        else "Reference only; this is not a verified next step."
+    )
+    if not connected:
+        reason += " Internet access must be available before opening it."
+    if resources.get("requiresClarification"):
+        reason += " Clarify the conflicting or unmodeled resource information first."
+    if not current:
+        reason += " Current source integrity or availability is unverified."
+    portal = {
+        "kind": "RECOMMENDED"
+        if recommended
+        else "CONDITIONAL_REFERENCE"
+        if known
+        else "HIDDEN",
+        "url": config.PORTAL if known else None,
+        "reason": reason,
+        "evidenceCurrent": current,
+        "actionAvailable": recommended,
+        "internet": result["context"]["internet"],
+    }
+    if not known:
+        result["portal"] = None
+    if delivery["status"] == "COMPLETE":
+        # Only checked answer spans become preparation items; no legacy template extras.
+        result["checklist"] = list(
+            dict.fromkeys(
+                s["span"]
+                for s in check.get("spans", [])
+                if s.get("mapped")
+                and (
+                    recommended
+                    or not any(
+                        s["start"] <= a["start"] < s["end"]
+                        and a["actionId"] == "PORTAL"
+                        for a in check.get("steps", [])
+                    )
+                )
+            )
+        )
+    saveable = delivery["status"] in ("PARTIAL", "COMPLETE")
+    result["actionPolicy"] = {
+        "version": "citizen-actions-1",
+        "portal": portal,
+        "saveGuidance": saveable,
+        "saveKind": "GUIDANCE" if saveable else "REVIEW_SUMMARY",
+        "offline": not connected,
+    }
+    heading = (
+        "Checked complete guidance"
+        if delivery["status"] == "COMPLETE"
+        else "Separately checked limited guidance. The complete original reply remains unverified."
+        if saveable
+        else "Review summary — no checked actionable guidance"
+    )
+    lines = [
+        heading,
+        result["answer"],
+        "Original verdict: " + result["originalVerdict"],
+        "Whole-reply verdict: " + result["verdict"],
+        *result["unknowns"],
+        *["[ ] " + s for s in result["checklist"]],
+    ]
+    if portal["url"]:
+        lines.extend(
+            [
+                "Verified recommended action"
+                if recommended
+                else "Conditional official reference",
+                portal["reason"],
+                portal["url"],
+            ]
+        )
+    lines.extend(
+        [
+            result["decisionId"],
+            "Independent preparation guidance only; no government submission or completion guarantee.",
+        ]
+    )
+    result["exportText"] = "\n".join(lines)
+    delivery["unresolved"] = list(result["unknowns"])

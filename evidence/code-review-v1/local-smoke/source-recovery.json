@@ -1,0 +1,30 @@
+{
+  "origin": "actual live citizen decision observations",
+  "decisionId": "D-96a2f1f5dab64de08f8a40d5155ecdb5",
+  "observations": [
+    {
+      "sourceId": "home",
+      "url": "https://www.udyamregistration.gov.in/",
+      "finalUrl": "https://www.udyamregistration.gov.in/",
+      "observedAt": "2026-12-29T18:25:48.223739+00:00",
+      "status": 200,
+      "sha256": "20d57d481061d264c51fbc528f27da18477dc975c405c0ae0728e5d4dafba1bf",
+      "state": "current",
+      "mode": "cached",
+      "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+    },
+    {
+      "sourceId": "important",
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "observedAt": "2026-12-29T18:25:48.760704+00:00",
+      "status": 200,
+      "sha256": "ee55f5074babff494e445b46e12fdb1fe9a5eae33dd73e1d3be3d48f5cd56d17",
+      "state": "current",
+      "mode": "cached",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    }
+  ],
+  "supersedesUnavailableObservations": false,
+  "note": "Later actual recovery; prior HTTP 503 attempts remain preserved."
+}

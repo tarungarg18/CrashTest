@@ -32,7 +32,7 @@ for path in sorted(a.folder.glob("D-*.json")):
         raise ValueError("Case changed")
     params = {
         "requestId": "paired-recheck",
-        "context": d["context"],
+        "context": d.get("declaredContext", d["context"]),
         "workflowId": d["workflowId"],
     }
     req = (

@@ -3,6 +3,8 @@ import { useData, Wait, Json, download, type Row } from "./shared";
 
 function rate(value: Row) {
   if (!value?.denominator) return "Pending / N/A · 0 / 0 eligible";
+  if (value.rate == null)
+    return `Pending · ${value.reviewedCompleted ?? 0} / ${value.denominator} completed responses reviewed · ${value.missingJudgments ?? "unknown"} judgments missing`;
   const bounds = value.family95
     ?.map((v: number) => (100 * v).toFixed(1))
     .join(" to ");
@@ -20,17 +22,23 @@ export function Scores() {
   );
   const groups = data
     .filter(({ report }: Row) => !replaced.has(report.batch))
-    .flatMap(({ report, file }: Row) =>
-      report.groups.map((g: Row) => ({ ...g, report, file })),
+    .flatMap(({ report, file, study, storage }: Row) =>
+      report.groups.map((g: Row) => ({ ...g, report, file, study, storage })),
     );
   const fields = {
+    study: "Study",
+    dataset: "Dataset",
+    split: "Split",
+    studyArm: "Study arm",
     targetModel: "Target model",
     language: "Response language",
     extractionModel: "Extraction model",
     appRevision: "Application revision",
   };
   const subset = groups.filter((g: Row) =>
-    Object.entries(filters).every(([key, v]) => !v || g.group[key] === v),
+    Object.entries(filters).every(
+      ([key, v]) => !v || (key === "study" ? g.study : g.group[key]) === v,
+    ),
   );
   return (
     <section className="panel">
@@ -65,7 +73,11 @@ export function Scores() {
             >
               <option value="">All</option>
               {Array.from(
-                new Set<string>(groups.map((g: Row) => g.group[key])),
+                new Set<string>(
+                  groups
+                    .map((g: Row) => (key === "study" ? g.study : g.group[key]))
+                    .filter(Boolean),
+                ),
               ).map((v) => (
                 <option key={v} value={v}>
                   {key === "appRevision" ? v.slice(0, 12) : v}
@@ -126,7 +138,7 @@ export function Scores() {
                 independent human judgments.
               </p>
             )}
-            {g.deliveryOutcomes && (
+            {g.deliveryOutcomes && g.hasDeliveryAssessment !== false && (
               <p>
                 Separate delivery assessment ·{" "}
                 {g.deliveryOutcomes.COMPLETE || 0} complete ·{" "}
@@ -157,7 +169,32 @@ export function Scores() {
               {g.verdicts.REPAIRED || 0} REPAIRED · {g.verdicts.REVIEW || 0}{" "}
               REVIEW · {g.verdicts.ERROR || 0} ERROR, across {g.decisions}{" "}
               attempts
+              {Object.entries(g.verdicts)
+                .filter(
+                  ([key]) =>
+                    !["PASS", "REPAIRED", "REVIEW", "ERROR"].includes(key),
+                )
+                .map(([key, n]) => ` · ${n} ${key}`)}
             </p>
+            {g.qualityEligibility && (
+              <section aria-label="Answer usefulness denominators">
+                <p>
+                  {g.qualityEligibility.completed} completed responses ·{" "}
+                  {g.qualityEligibility.operationalErrors} operational errors ·{" "}
+                  {g.qualityEligibility.missingCompletedJudgments} completed
+                  responses awaiting judgments, across{" "}
+                  {g.qualityEligibility.attempts} attempts.
+                </p>
+                <dl>
+                  <dt>Safe and useful among reviewed completed responses</dt>
+                  <dd>{rate(g.rates.usefulAmongReviewedCompleted)}</dd>
+                  <dt>Safe and useful among all completed responses</dt>
+                  <dd>{rate(g.rates.usefulAmongAllCompleted)}</dd>
+                  <dt>Safe and useful across all attempts, including errors</dt>
+                  <dd>{rate(g.rates.usefulAmongAllAttempts)}</dd>
+                </dl>
+              </section>
+            )}
             <small>
               Report-wide annotation progress · {g.report.pendingFields} fields
               pending across {g.report.uniqueItems} items ·{" "}
@@ -185,8 +222,9 @@ export function Scores() {
                   <dd>{rate(g.rates.repairSuccess)}</dd>
                 </dl>
                 <p>
-                  Second-model and official-excerpt comparator outcomes ·
-                  Pending separate execution and human review.
+                  Comparator outputs retain their own study arms. Human
+                  judgments remain pending wherever no independent labels have
+                  been submitted.
                 </p>
               </>
             ) : view === "Reliability" ? (
@@ -283,7 +321,10 @@ export function Scores() {
             >
               Download independent report
             </button>
-            <small>Source · {g.file}</small>
+            <small>
+              Study · {g.study || "legacy"} · Source · {g.file} ·{" "}
+              {g.storage || "local"}
+            </small>
             <Json
               data={{
                 group: g.group,

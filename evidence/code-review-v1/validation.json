@@ -1,0 +1,17 @@
+{
+  "backendRevision": "011f719a07071f946c9d0fc69f9678f7b7551fe856ce1176ff570f52fde04083",
+  "backend": {"command": ".venv/Scripts/python.exe -m pytest tests -q", "passed": 248, "failed": 0, "warnings": 1, "warning": "Existing Starlette TestClient/httpx deprecation"},
+  "frontend": {"command": "npm run build", "passed": true},
+  "browserFixtures": {"command": "CRASH_E2E_FIXTURES=1 npx playwright test --reporter=line --output=../tmp/code-review-fixture-results", "passed": 29, "failed": 0, "origin": "Isolated authored provider/source fixtures"},
+  "browserLocal": {"command": "CRASH_TEST_URL=http://127.0.0.1:8052 npx playwright test --reporter=line --output=../tmp/code-review-local-results", "passed": 13, "skipped": 16, "failed": 0, "skipReason": "Fixture-only scenarios; not represented as live inference"},
+  "replay": {"command": ".venv/Scripts/python.exe scripts/replay_all.py evidence/code-review-v1/replay-release.json", "matched": 184, "withoutTrace": 4, "mismatches": 0, "historicalMatched": 183, "newLocalDecisionMatched": 1},
+  "protectedFiles": {"checked": 173, "changed": 0},
+  "stagedScan": {"credentialPatternMatches": 0, "privateDatabaseOrEnvironmentPaths": 0},
+  "sourceObservations": {"initial": "HTTP 503 on both approved pages, preserved including one retry", "later": "Matching HTTP 200 observations captured by the genuine local citizen request; see local-smoke/source-recovery.json"},
+  "actualLocalCitizen": {"decisionId": "D-96a2f1f5dab64de08f8a40d5155ecdb5", "verdict": "REVIEW", "delivery": "PARTIAL", "actualCalls": 2},
+  "paidStudiesExecuted": 0,
+  "humanAnnotationsGenerated": 0,
+  "initialBrowserAttempts": ["30-second fixture cold-start timeout", "Interrupted stale test run during harness diagnosis", "A 60-second cold-start timeout and Windows clipboard CRLF mismatch", "Updated the superseded comparator pending-message assertion"],
+  "screenshots": {"before": "before-1440.png and before-390.png: actual authored fixture UI before changes", "fixtureAfter": "after-<state>-<width>.png: six action states at desktop and mobile", "realLocal": "live-local-1440.png and live-local-390.png: saved genuine local citizen response", "scores": "reports-development-1440.png: actual persisted pending development aggregates"},
+  "remaining": ["Separate explicit approval for each changed paid configuration", "Independent A/B review and adjudication", "Candidate independence review", "Native-language validation", "Owner licensing choice", "No public-deployment hardening or general semantic coverage claim"]
+}

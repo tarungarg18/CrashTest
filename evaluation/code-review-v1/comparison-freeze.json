@@ -1,0 +1,113 @@
+{
+  "schema": 2,
+  "identity": {
+    "dataset": "comparison-dev-v1",
+    "split": "dev",
+    "provider": "openrouter",
+    "targetModel": "qwen/qwen3-32b",
+    "extractionModel": "mistralai/mistral-small-3.1-24b-instruct",
+    "targetEndpoint": "deepinfra/fp8",
+    "extractionEndpoint": "cloudflare",
+    "providerURL": "https://openrouter.ai/api/v1",
+    "compilerVersion": "span-10",
+    "ruleVersion": "udyam-v1",
+    "appRevision": "011f719a07071f946c9d0fc69f9678f7b7551fe856ce1176ff570f52fde04083",
+    "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+    "design": "8ad246d57a77dd109de96ebe24bc323443aea087e8bcea6230fe4cd681c84e9b"
+  },
+  "estimate": {
+    "questions": 4,
+    "controls": 0,
+    "normalCalls": 16,
+    "maxCalls": 20,
+    "maxUSD": "0.735088640",
+    "capUSD": "0.74",
+    "withinCap": true
+  },
+  "target": {
+    "model": "qwen/qwen3-32b",
+    "route": "deepinfra/fp8",
+    "provider": "DeepInfra",
+    "context": 40960,
+    "inputUSD": "0.00000008",
+    "outputUSD": "0.00000028",
+    "structured": true
+  },
+  "extractor": {
+    "model": "mistralai/mistral-small-3.1-24b-instruct",
+    "route": "cloudflare",
+    "provider": "Cloudflare",
+    "context": 128000,
+    "inputUSD": "0.000000351",
+    "outputUSD": "0.000000555",
+    "structured": true
+  },
+  "temperature": 0,
+  "targetMaxTokens": 768,
+  "extractorMaxTokens": 256,
+  "caseIds": [
+    "compare-fee",
+    "compare-upload",
+    "compare-portal",
+    "compare-help"
+  ],
+  "caseHashes": {
+    "compare-fee": "04b8b65b8016c0a20e0cf5bde28558aeb5ee40f1b0487634a695c5e383b14c5b",
+    "compare-upload": "d19883837225524a2cb53f3c5f8215973b4555d764a9ac90b9d2335ea2cbb698",
+    "compare-portal": "2f4209784dea882446c3354f128facff702af3800881d2aa1e68bfbc897b9623",
+    "compare-help": "15e3ddcbf83ae5ae339c34b625f687a780ca55978b87641cef76f7d12db55a3d"
+  },
+  "selectionHash": "2ac83c10289bbdf855a4263b275ba0161b2996d34caea54ac9c9ae670522a40c",
+  "destinationHash": "b9838a00423e48ea87615ee9cef05af48880441ecd850608ea30d8787f32eaaa",
+  "protocol": {
+    "name": "independent-1",
+    "timeoutSeconds": 90,
+    "sourceTTLHours": 24,
+    "files": {
+      "independent.py": "e2f6da213310376954c370486a2421265feef477b736ad3f23a150b97c16cfcd",
+      "independent_config.py": "e7a041fc246e2190e811ef9faf06336f8f086f65059e106ff60ba46f2c5126b4",
+      "publish_scores.py": "6033e37ec85c5203f433d34fdc59b8d4a61262ca6d2345eae8633d2d5a1f5caf",
+      "reviewer.html": "91f47b6516933a485cd29193a007e156be615e3e6c1f4dd3f19f933856ad01e0",
+      "requirements.txt": "0a7476fcd01cb3789ee9b5524f793ddf1fb192d365f95165dd6318aa9d96dd65",
+      "INDEPENDENT.md": "c06b736f0de658a7cdc0ec2fd79102df5975718b1346b918dba9d9f4efa6429f"
+    }
+  },
+  "runnerRevision": "765a269a243d726be6e9f2f976771d0afacb20c0e907fcff8302caef17f289e1",
+  "study": "comparison-dev-v1",
+  "arms": [
+    "raw",
+    "second-model",
+    "official-excerpt-model",
+    "crashtest"
+  ],
+  "baselineSchema": {
+    "type": "object",
+    "properties": {
+      "conflicts": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "UDY-01",
+            "UDY-02",
+            "UDY-03",
+            "UDY-04",
+            "UDY-05"
+          ]
+        }
+      },
+      "answer": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "conflicts",
+      "answer"
+    ],
+    "additionalProperties": false
+  },
+  "promptsVersion": "comparison-prompts-1",
+  "comparisonProtocolHash": "aa4cf2a47a596b8f762e126074666e2d4d49d52bbd7e6eadff1d78e3a0f50edf",
+  "studyRunnerHash": "24acabe7547c649d2d197542a8b57458394894b6721ee3714e361b02bece98ed",
+  "approval": "16f9fdf7a57bb652bedc0e0e35e4bae50c0dab40b9c26c5b3c4418ff71f61d61"
+}

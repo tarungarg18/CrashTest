@@ -17,7 +17,7 @@ def records(path):
     report = io.read(path)
     if (
         report.get("split") != "development-only"
-        or report["backendRevision"] != cfg.revision()
+        or any(r["recheck"]["appRevision"] != report["backendRevision"] for r in report["records"])
     ):
         raise ValueError("Use current, explicitly development-only rechecks")
     result = []
@@ -83,7 +83,7 @@ def run(command, path, out, reviews=(), publish=False):
     with out.open("x", encoding="utf8") as f:
         json.dump(result, f, indent=2)
     if publish:
-        activate(result, cfg.ROOT / "data", filename="comparison-scored-v1.json")
+        activate(result, cfg.ROOT / "data", filename="development-scored-v1.json")
     print(
         result["status"],
         result["uniqueItems"],

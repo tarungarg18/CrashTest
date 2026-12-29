@@ -1,5 +1,7 @@
 # CrashTest AI v2 implementation plan
 
+Current continuation: [source-review dependency plan](docs/CODE-REVIEW-PLAN.md). Resource reconciliation, delivery/action consistency, isolated publication, exact cohort scoring and the stronger-model executor are implemented. Verification and new explicit study approvals are separate gates. Follow [current evaluation commands](docs/CODE-REVIEW-RUNBOOK.md); older unexecuted manifests remain preserved but are superseded for this implementation.
+
 The release gate is an actual protected Udyam preparation journey. Work proceeds by dependencies. The local workspace starts with AGENTS.md and the revised 31-page brief only.
 
 ## A · Protected delivery (P0)

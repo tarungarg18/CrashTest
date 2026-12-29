@@ -25,7 +25,7 @@ test("partial guidance preserves REVIEW, constraints, download and scope boundar
     page.getByText("Why the complete reply still needs review"),
   ).toBeVisible();
   const event = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download checklist" }).click();
+  await page.getByRole("button", { name: "Save offline guidance" }).click();
   const text = fs.readFileSync(await (await event).path(), "utf8");
   expect(text).toContain("Separately checked limited guidance");
   expect(text).toContain("complete original reply remains unverified");

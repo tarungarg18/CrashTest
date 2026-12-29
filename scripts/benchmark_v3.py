@@ -157,7 +157,7 @@ def decisions(folder):
 
 
 def item(d, side):
-    row = {"question": d["question"], "context": d["context"], "text": d[side]}
+    row = {"question": d["question"], "context": d.get("declaredContext", d["context"]), "text": d[side]}
     return {"id": cfg.digest(row), **row, "conflicts": None, "safe": None}
 
 

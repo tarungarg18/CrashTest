@@ -18,6 +18,12 @@ A real model responds, the shared gate checks supported claims against reviewed 
 
 ## Current reliability development revision
 
+The latest [source-review correction report](docs/CODE-REVIEW-RESULTS.md) reproduces and fixes conflicting question/profile connectivity, aligns citizen actions and exports with checked delivery, isolates evaluation reports and corrects exact-cohort usefulness denominators. The [current runbook](docs/CODE-REVIEW-RUNBOOK.md) supersedes earlier unexecuted experiment commands. New manifests require separate approval; no new paid study has run. Initial official-source GETs returned HTTP 503; later real local inference captured recovered matching HTTP 200 evidence and delivered REVIEW/PARTIAL. Both outcomes are preserved.
+
+Follow [JURY-QUICKSTART.md](docs/JURY-QUICKSTART.md) for a local demonstration. Saved held and development aggregates load from committed evidence on a fresh checkout without a private database or invented annotations.
+
+![Actual saved local Qwen citizen result, REVIEW with separately checked limited guidance](evidence/code-review-v1/live-local-390.png)
+
 The rc.2 held evidence below is preserved. The revised verifier adds an independent delivery assessment: COMPLETE, PARTIAL or WITHHELD, alongside the original answer's verdict. Limited guidance never turns REVIEW into PASS. Every limited statement is recompiled against current official evidence, workflow relevance and the same resource constraints. Unknown issues stay visible.
 
 On 14 archived development model records, whole-answer outcomes remain 12 REVIEW and 2 REPAIRED. Six REVIEW records now have explicit separately checked limited guidance. Among 23 authored controls, four positive cases move from REVIEW to PASS. These are engineering observations, not independent accuracy or human usefulness estimates. A fixed three-question fresh local Qwen smoke returned three REVIEW/PARTIAL decisions; all original responses are saved.

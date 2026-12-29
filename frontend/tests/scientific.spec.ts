@@ -34,8 +34,8 @@ test("saved scoring comparisons preserve pending review and export provenance", 
     page.getByText(/configured target model\(s\) represented/),
   ).toBeVisible();
   await expect(
-    page.getByText(/Second-model and official-excerpt comparator outcomes/),
-  ).toContainText("Pending");
+    page.getByText(/Comparator outputs retain their own study arms/),
+  ).toContainText("pending");
   const download = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Download independent report", exact: true })

@@ -191,7 +191,7 @@ if __name__ == "__main__":
             benchmark_v3.save(path, report)
             if a.activate:
                 activate(
-                    report, cfg.ROOT / "data", filename="comparison-scored-v1.json"
+                    report, cfg.ROOT / "data", filename="candidate-scored-v2.json"
                 )
 
         if a.activate and a.command != "evaluate":

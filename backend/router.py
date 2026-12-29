@@ -80,7 +80,7 @@ def discover(model):
         raise Blocked("endpoint unavailable or incompatible") from exc
 
 
-def preflight():
+def preflight(models=None):
     if os.getenv("OPENROUTER_CLOUD_OPT_IN", "false").lower() != "true":
         raise Blocked("cloud opt-in required")
     if not cfg.ROUTER_KEY:
@@ -91,11 +91,12 @@ def preflight():
         raise Blocked("invalid budget")
     if not cap.is_finite() or cap <= 0:
         raise Blocked("positive USD cap required")
-    return cap, discover(cfg.MODEL_ID), discover(cfg.EXTRACTOR)
+    target, extractor = models or (cfg.MODEL_ID, cfg.EXTRACTOR)
+    return cap, discover(target), discover(extractor)
 
 
-def prepare(body, ledger):
-    cap, target, extractor = preflight()
+def prepare(body, ledger, *, models=None):
+    cap, target, extractor = preflight(models=models) if models else preflight()
     ep = extractor if "response_format" in body else target
     if body["model"] != ep["model"]:
         raise Blocked("model mismatch")

@@ -366,22 +366,42 @@ export function Delivery({
   const [done, set] = useState<number[]>(() =>
     JSON.parse(localStorage.getItem(k) || "[]"),
   );
-  const text = [
-    ...(d.delivery?.status === "PARTIAL"
-      ? [
-          "Separately checked limited guidance. The complete original reply remains unverified.",
-        ]
-      : []),
-    d.answer,
-    ...(d.translationStatus && d.canonicalAnswer ? [d.canonicalAnswer] : []),
-    ...d.unknowns,
-    ...d.checklist.map(
-      (s: string, i: number) => (done.includes(i) ? "[x] " : "[ ] ") + s,
-    ),
-    ...(d.scopeBlocked ? [] : [portal]),
-    d.decisionId,
-    "Independent preparation guidance only.",
-  ].join("\n");
+  const policy = d.actionPolicy || {
+    portal: {
+      kind: d.scopeBlocked ? "HIDDEN" : "CONDITIONAL_REFERENCE",
+      reason:
+        "Historical reference only. Resource feasibility has not been rechecked.",
+      url: d.scopeBlocked ? null : portal,
+    },
+    saveGuidance: false,
+    saveKind: "REVIEW_SUMMARY",
+    offline: true,
+  };
+  const steps: string[] = d.actionPolicy ? d.checklist : [];
+  let index = 0;
+  const text = (
+    d.exportText ||
+    [
+      "Historical review summary; actions have not been rechecked.",
+      d.answer,
+      ...d.unknowns,
+      ...(policy.portal.url ? [policy.portal.reason, policy.portal.url] : []),
+      d.decisionId,
+    ].join("\n")
+  ).replace(/^\[ \] /gm, () => (done.includes(index++) ? "[x] " : "[ ] "));
+  const downloadLabel = !policy.saveGuidance
+    ? t(
+        "Download review summary",
+        "समीक्षा सारांश डाउनलोड करें",
+        "Review summary download karein",
+      )
+    : policy.offline
+      ? t(
+          "Save offline guidance",
+          "ऑफलाइन जानकारी सहेजें",
+          "Offline guidance save karein",
+        )
+      : t("Download checklist", "सूची डाउनलोड करें", "Checklist download karein");
   return (
     <>
       <div className="between">
@@ -420,6 +440,26 @@ export function Delivery({
         <small>{d.elapsedMs} ms</small>
       </div>
       <p className="answer">{d.answer}</p>
+      {d.constraintReconciliation?.statements?.length > 0 && (
+        <section className="finding" aria-label="Resource reconciliation">
+          <h3>Resources used for this check</h3>
+          <p>
+            Selected internet: {d.declaredContext?.internet || "unknown"}.
+            Reconciled internet: {d.context.internet}.
+          </p>
+          {d.constraintReconciliation.statements.map((s: Row) => (
+            <p key={s.start}>
+              {s.span} · {s.resource}: {s.value}
+            </p>
+          ))}
+          {d.constraintReconciliation.requiresClarification && (
+            <p className="warn">
+              Clarify the resource profile before following a route. Edit the
+              question or resource selections and check again.
+            </p>
+          )}
+        </section>
+      )}
       {d.delivery?.status === "PARTIAL" && (
         <section
           aria-label="Separately checked limited guidance"
@@ -457,9 +497,9 @@ export function Delivery({
       {citizen && d.verdict === "REVIEW" && !d.scopeBlocked && (
         <p>
           {t(
-            "Check the unresolved points on the official portal before following this advice.",
-            "सलाह पर अमल करने से पहले आधिकारिक पोर्टल पर बाकी बातें जाँचें।",
-            "Salaah par amal karne se pehle official portal par baaki baatein check karein.",
+            "The complete reply needs review. Reference information is not a checked next-step recommendation.",
+            "पूरे उत्तर की समीक्षा बाकी है। संदर्भ जानकारी जाँचा गया अगला चरण नहीं है।",
+            "Poore reply ka review baaki hai. Reference jaankari checked next step nahi hai.",
           )}
         </p>
       )}
@@ -467,9 +507,9 @@ export function Delivery({
         <details>
           <summary>
             {t(
-              "Checked guidance in English",
-              "अंग्रेज़ी में जाँचा गया उत्तर",
-              "English mein checked guidance",
+              "English review summary",
+              "अंग्रेज़ी समीक्षा सारांश",
+              "English review summary",
             )}
           </summary>
           <p lang="en">{d.canonicalAnswer}</p>
@@ -491,7 +531,7 @@ export function Delivery({
           {s}
         </p>
       ))}
-      {citizen && d.checklist.length > 0 && (
+      {citizen && steps.length > 0 && (
         <>
           <div className="between">
             <h3>
@@ -502,10 +542,10 @@ export function Delivery({
               )}
             </h3>
             <small>
-              {done.length} / {d.checklist.length} {t("checked", "पूरे", "poore")}
+              {done.length} / {steps.length} {t("checked", "पूरे", "poore")}
             </small>
           </div>
-          {d.checklist.map((s: string, i: number) => (
+          {steps.map((s: string, i: number) => (
             <label key={i} className="check">
               <input
                 type="checkbox"
@@ -531,37 +571,58 @@ export function Delivery({
         </>
       )}
       <div className="actions">
-        {!d.scopeBlocked && (
+        {policy.portal.kind !== "HIDDEN" && policy.portal.url && (
           <Portal
-            label={t(
-              "Open official portal",
-              "आधिकारिक पोर्टल खोलें",
-              "Official portal kholein",
-            )}
+            label={
+              policy.portal.kind === "RECOMMENDED"
+                ? t(
+                    "Open official portal",
+                    "आधिकारिक पोर्टल खोलें",
+                    "Official portal kholein",
+                  )
+                : t(
+                    "Official reference — when connected",
+                    "आधिकारिक संदर्भ — इंटरनेट उपलब्ध होने पर",
+                    "Official reference — internet milne par",
+                  )
+            }
           />
         )}
-        {citizen && d.checklist.length > 0 && (
+        {citizen && (
           <button
             className="secondary"
-            onClick={() => download("udyam-checklist.txt", text)}
+            onClick={() =>
+              download(
+                policy.saveGuidance
+                  ? "udyam-checklist.txt"
+                  : "review-summary.txt",
+                text,
+              )
+            }
           >
-            <Download />{" "}
-            {t(
-              "Download checklist",
-              "सूची डाउनलोड करें",
-              "Checklist download karein",
-            )}
+            <Download /> {downloadLabel}
           </button>
         )}
         <CopyButton
-          text={citizen ? text : d.answer}
-          label={t(
-            "Copy next steps",
-            "अगले चरण कॉपी करें",
-            "Agle steps copy karein",
-          )}
+          text={text}
+          label={
+            policy.saveGuidance
+              ? t(
+                  "Copy next steps",
+                  "अगले चरण कॉपी करें",
+                  "Agle steps copy karein",
+                )
+              : t(
+                  "Copy review summary",
+                  "समीक्षा सारांश कॉपी करें",
+                  "Review summary copy karein",
+                )
+          }
         />
       </div>
+      {policy.portal.kind === "CONDITIONAL_REFERENCE" && (
+        <p className="warn">{policy.portal.reason}</p>
+      )}
       <div className="links">
         <a href={"/evidence/" + d.decisionId}>View decision</a>
         <code>{d.decisionId}</code>

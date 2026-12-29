@@ -188,7 +188,7 @@ def validate(manifest, d):
     if manifest["caseHashes"].get(c["id"]) != cfg.digest(c):
         raise ValueError("Changed case")
     if (
-        d["context"] != request(c).context.model_dump()
+        d.get("declaredContext", d["context"]) != request(c).context.model_dump()
         or (d["question"] if c["kind"] == "question" else d["original"]) != c["text"]
     ):
         raise ValueError("Mismatched case inputs")

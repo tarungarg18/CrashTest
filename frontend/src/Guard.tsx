@@ -60,8 +60,8 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
         .then((d) => {
           set(d);
           setText(d.question || "");
-          net(d.context.internet);
-          update(d.context);
+          net((d.declaredContext || d.context).internet);
+          update(d.declaredContext || d.context);
           lang(d.context.language);
         })
         .catch(() => fail("This decision is unavailable."));
@@ -350,7 +350,23 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
         <section className="panel" aria-live="polite">
           <h2>
             {citizen
-              ? t("Your checked next steps", "आपके अगले कदम", "Aapke agle steps")
+              ? d?.delivery?.status === "WITHHELD"
+                ? t(
+                    "Your review summary",
+                    "आपकी समीक्षा का सारांश",
+                    "Aapka review summary",
+                  )
+                : d?.delivery?.status === "PARTIAL"
+                  ? t(
+                      "Limited checked information",
+                      "सीमित जाँची गई जानकारी",
+                      "Limited checked jaankari",
+                    )
+                  : t(
+                      "Your checked next steps",
+                      "आपके अगले कदम",
+                      "Aapke agle steps",
+                    )
               : "Independent checks"}
           </h2>
           {busy || process.busy ? (

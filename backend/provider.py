@@ -11,6 +11,7 @@ from .models import PRIVATE, safe_text
 
 slots = threading.BoundedSemaphore(1)
 benchmark_policy = ContextVar("benchmark_policy", default=None)
+study_models = ContextVar("explicit_study_models", default=None)
 
 
 def _check_benchmark(policy, record, ledger):
@@ -94,8 +95,21 @@ def headers():
 
 
 def call(messages, ledger, schema=None):
+    policy = benchmark_policy.get()
+    selected = study_models.get()
+    if selected and (
+        not cfg.CLOUD
+        or not policy
+        or policy[0].get("modelSelection") != "explicit-frozen-study"
+        or selected != (policy[0]["target"]["model"], policy[0]["extractor"]["model"])
+    ):
+        raise ProviderError("Explicit study model selection is not authorized")
     body = {
-        "model": cfg.EXTRACTOR if schema else cfg.MODEL_ID,
+        "model": selected[1 if schema else 0]
+        if selected
+        else cfg.EXTRACTOR
+        if schema
+        else cfg.MODEL_ID,
         "messages": messages,
         "temperature": 0,
         "max_tokens": (768 if cfg.CLOUD else 170) if schema is None else 256,
@@ -114,10 +128,13 @@ def call(messages, ledger, schema=None):
     record["promptHash"] = cfg.digest(messages)
     if cfg.CLOUD:
         try:
-            record.update(router.prepare(body, ledger))
+            record.update(
+                router.prepare(body, ledger, models=selected)
+                if selected
+                else router.prepare(body, ledger)
+            )
         except router.Blocked as exc:
             raise ProviderError(str(exc)) from exc
-    policy = benchmark_policy.get()
     if policy:
         _check_benchmark(policy, record, ledger)
     if not slots.acquire(blocking=False):

@@ -37,7 +37,11 @@ def transport(monkeypatch):
     monkeypatch.setattr(
         router,
         "preflight",
-        lambda: (Decimal("0.74"), endpoint(cfg.MODEL_ID), endpoint(cfg.EXTRACTOR)),
+        lambda models=None: (
+            Decimal("0.74"),
+            endpoint(models[0] if models else cfg.MODEL_ID),
+            endpoint(models[1] if models else cfg.EXTRACTOR),
+        ),
     )
     monkeypatch.setattr(provider, "status", lambda: {"status": "ready"})
     rows = [
@@ -188,6 +192,87 @@ def test_new_validation_adapter_binds_authored_question(transport, tmp_path):
     count = len(transport)
     validation_next.execute(cs, out, m, m["approval"], resume=True)
     assert len(transport) == count
+
+
+def test_model_quality_shares_generations_and_restores_selection(transport, tmp_path):
+    from scripts import model_quality_plan, model_quality_run
+
+    out = tmp_path / "quality"
+    m = model_quality_plan.plan(out)
+    done = model_quality_run.execute(out, m, m["approval"])
+    assert len(done["completed"]) == 4 and not done["uncertain"]
+    assert sum(b["model"] in model_quality_plan.TARGETS for b in transport) == 8
+    assert len(transport) <= 40 and provider.study_models.get() is None
+    before = len(transport)
+    model_quality_run.execute(out, m, m["approval"], resume=True)
+    assert len(transport) == before
+    ds = model_quality_run.records(out)
+    assert len(ds) == 16
+    for target in model_quality_plan.TARGETS:
+        for c in study.cases():
+            replies = {
+                d["original"]
+                for d in ds
+                if d["evaluation"]["targetModel"] == target
+                and d["benchmark"]["id"] == c["id"]
+            }
+            assert len(replies) == 1
+    result = model_quality_run.review(
+        "evaluate", out, tmp_path / "pending-quality.json"
+    )
+    assert result["status"] == "PENDING" and result["usage"]["attempts"] == len(
+        transport
+    )
+    assert result["sharedGenerationUsage"]["attempts"] == 8
+    assert all(sum(g["deliveryOutcomes"].values()) == 4 for g in result["groups"])
+    model_quality_run.review("forms", out, tmp_path / "quality-forms")
+    html = (tmp_path / "quality-forms/A.html").read_text(encoding="utf8")
+    assert '"targetModel"' not in html and '"verdict"' not in html
+
+
+def test_study_model_override_requires_frozen_policy(transport):
+    token = provider.study_models.set(
+        ("qwen/qwen3-235b-a22b-2507", "meta-llama/llama-3.3-70b-instruct")
+    )
+    try:
+        with pytest.raises(provider.ProviderError, match="not authorized"):
+            provider.call([], [])
+    finally:
+        provider.study_models.reset(token)
+    assert not transport
+
+
+def test_model_quality_preserves_failed_shared_generation(
+    transport, tmp_path, monkeypatch
+):
+    from scripts import model_quality_plan, model_quality_run
+
+    original = httpx.post
+
+    def unavailable(url, **kwargs):
+        if kwargs["json"]["model"] == model_quality_plan.TARGETS[1]:
+            transport.append(kwargs["json"])
+            return httpx.Response(503, json={"error": {"message": "Authored outage"}})
+        return original(url, **kwargs)
+
+    monkeypatch.setattr(httpx, "post", unavailable)
+    out = tmp_path / "quality-failed-target"
+    m = model_quality_plan.plan(out)
+    model_quality_run.execute(out, m, m["approval"])
+    ds = model_quality_run.records(out)
+    failed = [
+        d for d in ds if d["evaluation"]["targetModel"] == model_quality_plan.TARGETS[1]
+    ]
+    assert len(failed) == 8 and all(
+        d["verdict"] == "ERROR" and not d["original"] for d in failed
+    )
+    count = len(transport)
+    model_quality_run.execute(out, m, m["approval"], resume=True)
+    assert len(transport) == count and provider.study_models.get() is None
+    report = model_quality_run.review(
+        "evaluate", out, tmp_path / "pending-failure.json"
+    )
+    assert report["usage"]["missingCostCalls"] >= 4
 
 
 def test_malformed_baselines_are_preserved_without_retry(
