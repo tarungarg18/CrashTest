@@ -1,5 +1,6 @@
 """Replay the exact authored source-review controls, without inference or live claims."""
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,9 @@ from backend.models import Question
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out", type=Path)
+    args = parser.parse_args()
     root = config.ROOT / "evidence/code-review-v1"
     before = json.loads((root / "constraints-before.json").read_text(encoding="utf8"))
     rows = [
@@ -44,7 +48,7 @@ def main():
         "providerCalls": 0,
         "cases": results,
     }
-    with (root / "constraints-after.json").open("x", encoding="utf8") as f:
+    with args.out.open("x", encoding="utf8") as f:
         json.dump(report, f, indent=2)
     print(
         [

@@ -22,9 +22,10 @@ Reproduce saved modeled traces without inference:
 
 ```powershell
 .venv/Scripts/python.exe scripts/replay_all.py tmp/jury-replay-new.json
+.venv/Scripts/python.exe scripts/review_corrections.py tmp/jury-controls-new.json
 ```
 
-The exact connectivity replay is scripts/review_corrections.py. Its committed output is immutable; reproduce in a separate checkout/output location rather than overwriting evidence.
+Use new output filenames to preserve prior evidence. The control replay reads only the five committed authored development controls, performs no inference and records the current backend revision.
 
 ## Five defensible claims
 

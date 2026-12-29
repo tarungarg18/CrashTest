@@ -20,12 +20,12 @@ The resource parser is deliberately bounded. It recognizes the declared English 
 All files below are under `evidence/code-review-v1/` unless otherwise noted.
 
 - `preservation.json`: hashes of 173 preexisting protected configuration, held/candidate and review files. All checked unchanged.
-- `constraints-before.json`, `constraints-after.json`: five exact authored controls with fixture source observations and zero inference. They are not genuine model failures.
+- `constraints-before.json`, `constraints-after.json`, `constraints-release.json`: five exact authored controls with fixture source observations and zero inference. The release replay repeats them at the final frozen backend revision. They are not genuine model failures.
 - `source-observations.json`, `source-retry.json`: actual official GET attempts returned HTTP 503. These remain preserved failures. A later genuine local citizen request obtained current matching HTTP 200 observations, preserved in local-smoke/source-recovery.json. Production delivery withholds checked actions during unavailability.
 - `development-recheck.json`: 37 allowlisted development rechecks, zero inference, using the identical previously captured observation in evidence/useful-delivery-v1/source-observations.json while it remained within the configured 24-hour window. This is recorded-source replay, not a successful fresh source observation after the HTTP 503.
 - The 14 archived genuine model records retain 2 COMPLETE, 6 PARTIAL and 6 WITHHELD; whole-answer outcomes remain 2 REPAIRED / 12 REVIEW. The other 23 records are authored controls. No independent usefulness or accuracy is inferred.
 - `development-pending.json`: 60 deduplicated review items, 540 pending fields. Private reviewer forms are data/code-review-v1-review/A.html and B.html. Existing held and older review packets remain intact; label sets must not be transferred between packets without matching their batch IDs.
-- `replay.json`: all 183 modeled historical traces match; four legacy exports have no trace.
+- `replay.json`: all 183 modeled historical traces match; four legacy exports have no trace. `replay-release.json` also includes the new genuine local citizen decision: all 184 traces match.
 - Full backend suite: 248 passed, one existing Starlette/httpx deprecation warning. Production frontend build passed. Final fixture Chrome suite: 29 passed. Genuine local Chrome suite: 13 passed, 16 fixture-only skips. The actual local citizen decision is local-smoke/D-96a2f1f5dab64de08f8a40d5155ecdb5.json: REVIEW/PARTIAL, current matching official observations and two real calls. Browser and clean-checkout receipts are recorded in validation.json and clean-checkout.json.
 
 Independent safety, factual correctness, usefulness, comparative quality and semantic extraction completeness remain pending. No human labels were generated. The existing source review's subjective ratings are not product metrics.
