@@ -1,0 +1,7 @@
+# Public demo correction
+
+1. Inspect release/render-jury cb99384, fetched main, Render YAML, auth/API/storage/jobs/budget/provider and existing evidence. Preserve all historical files and legacy tests. No deployed credentials or service URL are connected in this environment.
+2. Add public mode with anonymous HttpOnly browser capability sessions, CSRF and mandatory artifact ownership. Propagate ownership into worker threads, scope every artifact/list/cache/idempotency path and keep admin/integration routes protected. Old shared artifacts remain operator-only.
+3. Restrict public inputs to synthetic questions and authored controls; bound public AI and experiment attempts, profiles, calls, body size and concurrency. Permit ephemeral SQLite with explicitly non-durable restart limits; verify an independent positive non-resetting provider key cap before paid public calls. No paid tests in this task.
+4. Remove login/sign-out from the public UI. Keep visitor-owned investigation/replay and committed aggregate evidence usable. Explain 402/403/429 safely and add read-only credential/limit diagnostics without printing secrets.
+5. Test cross-visitor isolation, anonymous flow, legacy regressions, browser/mobile, malformed/provider/source/budget failures, replay and build. Refresh runbook/progress/decisions. Fetch main again, verify ancestry/newer work, merge normally and push main without force.

@@ -60,7 +60,9 @@ function currentSession() {
 export function SessionControl() {
   const [active, setActive] = useState(false);
   useEffect(() => {
-    currentSession().then((s) => setActive(s.deployment && s.authenticated));
+    currentSession().then((s) =>
+      setActive(s.deployment && !s.publicDemo && s.authenticated),
+    );
   }, []);
   return active ? (
     <button
@@ -103,6 +105,10 @@ export async function api(
     options.body = JSON.stringify(body);
   }
   let res = await fetch(path, options);
+  if (res.status === 401 && session.publicDemo)
+    throw Error(
+      "Your temporary demo session expired. Refresh this page to continue.",
+    );
   if (res.status === 401 && session.deployment) {
     location.assign("/auth/login");
     throw Error("Jury session expired. Sign in again.");
@@ -139,6 +145,35 @@ export async function api(
   return data;
 }
 let key = "";
+export function useDemo() {
+  const [session, set] = useState<Row>();
+  useEffect(() => {
+    currentSession()
+      .then(set)
+      .catch(() => {});
+  }, []);
+  return session;
+}
+export function DemoQuestion({
+  value,
+  change,
+}: {
+  value: string;
+  change: (s: string) => void;
+}) {
+  const demo = useDemo();
+  return (
+    <select
+      aria-label="Synthetic example question"
+      value={value}
+      onChange={(e) => change(e.target.value)}
+    >
+      {(demo?.questions || []).map((q: string) => (
+        <option key={q}>{q}</option>
+      ))}
+    </select>
+  );
+}
 const reads = new Map<
   string,
   { controller: AbortController; promise: Promise<any>; users: number }

@@ -149,7 +149,7 @@ def call(messages, ledger, schema=None):
                 record["billingReservationId"] = billing_id
             except ValueError as exc:
                 raise ProviderError(
-                    "Jury budget unavailable or exhausted", "BUDGET_EXHAUSTED"
+                    "Demo budget unavailable or exhausted", "BUDGET_EXHAUSTED"
                 ) from exc
         if policy:
             policy[1](ledger)
@@ -162,7 +162,16 @@ def call(messages, ledger, schema=None):
         )
         record["status"] = res.status_code
         if res.status_code != 200:
-            raise ProviderError(f"provider HTTP {res.status_code}", "HTTP_STATUS")
+            messages = {
+                402: "AI credits or provider spending allowance are unavailable. Ask the operator to check account credits, key budget and in-flight reservations.",
+                403: "AI provider access or budget is unavailable. Ask the operator to check key permissions and budget.",
+                429: "AI provider is busy or rate limited. Try later.",
+            }
+            raise ProviderError(
+                messages.get(res.status_code, "AI provider request failed.")
+                + f" (HTTP {res.status_code})",
+                "HTTP_STATUS",
+            )
         try:
             obj = res.json()
         except ValueError as exc:

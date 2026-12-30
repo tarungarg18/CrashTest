@@ -85,6 +85,8 @@ def preflight(models=None):
         raise Blocked("cloud opt-in required")
     if not cfg.ROUTER_KEY:
         raise Blocked("missing OpenRouter key")
+    if cfg.PUBLIC:
+        key_limits()
     try:
         cap = Decimal(os.getenv("OPENROUTER_MAX_RUN_COST_USD", "0"))
     except InvalidOperation:
@@ -93,6 +95,43 @@ def preflight(models=None):
         raise Blocked("positive USD cap required")
     target, extractor = models or (cfg.MODEL_ID, cfg.EXTRACTOR)
     return cap, discover(target), discover(extractor)
+
+
+def key_limits():
+    """Read-only safeguard. A non-resetting provider cap survives instance loss."""
+    try:
+        response = httpx.get(
+            f"{BASE}/key",
+            headers={"Authorization": "Bearer " + cfg.ROUTER_KEY},
+            timeout=8,
+            trust_env=False,
+        )
+        if response.status_code != 200:
+            raise Blocked(
+                "Provider access unavailable; operator must check key access and credits."
+            )
+        data = response.json()["data"]
+        limit = Decimal(str(data.get("limit")))
+        remaining = Decimal(str(data.get("limit_remaining")))
+        maximum = Decimal(os.getenv("JURY_SPEND_CAP_USD", "0"))
+        if (
+            not limit.is_finite()
+            or limit <= 0
+            or limit > maximum
+            or not remaining.is_finite()
+            or remaining <= 0
+            or data.get("limit_reset") is not None
+        ):
+            raise Blocked(
+                "A positive, non-resetting OpenRouter key spending cap with remaining credit is required."
+            )
+        return {
+            k: data.get(k) for k in ("limit", "limit_remaining", "limit_reset", "usage")
+        }
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, InvalidOperation) as exc:
+        raise Blocked(
+            "Unable to verify independent provider spending cap; AI requests are disabled."
+        ) from exc
 
 
 def prepare(body, ledger, *, models=None):

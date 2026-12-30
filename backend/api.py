@@ -19,6 +19,7 @@ from . import (
     jobs,
     lab,
     operations,
+    privacy,
     provider,
     reports,
     sources,
@@ -31,7 +32,8 @@ from .models import Advice, Control, Question
 @asynccontextmanager
 async def lifespan(app):
     access.validate()
-    jobs.recover()
+    with privacy.scope(None):
+        jobs.recover()
     yield
 
 
@@ -78,6 +80,8 @@ async def limits(req: Request, call_next):
             or int(req.headers["content-length"]) > 18000
         ):
             return JSONResponse({"detail": "Request too large."}, 413)
+        if len(await req.body()) > 18000:
+            return JSONResponse({"detail": "Request too large."}, 413)
     group = operations.policy(req.method, path)
     limited = (
         req.method != "GET"
@@ -119,7 +123,8 @@ async def limits(req: Request, call_next):
         )
     ):
         return JSONResponse({"detail": "Gate key required."}, 401)
-    return await call_next(req)
+    with privacy.scope(getattr(req.state, "demo_owner", privacy.DENY)):
+        return await call_next(req)
 
 
 @app.middleware("http")
@@ -231,7 +236,7 @@ def status():
             provider.status,
         ),
         "version": sources.VERSION,
-        "maxCalls": cfg.MAX_CALLS,
+        "maxCalls": min(6, cfg.MAX_CALLS) if cfg.PUBLIC else cfg.MAX_CALLS,
         "timeout": cfg.TIMEOUT,
     }
 
@@ -310,7 +315,9 @@ def history(
 
 @app.get("/api/independent-scores")
 def independent_scores():
-    return reports.available(cfg.ROOT)
+    return reports.available(
+        cfg.ROOT, cfg.ROOT / "__no_private_reports" if cfg.PUBLIC else None
+    )
 
 
 @app.get("/api/decisions")

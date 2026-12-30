@@ -1,6 +1,6 @@
 # CrashTest AI
 
-Render release: [exact deployment steps and environment](docs/RENDER-DEPLOY.md). The Docker runtime uses explicitly configured OpenRouter models, server-side jury sessions, CSRF, a separate integration secret, and persistent spending/job records. It is one protected shared jury workspace, not a multi-tenant service. No local database or provider key is included in the image. Local Qwen remains available for development.
+Public Render demo: [deployment and spending safeguards](docs/PUBLIC-DEMO-DEPLOY.md). Judges open the website without a login. Synthetic questions, anonymous browser sessions, CSRF and artifact ownership keep visitors' saved decisions separate. Operator integrations remain protected or disabled. Render Free storage and local counters are temporary; a separately capped OpenRouter key is mandatory before public paid requests. Local Qwen and the legacy private jury mode remain available for development and regression tests.
 
 The recorded “how to start udyam registration” defect is corrected: the exact captured fee instruction is now a source-linked conflict; the complete response remains REVIEW with independently checked limited guidance. See [release evidence](evidence/render-release/jam-final.json) and [actual verification receipt](evidence/render-release/validation.json). Paid cloud inference and an actual Render deployment are not claimed without their observed smoke checks.
 

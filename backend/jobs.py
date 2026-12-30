@@ -3,10 +3,11 @@
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 
 from fastapi import APIRouter, HTTPException
 
-from . import config, gate, operations, store
+from . import config, demo, gate, operations, store
 from .models import Advice, Control, Question
 
 router = APIRouter()
@@ -42,7 +43,12 @@ def submit(req, origin):
 
     def admitted():
         nonlocal reserved
-        value = reserve(create)
+
+        def public_create():
+            demo.admit(req)
+            return create()
+
+        value = reserve(public_create)
         reserved = True
         return value
 
@@ -61,7 +67,7 @@ def submit(req, origin):
         job, new = existing
         if new:
             try:
-                pool.submit(execute, job, req)
+                pool.submit(copy_context().run, execute, job, req)
             except Exception:
                 operations.inference.release()
                 job["status"] = "error"

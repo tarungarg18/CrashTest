@@ -13,7 +13,11 @@ DB = Path(os.getenv("DATABASE", "data/crashtest.sqlite"))
 MODEL_URL = os.getenv("MODEL_URL", "http://127.0.0.1:8091/v1").rstrip("/")
 MODEL_ID = os.getenv("MODEL_ID", "qwen2.5-1.5b-instruct-q4_k_m")
 PROVIDER = os.getenv("AI_PROVIDER", "local")
-DEPLOYED = os.getenv("DEPLOYMENT_MODE", "local") == "jury"
+MODE = os.getenv("DEPLOYMENT_MODE", "local")
+if MODE not in ("local", "jury", "public"):
+    raise ValueError("Unknown deployment mode")
+PUBLIC = MODE == "public"
+DEPLOYED = MODE in ("jury", "public")
 PUBLIC_ORIGIN = os.getenv("PUBLIC_ORIGIN", "").rstrip("/")
 if PROVIDER not in ("local", "openrouter"):
     raise ValueError("Unknown AI_PROVIDER")

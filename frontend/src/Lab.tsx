@@ -21,6 +21,8 @@ import {
   Checks,
   originLabel,
   sensitive,
+  useDemo,
+  DemoQuestion,
   type Row,
 } from "./shared";
 const base: Row = {
@@ -148,10 +150,13 @@ function Task({
 }) {
   const [busy, set] = useState(false),
     [error, fail] = useState("");
+  const demo = useDemo();
+  const operatorOnly =
+    demo?.publicDemo && /\/cases\/.*\/(minimize|repair|regress)/.test(path);
   return (
     <>
       <button
-        disabled={busy}
+        disabled={busy || operatorOnly}
         className={secondary ? "secondary" : ""}
         onClick={async () => {
           set(true);
@@ -165,7 +170,7 @@ function Task({
           }
         }}
       >
-        {busy ? "Working…" : label}
+        {operatorOnly ? label + " (operator only)" : busy ? "Working…" : label}
       </button>
       {error && <p role="alert">{error}</p>}
     </>
@@ -237,6 +242,7 @@ function Scenario({
   );
 }
 export function Wizard() {
+  const demo = useDemo();
   const [recordingOffset, setRecordingOffset] = useState(0);
   const status = useData("/api/status"),
     history = useData("/api/history?limit=100&offset=" + recordingOffset);
@@ -246,6 +252,18 @@ export function Wizard() {
     );
   const [msg, say] = useState(""),
     [busy, load] = useState(false);
+  useEffect(() => {
+    if (demo?.publicDemo)
+      set((s) => ({
+        ...s,
+        question: demo.questions.includes(s.question)
+          ? s.question
+          : demo.questions[0],
+        profiles: 2,
+        budget: 6,
+        repeats: 1,
+      }));
+  }, [demo]);
   const token = useRef(id());
   const update = (o: Row) => {
     set({ ...state, ...o });
@@ -310,15 +328,22 @@ export function Wizard() {
             </p>
             <label>
               Prompt · English
-              <textarea
-                required
-                minLength={3}
-                maxLength={700}
-                rows={3}
-                value={state.question}
-                disabled={!live}
-                onChange={(e) => update({ question: e.target.value })}
-              />
+              {demo?.publicDemo ? (
+                <DemoQuestion
+                  value={state.question}
+                  change={(question) => update({ question })}
+                />
+              ) : (
+                <textarea
+                  required
+                  minLength={3}
+                  maxLength={700}
+                  rows={3}
+                  value={state.question}
+                  disabled={!live}
+                  onChange={(e) => update({ question: e.target.value })}
+                />
+              )}
             </label>
             <p>
               Use non-sensitive questions only. Saved drafts stay in this
@@ -478,10 +503,10 @@ export function Wizard() {
                       max={
                         (
                           {
-                            profiles: 50,
+                            profiles: demo?.publicDemo ? 2 : 50,
                             budget: status.data.maxCalls,
                             seed: 2147483647,
-                            repeats: 3,
+                            repeats: demo?.publicDemo ? 1 : 3,
                           } as Row
                         )[k]
                       }

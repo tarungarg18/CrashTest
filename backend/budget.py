@@ -28,7 +28,7 @@ def caps():
 
 
 def reserve(record):
-    if not os.path.ismount(config.DB.parent):
+    if not config.PUBLIC and not os.path.ismount(config.DB.parent):
         raise ValueError(
             "Paid jury inference requires a mounted persistent database directory"
         )

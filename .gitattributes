@@ -15,3 +15,5 @@ backend/languages.py text eol=lf
 backend/operations.py text eol=lf
 backend/search.py text eol=lf
 backend/store.py text eol=lf
+backend/demo.py text eol=lf
+backend/privacy.py text eol=lf

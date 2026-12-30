@@ -1,5 +1,7 @@
 # Deploy the protected jury workspace on Render
 
+**Historical private-jury instructions. For the current login-free public release on main, follow [PUBLIC-DEMO-DEPLOY.md](PUBLIC-DEMO-DEPLOY.md). Do not apply the shared-workspace access or persistent-disk claims below to Render Free.**
+
 This release uses one Docker service, FastAPI and built React at the same origin, with one worker/instance and SQLite on a persistent disk. It is a shared jury workspace: every signed-in reviewer and integration client can access all records in that workspace. It is not a multi-tenant public application. Use synthetic, non-sensitive data. Do not import your private local database or sealed evaluation inputs.
 
 ## Verification limits

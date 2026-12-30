@@ -30,9 +30,12 @@ import {
   Portal,
   SessionControl,
   OriginalReply,
+  useDemo,
+  DemoQuestion,
 } from "./shared";
 
 export function Guard({ citizen = false }: { citizen?: boolean }) {
+  const demo = useDemo();
   const [mode, setMode] = useState(citizen ? "assistant" : "external"),
     [text, setText] = useState(""),
     [internet, net] = useState(citizen ? "unknown" : "stable"),
@@ -46,6 +49,12 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
     load: retryStatus,
   } = useData("/api/status");
   const t = words(language);
+  useEffect(() => {
+    if (demo?.publicDemo) {
+      if (mode === "external") setMode("assistant");
+      if (!demo.questions.includes(text)) setText(demo.questions[0]);
+    }
+  }, [demo, mode]);
   const [resources, update] = useState<Row>({});
   const process = useVerification(
     citizen ? "citizen-job" : "guard-job",
@@ -146,7 +155,9 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                   set(undefined);
                 }}
               >
-                <option value="external">Paste an external reply</option>
+                {!demo?.publicDemo && (
+                  <option value="external">Paste an external reply</option>
+                )}
                 <option value="assistant">Ask the live model</option>
                 <option value="control">Authored negative control</option>
               </select>
@@ -162,23 +173,34 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
               {assistant
                 ? t("Your question", "आपका सवाल", "Aapka sawaal")
                 : "Raw AI response"}
-              <textarea
-                required
-                minLength={3}
-                maxLength={assistant ? 700 : 4000}
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={citizen ? 3 : 5}
-                placeholder={
-                  assistant
-                    ? t(
-                        "How do I start Udyam registration?",
-                        "क्या पंजीकरण के लिए शुल्क है?",
-                        "Registration ki fee hai kya?",
-                      )
-                    : "Paste the reply to verify…"
-                }
-              />
+              {demo?.publicDemo ? (
+                <>
+                  <p>
+                    Public demo: synthetic examples only. Your temporary history
+                    is private to this browser session and may disappear after
+                    restart.
+                  </p>
+                  <DemoQuestion value={text} change={setText} />
+                </>
+              ) : (
+                <textarea
+                  required
+                  minLength={3}
+                  maxLength={assistant ? 700 : 4000}
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  rows={citizen ? 3 : 5}
+                  placeholder={
+                    assistant
+                      ? t(
+                          "How do I start Udyam registration?",
+                          "क्या पंजीकरण के लिए शुल्क है?",
+                          "Registration ki fee hai kya?",
+                        )
+                      : "Paste the reply to verify…"
+                  }
+                />
+              )}
             </label>
           )}
           <div className="fields">
@@ -339,8 +361,18 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
           </button>
           {assistant && status && status.status !== "ready" && (
             <p role="alert" className="warn">
-              Model {status.status}. Start the provider and refresh.{" "}
-              <a href="/live">Check pasted advice</a>
+              {demo?.publicDemo ? (
+                <>
+                  AI is currently unavailable: {status.status}. Please try later
+                  or ask the operator to check OpenRouter credits, key
+                  permissions and the independent key spending cap.
+                </>
+              ) : (
+                <>
+                  Model {status.status}. Start the provider and refresh.{" "}
+                  <a href="/live">Check pasted advice</a>
+                </>
+              )}
             </p>
           )}
           {assistant && statusError && (

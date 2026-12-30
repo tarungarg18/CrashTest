@@ -5,7 +5,7 @@ for (const width of [1440, 390]) {
   test(`HTTPS shared jury session, CSRF and Jam replay at ${width}px`, async ({
     page,
     context,
-  }) => {
+  }, testInfo) => {
     const request = context.request;
     await page.setViewportSize({ width, height: 900 });
     expect((await request.get("/api/history")).status()).toBe(401);
@@ -76,7 +76,7 @@ for (const width of [1440, 390]) {
       ),
     ).toBe(true);
     await page.screenshot({
-      path: `../evidence/render-release/jury-${width}.png`,
+      path: testInfo.outputPath(`jury-${width}.png`),
       fullPage: true,
     });
     await page

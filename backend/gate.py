@@ -343,7 +343,11 @@ def decide(
         result.update(
             unknowns=[str(exc)],
             operationalError=exc.code,
-            answer="The assistant could not respond. No unchecked advice was delivered.",
+            answer=(
+                "AI credits or provider spending allowance are unavailable. Please try later or ask the operator to check OpenRouter credits and key limits. No unchecked advice was delivered."
+                if "HTTP 402" in str(exc)
+                else "The assistant could not respond. No unchecked advice was delivered."
+            ),
         )
     delivery.attach(result, req, rows or [])
     result["diagnostics"] = diagnostics.classify(result)

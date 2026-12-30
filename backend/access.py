@@ -17,6 +17,10 @@ COOKIE = "__Host-crashtest"
 
 
 def validate():
+    if config.PUBLIC:
+        from . import demo
+        demo.validate()
+        return
     if not config.DEPLOYED:
         return
     code = os.getenv("JURY_ACCESS_CODE", "")
@@ -85,6 +89,9 @@ def session(req):
 
 
 def authorize(req):
+    if config.PUBLIC:
+        from . import demo
+        return demo.authorize(req)
     if not config.DEPLOYED:
         return None
     path = req.url.path
@@ -115,6 +122,9 @@ def authorize(req):
 
 @router.get("/auth/session")
 def status(req: Request):
+    if config.PUBLIC:
+        from . import demo
+        return demo.bootstrap(req)
     s = session(req) if config.DEPLOYED else None
     return {
         "deployment": config.DEPLOYED,
