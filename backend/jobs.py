@@ -176,6 +176,13 @@ def cancel(key: str):
 
 
 def recover():
+    for run in store.items("run"):
+        if run["status"] not in {"complete", "canceled", "error", "interrupted"}:
+            run.update(
+                status="interrupted",
+                stopReason="Server restarted; reconcile stored calls. No automatic paid retry.",
+            )
+            store.update_run(run)
     for job in store.items("job"):
         if job["status"] not in TERMINAL:
             job.update(

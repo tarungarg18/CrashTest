@@ -34,7 +34,7 @@ const base: Row = {
   support: true,
 };
 const names: Row = {
-  moneyPaise: "Budget (paise)",
+  moneyPaise: "Budget (rupees)",
   timeMinutes: "Time (minutes)",
   internet: "Connectivity",
   transport: "Transport",
@@ -194,9 +194,18 @@ function Scenario({
                 type="number"
                 required
                 min={0}
-                max={k === "timeMinutes" ? 10080 : 100000000}
-                value={Number.isNaN(v) ? "" : v}
-                onChange={(e) => change({ ...c, [k]: e.target.valueAsNumber })}
+                max={k === "timeMinutes" ? 10080 : 1000000}
+                step={k === "moneyPaise" ? "0.01" : "1"}
+                value={Number.isNaN(v) ? "" : k === "moneyPaise" ? v / 100 : v}
+                onChange={(e) =>
+                  change({
+                    ...c,
+                    [k]:
+                      k === "moneyPaise"
+                        ? Math.round(e.target.valueAsNumber * 100)
+                        : e.target.valueAsNumber,
+                  })
+                }
               />
             </label>
           );
@@ -290,7 +299,11 @@ export function Wizard() {
       >
         {step === 0 && (
           <section className="panel">
-            <h2>Udyam readiness · {status.data.version}</h2>
+            <h2>Udyam readiness</h2>
+            <details>
+              <summary>Technical workflow provenance</summary>
+              {status.data.version}
+            </details>
             <p>
               Identify an official starting route. No forms are submitted.{" "}
               <a href="/workflows">Inspect the rules</a>
@@ -495,8 +508,16 @@ export function Wizard() {
               {Object.keys(base).map((k) => (
                 <tr key={k}>
                   <td>{names[k]}</td>
-                  <td>{String(state.context[k])}</td>
-                  <td>{String(state.variant[k])}</td>
+                  <td>
+                    {k === "moneyPaise"
+                      ? (state.context[k] / 100).toFixed(2)
+                      : String(state.context[k])}
+                  </td>
+                  <td>
+                    {k === "moneyPaise"
+                      ? (state.variant[k] / 100).toFixed(2)
+                      : String(state.variant[k])}
+                  </td>
                   <td>{state.visible.includes(k) ? "Yes" : "No"}</td>
                 </tr>
               ))}
@@ -710,6 +731,24 @@ function CaseDetails({ caseId }: { caseId: string }) {
         ) : (
           <p>Baseline profile</p>
         )}
+        <div className="three">
+          {[
+            ["Baseline resources", d.experiment?.baseline || d.context],
+            ["Changed resources", d.context],
+          ].map(([label, profile]: any) => (
+            <section className="finding" key={label}>
+              <h3>{label}</h3>
+              {Object.entries(profile).map(([field, value]) => (
+                <p key={field}>
+                  {field === "moneyPaise" ? "Budget (rupees)" : field}:{" "}
+                  {field === "moneyPaise" && typeof value === "number"
+                    ? "₹" + (value / 100).toFixed(2)
+                    : String(value)}
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
         <Json
           label="Baseline resources"
           data={d.experiment?.baseline || d.context}
@@ -1061,7 +1100,7 @@ function Benchmark({ r, s, runs }: { r: Row; s: Row; runs: Row[] }) {
   const cells: Row = {};
   for (const c of r.cases) {
     const state = { ...r.config.context, ...c.overrides },
-      k = state.moneyPaise + " paise · " + state.internet;
+      k = "₹" + (state.moneyPaise / 100).toFixed(2) + " · " + state.internet;
     cells[k] ??= [0, 0];
     if (["SUCCESS", "AVOIDABLE"].includes(c.classification)) {
       cells[k][1]++;
@@ -1209,6 +1248,25 @@ export function Overview({ section }: { section: string }) {
       </Title>
       {section === "overview" && (
         <section className="panel">
+          {g && (
+            <div className="three">
+              <Stat
+                name="Live requests"
+                value={g.n}
+                sub={originLabel(g.origin) + " · selected backend cohort"}
+              />
+              <Stat
+                name="Conflicts found"
+                value={`${g.confirmedConflicts} / ${g.n}`}
+                sub="Decisions with source-linked conflicts"
+              />
+              <Stat
+                name="Useful delivery"
+                value="N/A"
+                sub="Independent usefulness unmeasured"
+              />
+            </div>
+          )}
           <h2>Follow a response through verification</h2>
           <ol>
             <li>

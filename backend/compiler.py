@@ -10,7 +10,7 @@ from .config import URLS
 from .sources import RULES
 from .sources import VERSION as RULE_VERSION
 
-VERSION = "span-10"
+VERSION = "span-11"
 
 
 class Candidate(BaseModel):
@@ -169,6 +169,11 @@ DOCUMENT = r"(?:pan(?: card)?|aadhaar(?: card)?|gstin|(?:business|address|identi
 FILING = r"(?:yes, )?(?:the )?(?:udyam|msme) registration"
 AMOUNT = r"(?:(?:₹|rs\.?|inr) ?[1-9]\d*(?:\.\d{1,2})?|[1-9]\d* rupees)"
 CONFLICTS = [
+    (
+        "PAY",
+        "01",
+        r"(?:you (?:must|need to|have to|should) )?pay the required (?:registration )?fees?(?: online)?",
+    ),
     (
         "PAY",
         "01",

@@ -24,6 +24,56 @@ export const sensitive = (s: string) =>
     s,
   );
 export type Row = Record<string, any>;
+export function OriginalReply({ d }: { d: Row }) {
+  const text = d.original || "No reply received.";
+  const ranges = (d.findings || [])
+    .filter(
+      (f: Row) =>
+        f.status === "CONFLICT" && text.slice(f.start, f.end) === f.span,
+    )
+    .sort((a: Row, b: Row) => a.start - b.start);
+  let cursor = 0;
+  const parts: ReactNode[] = [];
+  for (const f of ranges) {
+    if (f.start < cursor) continue;
+    parts.push(
+      text.slice(cursor, f.start),
+      <mark key={f.start}>{text.slice(f.start, f.end)}</mark>,
+    );
+    cursor = f.end;
+  }
+  parts.push(text.slice(cursor));
+  return <blockquote>{parts}</blockquote>;
+}
+let sessionInfo: Promise<Row> | undefined;
+function currentSession() {
+  return (sessionInfo ??= fetch("/auth/session")
+    .then((r) => {
+      if (!r.ok) throw Error("Session service unavailable");
+      return r.json();
+    })
+    .catch((e) => {
+      sessionInfo = undefined;
+      throw e;
+    }));
+}
+export function SessionControl() {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    currentSession().then((s) => setActive(s.deployment && s.authenticated));
+  }, []);
+  return active ? (
+    <button
+      className="secondary"
+      onClick={async () => {
+        await api("/auth/logout", {});
+        location.assign("/auth/login");
+      }}
+    >
+      Sign out · shared workspace
+    </button>
+  ) : null;
+}
 export async function api(
   path: string,
   body?: unknown,
@@ -37,11 +87,15 @@ export async function api(
     )
   )
     throw Error("Remove identifiers, contact details and credentials.");
+  const session = await currentSession();
   const options: RequestInit = {
     signal,
     headers: {
       "Content-Type": "application/json",
       ...(key ? { "X-Gate-Key": key } : {}),
+      ...(body !== undefined && session.csrf
+        ? { "X-CSRF-Token": session.csrf }
+        : {}),
     },
   };
   if (body !== undefined) {
@@ -49,6 +103,10 @@ export async function api(
     options.body = JSON.stringify(body);
   }
   let res = await fetch(path, options);
+  if (res.status === 401 && session.deployment) {
+    location.assign("/auth/login");
+    throw Error("Jury session expired. Sign in again.");
+  }
   if (res.status === 401 && !key) {
     key =
       prompt(

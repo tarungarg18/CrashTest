@@ -89,7 +89,7 @@ def metric_rows():
             + ", json_extract(payload,'$.context.language'), json_extract(payload,'$.linkChecks'), "
             "COALESCE(length(json_extract(payload,'$.revised')),0)>0, "
             "(SELECT json_extract(value,'$.request.model') FROM json_each(payload,'$.calls') WHERE json_extract(value,'$.role')='compiler' LIMIT 1) "
-            "FROM artifacts WHERE kind='decision'"
+            ", json_extract(payload,'$.findings'), json_extract(payload,'$.delivery.status') FROM artifacts WHERE kind='decision'"
         ).fetchall()
     return [
         {
@@ -97,6 +97,10 @@ def metric_rows():
             "context": {"language": row[6]},
             "linkChecks": json.loads(row[7] or "[]"),
             "revised": bool(row[8]),
+            "confirmedConflict": any(
+                f.get("status") == "CONFLICT" for f in json.loads(row[10] or "[]")
+            ),
+            "deliveryStatus": row[11] or "UNRECORDED",
             "calls": [{"role": "compiler", "request": {"model": row[9]}}]
             if row[9]
             else [],
@@ -124,6 +128,21 @@ def once(kind, request, body, create):
                     409, "This request ID is already used with different input."
                 )
             return json.loads(row[1]), False
+        if config.DEPLOYED and kind == "decision":
+            # Persist intent before paid work; an uncertain restart cannot bill again.
+            with connection() as db:
+                db.execute(
+                    "CREATE TABLE IF NOT EXISTS jury_requests (request TEXT PRIMARY KEY, fingerprint TEXT NOT NULL)"
+                )
+                inserted = db.execute(
+                    "INSERT OR IGNORE INTO jury_requests VALUES(?,?)",
+                    (request, fingerprint),
+                ).rowcount
+            if not inserted:
+                raise HTTPException(
+                    409,
+                    "This request may already have started. Reconcile its provider calls before creating another request; automatic retry is disabled.",
+                )
         obj = create()
         put(
             kind,

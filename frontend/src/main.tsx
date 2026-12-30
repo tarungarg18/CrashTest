@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Skeleton, ErrorBoundary, Toasts } from "./experience";
 import { Guard } from "./Guard";
+import { SessionControl } from "./shared";
 const Wizard = lazy(() => import("./Lab").then((m) => ({ default: m.Wizard })));
 const Bay = lazy(() => import("./Lab").then((m) => ({ default: m.Bay })));
 const Investigate = lazy(() =>
@@ -56,6 +57,10 @@ const nav: [string, string, typeof Menu][] = [
   ["/settings", "Settings", Settings2],
 ];
 function Route({ path }: { path: string }) {
+  useEffect(() => {
+    document.title =
+      path === "/" ? "Udyam Readiness | CrashTest AI" : "CrashTest AI";
+  }, [path]);
   useEffect(() => {
     const heading = document.querySelector("h1");
     if (heading instanceof HTMLElement) {
@@ -199,7 +204,8 @@ function App() {
           </button>{" "}
           Workspace <span>/</span> <strong>{name}</strong>
           <Contrast />
-          <small>CrashTest AI · v3</small>
+          <small>CrashTest AI</small>
+          <SessionControl />
         </header>
         <main id="content">{view(<Route path={path.split("?")[0]} />)}</main>
       </div>

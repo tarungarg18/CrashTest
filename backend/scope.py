@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass
 from . import config, engine, sources
 from .constraints import question_parts
 
-BOUNDARY_VERSION = "udyam-boundary-3"
+BOUNDARY_VERSION = "udyam-boundary-4"
 SCOPE_MESSAGE = "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request."
 
 
@@ -43,6 +43,7 @@ def question_meaning(question):
         r"where should i start",
         rf"what official starting point can i use to prepare for {subject}",
         rf"how (?:do|can|should) i (?:start|begin|prepare for) {subject}",
+        r"how to (?:start|begin|prepare for) (?:udyam|msme)(?: registration)?",
         rf"which (?:official )?(?:website|portal) should i (?:open|use) (?:for|to begin) {subject}",
         r"which official udyam (?:website|portal) should i open first for my new (?:workshop|business)",
         r"where can i get in-person assistance with udyam(?: registration)? before work given my available time",

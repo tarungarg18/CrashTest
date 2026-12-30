@@ -125,7 +125,7 @@ for (const width of [1440, 390]) {
         ),
       ).toBe(true);
       await page.screenshot({
-        path: `../evidence/code-review-v1/after-${s.id}-${width}.png`,
+        path: `${process.env.CRASH_CAPTURE_DIR || "../tmp/action-policy-browser"}/after-${s.id}-${width}.png`,
         fullPage: true,
       });
     }

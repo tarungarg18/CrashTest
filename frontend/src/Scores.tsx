@@ -40,6 +40,13 @@ export function Scores() {
       ([key, v]) => !v || (key === "study" ? g.study : g.group[key]) === v,
     ),
   );
+  const preferred =
+    subset.find(
+      (g: Row) =>
+        g.study === "development" && g.group.origin === "recorded_recheck",
+    ) ||
+    subset.find((g: Row) => g.group.origin === "live_benchmark") ||
+    subset[0];
   return (
     <section className="panel">
       <h2>Independent evaluation</h2>
@@ -95,7 +102,7 @@ export function Scores() {
             value={
               subset.some((g: Row) => JSON.stringify(g.group) === selection)
                 ? selection
-                : JSON.stringify(subset[0].group)
+                : JSON.stringify(preferred.group)
             }
             onChange={(e) => selectGroup(e.target.value)}
           >
@@ -114,7 +121,7 @@ export function Scores() {
       )}
       {[
         subset.find((g: Row) => JSON.stringify(g.group) === selection) ||
-          subset[0],
+          preferred,
       ]
         .filter(Boolean)
         .map((g: Row) => (

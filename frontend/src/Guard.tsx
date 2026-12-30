@@ -28,6 +28,8 @@ import {
   type Row,
   download,
   Portal,
+  SessionControl,
+  OriginalReply,
 } from "./shared";
 
 export function Guard({ citizen = false }: { citizen?: boolean }) {
@@ -262,7 +264,11 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                 </label>
               ))}
               {Object.entries({
-                moneyPaise: t("Budget (paise)", "बजट (पैसे)", "Budget (paise)"),
+                moneyPaise: t(
+                  "Budget (rupees)",
+                  "बजट (रुपये)",
+                  "Budget (rupees)",
+                ),
                 timeMinutes: t(
                   "Time (minutes)",
                   "समय (मिनट)",
@@ -274,14 +280,25 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                   <input
                     type="number"
                     min="0"
-                    max={key === "moneyPaise" ? 100000000 : 10080}
+                    max={key === "moneyPaise" ? 1000000 : 10080}
+                    step={key === "moneyPaise" ? "0.01" : "1"}
                     placeholder="—"
-                    value={resources[key] ?? ""}
+                    value={
+                      resources[key] == null
+                        ? ""
+                        : key === "moneyPaise"
+                          ? resources[key] / 100
+                          : resources[key]
+                    }
                     onChange={(e) =>
                       update({
                         ...resources,
                         [key]:
-                          e.target.value === "" ? null : Number(e.target.value),
+                          e.target.value === ""
+                            ? null
+                            : key === "moneyPaise"
+                              ? Math.round(Number(e.target.value) * 100)
+                              : Number(e.target.value),
                       })
                     }
                   />
@@ -376,9 +393,26 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
               <Delivery key={d.decisionId} d={d} citizen />
             ) : (
               <>
+                <h3>Investigation summary</h3>
+                <p>
+                  {originLabel(d.origin)} · Whole reply: {d.verdict} · Delivery:{" "}
+                  {d.delivery?.status || "Unrecorded"}. Exact conflicts are
+                  highlighted below.
+                </p>
                 <h3>Original reply · unchecked</h3>
-                <blockquote>{d.original || "No reply received."}</blockquote>
-                <Checks d={d} />
+                <OriginalReply d={d} />
+                {d.findings
+                  .filter((f: Row) => f.status === "CONFLICT")
+                  .map((f: Row) => (
+                    <section className="finding" key={f.start + f.ruleId}>
+                      <h4>{f.ruleId} · Source-linked conflict</h4>
+                      <p>{f.span}</p>
+                      <p>
+                        {d.evidence.find((e: Row) => e.ruleId === f.ruleId)
+                          ?.excerpt || "Inspect the official evidence below."}
+                      </p>
+                    </section>
+                  ))}
                 <h3>
                   {d.verdict === "REPAIRED"
                     ? "Corrected guidance"
@@ -396,6 +430,10 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                 {d.recheck && (
                   <Json data={d.recheck} label="Revision check details" />
                 )}
+                <details>
+                  <summary>All claims and official source evidence</summary>
+                  <Checks d={d} />
+                </details>
               </>
             )
           ) : (
@@ -474,6 +512,7 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
         <div>
           <Logo citizen />
           <Contrast language={language} />
+          <SessionControl />
           <a href="/live">
             Live Guard <ArrowRight />
           </a>

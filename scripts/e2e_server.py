@@ -1,5 +1,6 @@
 """Explicit loopback-only authored E2E fixture server. Never used by the normal app entrypoint."""
 
+import json
 import os
 import tempfile
 import time
@@ -43,6 +44,12 @@ def generate(question, context, ledger):
     text = compiler.FREE + " " + compiler.PAPER + " " + compiler.VISIT
     if scenario["provider"] == "mixed":
         text = compiler.FREE + " Your approval is guaranteed today."
+    if scenario["provider"] == "jam":
+        text = json.loads(
+            (config.ROOT / "evidence/render-release/jam-record.json").read_text(
+                encoding="utf8"
+            )
+        )["original"]
     ledger.append(
         {
             "role": "target",

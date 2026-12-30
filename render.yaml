@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: crashtest-ai
+    runtime: docker
+    plan: starter
+    branch: release/render-jury
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    disk:
+      name: jury-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DEPLOYMENT_MODE
+        value: jury
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: DATABASE
+        value: /var/data/crashtest.sqlite
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: JURY_ACCESS_CODE
+        sync: false
+      - key: GATE_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_TARGET_MODEL
+        value: qwen/qwen3-235b-a22b-2507
+      - key: OPENROUTER_EXTRACTOR_MODEL
+        value: mistralai/mistral-small-3.1-24b-instruct
+      - key: OPENROUTER_CLOUD_OPT_IN
+        value: 'true'
+      - key: OPENROUTER_MAX_RUN_COST_USD
+        value: '0.25'
+      - key: JURY_SPEND_CAP_USD
+        value: '5.00'
+      - key: JURY_DAILY_CAP_USD
+        value: '1.00'
+      - key: OPENROUTER_ALLOW_LAB
+        value: 'true'
+      - key: MODEL_TIMEOUT
+        value: '90'
+      - key: MAX_CALLS
+        value: '12'
+      - key: RATE_GENERATE
+        value: '6'
+      - key: RATE_EXPERIMENT
+        value: '1'

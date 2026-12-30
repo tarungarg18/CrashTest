@@ -1,5 +1,15 @@
 # Engineering decisions
 
+## Protected shared jury deployment
+
+DEPLOYMENT_MODE=jury is explicitly distinct from local development. It requires HTTPS origin, OpenRouter with explicit reviewed model IDs and opt-in, a strong shared access code and a different integration secret. Authentication guards all application data and mutations by default, including future routes. Browser cookies reference revocable server-side sessions and require CSRF for mutations; integration clients use X-Gate-Key. This is deliberately one shared jury workspace, not per-user isolation. All participants are informed that saved records are shared and must be non-sensitive.
+
+Persist reservations in the same SQLite disk before provider HTTP. Aggregate integer micro-USD limits cover lifetime and UTC day; unknown charges retain full reservations across restart/key rotation. Per-request/run limits and single-process admission remain in force. No mounted database directory means no paid jury inference. Unfinished jobs and experiments are interrupted on startup, not regenerated. Provider-side restricted-key caps remain a second independent operator control.
+
+Build React with npm ci and serve from the Python image at one origin. The runtime drops root privileges before Uvicorn and uses one worker/instance. Image allowlisting includes approved workflow data and aggregate reports only. No raw user history, private database, key or local model is copied. Owner deployment and paid smoke are distinct from source review/catalog checks. Docker-unavailable hosts must report the gap; CI builds and checks the actual container, with no inference.
+
+The Jam fix extends bounded declarative intent/mandatory-fee grammar, not confidence-based authorization. All recorded text and prior frozen cohorts remain unchanged. Any unresolved adjacent instructions still prevent whole-answer delivery; partial source-backed help is independently rechecked. Previous evaluation execution fingerprints no longer match this verifier, and no held evaluation is executed or tuned during release work.
+
 ## Resource and delivery consistency
 
 Intent normalization must never erase a resource statement. Keep exact original-language spans and declared/effective contexts separately; apply a bounded deterministic reconciliation before provider generation, verification, finite-model execution, repair and partial guidance. Known contradictions and device limitations remain unresolved for route advice. Pure factual correctness can remain independent of connectivity when no route is supplied. This does not claim general natural-language resource understanding.

@@ -1,5 +1,9 @@
 # CrashTest AI
 
+Render release: [exact deployment steps and environment](docs/RENDER-DEPLOY.md). The Docker runtime uses explicitly configured OpenRouter models, server-side jury sessions, CSRF, a separate integration secret, and persistent spending/job records. It is one protected shared jury workspace, not a multi-tenant service. No local database or provider key is included in the image. Local Qwen remains available for development.
+
+The recorded “how to start udyam registration” defect is corrected: the exact captured fee instruction is now a source-linked conflict; the complete response remains REVIEW with independently checked limited guidance. See [release evidence](evidence/render-release/jam-final.json) and [actual verification receipt](evidence/render-release/validation.json). Paid cloud inference and an actual Render deployment are not claimed without their observed smoke checks.
+
 A local verification gateway for Udyam preparation advice, with a citizen application and an investigation lab. Built for Tara Chand's GHCI 2027 PS 3 submission.
 
 A real model responds, the shared gate checks supported claims against reviewed official excerpts and stated resources, then returns checked, corrected or explicitly limited guidance. It stores the original answer and evidence. The app prepares a checklist and opens the official destination.

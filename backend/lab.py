@@ -598,6 +598,11 @@ def _metrics(limit=None):
                 "observed": len(links),
                 "reachable": sum(x["status"] == 200 for x in links),
                 "retested": sum(bool(d["revised"]) for d in group),
+                "confirmedConflicts": sum(d["confirmedConflict"] for d in group),
+                "delivery": {
+                    k: sum(d["deliveryStatus"] == k for d in group)
+                    for k in ("COMPLETE", "PARTIAL", "WITHHELD", "UNRECORDED")
+                },
             }
         )
     return {

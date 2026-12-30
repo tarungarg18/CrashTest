@@ -5,8 +5,8 @@ from contextvars import ContextVar
 
 import httpx
 
+from . import budget, router
 from . import config as cfg
-from . import router
 from .models import PRIVATE, safe_text
 
 slots = threading.BoundedSemaphore(1)
@@ -141,7 +141,16 @@ def call(messages, ledger, schema=None):
         raise ProviderError("provider busy")
     ledger.append(record)
     t = time.monotonic()
+    billing_id = None
     try:
+        if cfg.DEPLOYED:
+            try:
+                billing_id = budget.reserve(record)
+                record["billingReservationId"] = billing_id
+            except ValueError as exc:
+                raise ProviderError(
+                    "Jury budget unavailable or exhausted", "BUDGET_EXHAUSTED"
+                ) from exc
         if policy:
             policy[1](ledger)
         res = httpx.post(
@@ -210,6 +219,8 @@ def call(messages, ledger, schema=None):
         )
     finally:
         slots.release()
+        if billing_id:
+            budget.settle(billing_id, record.get("costUSD"))
         record["elapsedMs"] = round((time.monotonic() - t) * 1000)
         if policy:
             policy[1](ledger)

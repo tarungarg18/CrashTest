@@ -27,6 +27,7 @@ import {
   download,
   Portal,
   sensitive,
+  OriginalReply,
 } from "./shared";
 
 export function Integrations() {
@@ -46,6 +47,7 @@ export function Integrations() {
   const curl =
     "curl -X POST " +
     url +
+    " -H 'X-Gate-Key: YOUR_INTEGRATION_SECRET'" +
     " -H 'Content-Type: application/json' --data-raw '" +
     value.replaceAll("'", "'\\''") +
     "'";
@@ -54,7 +56,7 @@ export function Integrations() {
     JSON.stringify(url) +
     ",data=" +
     JSON.stringify(value) +
-    ".encode(),headers={'Content-Type':'application/json'})\nprint(json.load(urllib.request.urlopen(req))['answer'])";
+    ".encode(),headers={'Content-Type':'application/json','X-Gate-Key':'YOUR_INTEGRATION_SECRET'})\nprint(json.load(urllib.request.urlopen(req))['answer'])";
   return (
     <>
       <Title
@@ -77,8 +79,10 @@ export function Integrations() {
           <pre>{python}</pre>
         </details>
         <p>
-          40 POST requests per minute per client. If configured, add X-Gate-Key
-          on your server. Reuse a request ID only for an identical retry.
+          Protected jury clients must replace YOUR_INTEGRATION_SECRET with the
+          separate server integration secret, never the provider key. Reuse a
+          request ID only for an identical retry. Rate and spending limits apply
+          to the shared workspace.
         </p>
         <div className="actions">
           <CopyButton text={curl} label="Copy curl · Bash" />
@@ -163,7 +167,11 @@ export function Workflow() {
         </button>
       </Title>
       <section className="panel">
-        <h2>Udyam readiness · {d.version}</h2>
+        <h2>Udyam readiness</h2>
+        <details>
+          <summary>Technical workflow provenance</summary>
+          {d.version}
+        </details>
         <div className="graph">
           {[
             "Question",
@@ -262,7 +270,7 @@ export function Evidence({ caseId }: { caseId: string }) {
             </div>
           )}
           <p>{d.question}</p>
-          <blockquote>{d.original || "No response received."}</blockquote>
+          <OriginalReply d={d} />
           <Json data={d.context} label="Scenario" />
           <Json data={d.calls} label="Provider requests and outputs" />
         </section>

@@ -734,6 +734,7 @@ td pre {
 }
 .public > div,
 .top {
+  flex-wrap: wrap;
   height: auto;
   min-height: 68px;
   padding-block: 10px;
