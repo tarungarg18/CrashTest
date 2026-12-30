@@ -2,26 +2,20 @@ services:
   - type: web
     name: crashtest-ai
     runtime: docker
-    plan: starter
-    branch: release/render-jury
+    plan: free
+    branch: main
     dockerfilePath: ./Dockerfile
     healthCheckPath: /healthz
     numInstances: 1
     autoDeployTrigger: 'off'
-    disk:
-      name: jury-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: DEPLOYMENT_MODE
-        value: jury
+        value: public
       - key: AI_PROVIDER
         value: openrouter
       - key: DATABASE
         value: /var/data/crashtest.sqlite
       - key: PUBLIC_ORIGIN
-        sync: false
-      - key: JURY_ACCESS_CODE
         sync: false
       - key: GATE_KEY
         sync: false
@@ -44,8 +38,8 @@ services:
       - key: MODEL_TIMEOUT
         value: '90'
       - key: MAX_CALLS
-        value: '12'
-      - key: RATE_GENERATE
         value: '6'
+      - key: RATE_GENERATE
+        value: '2'
       - key: RATE_EXPERIMENT
         value: '1'

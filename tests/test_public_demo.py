@@ -8,6 +8,7 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
+from backend import api as http_api
 from backend import (
     config,
     demo,
@@ -27,6 +28,12 @@ KEY = "fixture-operator-secret-never-use-in-production"
 @pytest.fixture
 def public(monkeypatch, tmp_path):
     operations.clear()
+    shell = tmp_path / "site"
+    shell.mkdir()
+    (shell / "index.html").write_text(
+        "<html><body>Authored static-shell fixture</body></html>", encoding="utf8"
+    )
+    monkeypatch.setattr(http_api, "dist", shell)
     for k, v in {
         "PUBLIC": True,
         "DEPLOYED": True,
