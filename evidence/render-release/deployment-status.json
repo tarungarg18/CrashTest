@@ -1,0 +1,15 @@
+{
+  "branch": "release/render-jury",
+  "codeCommit": "8de6a82790cf9e5593fb136106ba8cc62840033a",
+  "hostApplicationChecks": "PASS",
+  "renderBlueprintSchema": "VALID",
+  "dockerLocalBuild": "NOT_RUN_DOCKER_UNAVAILABLE",
+  "dockerCI": "QUEUED_NO_RUNNER_ASSIGNED_AT_LAST_OBSERVATION",
+  "ciURL": "https://github.com/tarungarg18/CrashTest/actions/runs/52806498587",
+  "authenticatedOpenRouterSmoke": "NOT_RUN_NO_ROTATED_KEY_OR_NEW_PAID_APPROVAL",
+  "renderService": "NOT_CREATED_OWNER_DEPLOYS",
+  "deploymentVerified": false,
+  "nextAction": "Observe successful clean container CI, configure the documented Render service and runtime secrets, then perform the owner-approved HTTPS/cloud/persistence smoke before sharing access.",
+  "runbook": "docs/RENDER-DEPLOY.md",
+  "note": "Later receipt-only commits do not change runtime code, image inputs or the verifier fingerprint. Never interpret queued or unavailable checks as passes."
+}

@@ -4,6 +4,8 @@ This release uses one Docker service, FastAPI and built React at the same origin
 
 ## Verification limits
 
+Observed release CI: [clean container run for implementation 8de6a82](https://github.com/tarungarg18/CrashTest/actions/runs/52806498587). It was queued without a runner at handoff, not a passing build. Check the current result and any subsequent release-branch run before deploying. The committed deployment-status.json records the handoff state; application tests and schema validation passed independently of that pending container check.
+
 Read the observed outcomes in evidence/render-release/validation.json. Docker is not installed on the development Windows host; no local Docker build/run is claimed. The release-container GitHub workflow builds the real image and performs health, access-control, aggregate-report, restart and missing-secret smoke tests without inference. Check its result for the exact pushed commit before deploying. No Render service has been created by Codex. No paid OpenRouter request was authorized or executed in this release task; catalog checks are public metadata, not authenticated inference. Supply a newly rotated key and validate actual inference after deployment within your chosen caps.
 
 ## Shortest dashboard sequence

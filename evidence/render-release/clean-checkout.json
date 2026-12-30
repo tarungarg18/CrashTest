@@ -1,0 +1,17 @@
+{
+  "codeCommit": "8de6a82790cf9e5593fb136106ba8cc62840033a",
+  "checkout": "Detached clean Git worktree; no copied .env or private databases",
+  "backendRevision": "ae42034b0ba1bd3e7c08ec134f11b59c98ac0cbcb6e165ad0d83476812fe9f9d",
+  "runtimeBytesMatch": true,
+  "dependencyEnvironment": "Existing verified lockfile-matched Python environment; this is a clean-source verification, not a new container installation",
+  "command": "python -m pytest tests -q from the detached checkout",
+  "passed": 294,
+  "failed": 0,
+  "warnings": 1,
+  "committedReportLoading": {"privateDataRequired": false, "studies": ["development", "held", "legacy-pilot"]},
+  "originalMainAndPeeledReleaseCommit": "2b082091ef1b81d4caa89dbae41514c700661936",
+  "dockerLocal": "Unavailable; no Docker executable",
+  "dockerCI": {"runId": 52806498587, "url": "https://github.com/tarungarg18/CrashTest/actions/runs/52806498587", "observedState": "queued", "runnerAssigned": false, "buildExecuted": false},
+  "deploymentPerformed": false,
+  "paidCloudInferencePerformed": false
+}
