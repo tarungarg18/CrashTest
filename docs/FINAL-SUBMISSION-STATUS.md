@@ -1,5 +1,11 @@
 # Final release status and minimal operator actions
 
+**Owner decision:** The owner has elected to keep the existing key unlimited. That key is unchanged. Under the explicitly retained public spending safeguards, paid public AI therefore remains disabled and no paid smoke is run. The recorded public flow is live and the submission does not require changing the key. Optionally use a separate capped demo key later while retaining the existing unlimited key for other uses.
+
+**Latest observation:** Render now reports code/artifact commit `a9852aeeff577ac78fa37751902d7cc4880f4930` and the expected backend fingerprint. `/api/demo/recorded-fee` returns HTTP200 JSON, and anonymous GitHub access returns HTTP200. The current diagnostic is **KEY_UNLIMITED**, confirming that the configured key has no independent limit. The coding agent did not change Render settings or trigger a dashboard deployment; the deployment trigger is unknown. Set a positive OpenRouter per-key limit no greater than the configured app ceiling, reset Never, then retry status and confirm credits. No code redeploy is needed to expose this already-live feature. A later documentation/media-only handoff commit is optional for Render. See evidence/final-submission/deployed-after-readonly.json.
+
+The sections below preserve the initial investigation and explain the rollout. Statements that the deployed cause/commit were unconfirmed describe the earlier observation, superseded by the update above. The earlier HTTP402 remains unexplained; an unlimited key does not by itself establish its credit-related cause.
+
 The public site was directly observed at https://crashtest-ai-4qfc.onrender.com/: root and health returned HTTP200; public mode, the 235B target and Mistral extractor are configured. Status said "Unable to verify independent provider spending cap; AI requests are disabled." No current cloud success is claimed. GitHub's repository API reports public visibility. Render deployment records were unavailable through connected tools/GitHub deployments, and no Render credential is configured locally.
 
 ## What was diagnosed

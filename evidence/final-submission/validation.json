@@ -37,29 +37,34 @@
   },
   "video": {
     "durationSeconds": 290,
-    "bytes": 5850773,
+    "bytes": 5932752,
     "fullDecodePassed": true,
     "chromePlayback": {
       "browser": "Chrome",
       "duration": 290,
-      "playedSeconds": 1.807415,
+      "playedSeconds": 1.511857,
       "width": 1280,
       "height": 720,
-      "decodedFrames": 41,
-      "audioDecodedBytes": 28781,
+      "decodedFrames": 35,
+      "audioDecodedBytes": 23003,
       "error": null
     },
     "syntheticNarration": "Windows Microsoft David Desktop",
-    "provenance": "Actual public site and actual local release. Genuine archive plus offline authored-source recheck; no new cloud response."
+    "provenance": "Actual deployed public application, genuine archived model text and offline authored-source recheck; no new AI inference."
   },
   "provider": {
     "paidInferenceCalls": 0,
     "pinnedCatalogVerified": true,
     "deployedBefore": "evidence/final-submission/deployed-before.json",
-    "currentDeploymentAI": "Blocked by unverifiable cap; exact account-specific cause unconfirmed. No current cloud success.",
+    "currentDeploymentAI": "Intentionally disabled under retained safeguards: key has no independent cap. Owner keeps existing key unlimited.",
     "renderDashboardAccess": false,
-    "actualDeployedCommitConfirmed": false,
-    "operatorAction": "Manually redeploy main; use new safe status code, set independent non-resetting key cap <= app cap, and confirm credits."
+    "actualDeployedCommitConfirmed": true,
+    "operatorAction": "Manually redeploy main; use new safe status code, set independent non-resetting key cap <= app cap, and confirm credits.",
+    "exactBlocker": "KEY_UNLIMITED",
+    "ownerChoice": "Keep unlimited key; retain guard and disable paid public AI",
+    "actualDeployedCommit": "a9852aeeff577ac78fa37751902d7cc4880f4930",
+    "creditsConfirmed": false,
+    "historical402Cause": "Unconfirmed"
   },
   "failuresAndCorrections": [
     "Original cap checker merged null/unlimited metadata, schema and network failures into one generic message; new typed codes distinguish them without bypass.",
@@ -68,7 +73,19 @@
     "Native PowerPoint text bounds initially auto-resized unexpectedly; explicit geometry fixed, final overflow list empty.",
     "Initial recorder lacked its Playwright ffmpeg helper; installed the helper, then captured and verified actual video."
   ],
-  "deployment": "Not performed. Manual Render redeploy needed; new /demo and diagnostics verified locally, not claimed deployed.",
+  "deployment": "Observed verified runtime a9852ae live; agent did not change Render settings or invoke dashboard deployment. Trigger unknown. Recorded public endpoint HTTP200 JSON. Later media/docs-only commit needs no runtime redeploy.",
   "contestSubmission": "Not performed; no external message sent.",
-  "humanAnnotations": "None fabricated or required for submission. Independent quality remains pending."
+  "humanAnnotations": "None fabricated or required for submission. Independent quality remains pending.",
+  "runtimeCommit": "a9852aeeff577ac78fa37751902d7cc4880f4930",
+  "cleanCheckout": {
+    "commit": "a9852aeeff577ac78fa37751902d7cc4880f4930",
+    "backendPassed": 334,
+    "seconds": 20.65,
+    "fingerprintMatches": true
+  },
+  "containerCI": {
+    "run": 53012436757,
+    "conclusion": "success",
+    "url": "https://github.com/tarungarg18/CrashTest/actions/runs/53012436757"
+  }
 }

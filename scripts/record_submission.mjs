@@ -5,6 +5,7 @@ import path from 'node:path';
 const require=createRequire(new URL('../frontend/package.json',import.meta.url));
 const {chromium}=require('@playwright/test');
 const scenes=JSON.parse(fs.readFileSync('submission/GHCI-Round2/video-scenes.json','utf8'));
+const base=process.env.SUBMISSION_BASE_URL || 'https://crashtest-ai-4qfc.onrender.com';
 fs.mkdirSync('tmp/submission-video',{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const context=await browser.newContext({viewport:{width:1280,height:720},ignoreHTTPSErrors:true,recordVideo:{dir:'tmp/submission-video',size:{width:1280,height:720}}});
@@ -15,25 +16,27 @@ async function badge(local){
   await page.evaluate(local=>{
     const el=document.createElement('div');el.id='recording-disclosure';
     el.style.cssText='position:fixed;bottom:0;left:0;width:100%;z-index:99999;background:#12263b;color:#fff;font:14px Arial;padding:8px 14px;border-top:2px solid teal';
-    el.textContent=local?'LOCAL RELEASE PREVIEW / Recorded case, no new AI inference / Render redeploy pending':'ACTUAL PUBLIC SITE / Live AI unavailable / No inference submitted';document.body.append(el);
-  },local);
+    el.textContent=(local?'LOCAL RELEASE PREVIEW':'ACTUAL PUBLIC RELEASE')+' / Genuine archive + offline recheck / No new AI inference';document.body.append(el);
+  },new URL(base).hostname !== 'crashtest-ai-4qfc.onrender.com');
 }
 async function show(selector){
   await page.locator(selector).evaluate(el=>window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-90,behavior:'smooth'}));
 }
 for(const scene of scenes){
   const start=Date.now();
-  if(scene.route==='public')await page.goto('https://crashtest-ai-4qfc.onrender.com/',{timeout:90000});
-  else if(scene.route==='original')await page.goto('https://127.0.0.1:8043/demo');
+  if(scene.route==='public')await page.goto(base+'/',{timeout:90000});
+  else if(scene.route==='original')await page.goto(base+'/demo');
   else if(['source','decision','trace'].includes(scene.route)){
     await page.locator('#'+scene.route).evaluate(el=>el.scrollIntoView({block:'start',behavior:'smooth'}));
     if(scene.route==='trace')await page.getByText('Provenance and complete archived trace',{exact:true}).click();
-  } else if(scene.route==='benchmarks')await page.goto('https://127.0.0.1:8043/benchmarks');
-  else if(scene.route==='citizen')await page.goto('https://127.0.0.1:8043/');
+  } else if(scene.route==='benchmarks')await page.goto(base+'/benchmarks');
+  else if(scene.route==='citizen')await page.goto(base+'/');
   if(['public','original','benchmarks','citizen'].includes(scene.route))await badge(scene.route!=='public');
   if(scene.route==='public'){
-    const message=page.getByText('Unable to verify independent provider spending cap',{exact:false});
-    await message.waitFor({timeout:20000});await message.evaluate(el=>el.scrollIntoView({block:'center'}));
+    await page.waitForTimeout(3000);
+    const alerts=page.getByRole('alert');
+    const message=await alerts.count() ? alerts.last() : page.getByRole('button',{name:'Get checked guidance'});
+    await message.evaluate(el=>el.scrollIntoView({block:'center'}));
   }
   if(scene.route==='source'){
     await show('#conflict');await page.waitForTimeout(14000);await show('#source');
@@ -45,8 +48,10 @@ for(const scene of scenes){
     await page.getByText('Recorded verdicts',{exact:false}).evaluate(el=>el.scrollIntoView({block:'center'}));
   }
   if(scene.route==='citizen'){
-    await page.getByRole('alert').last().waitFor();
-    await page.getByRole('alert').last().evaluate(el=>el.scrollIntoView({block:'center'}));
+    await page.waitForTimeout(3000);
+    const alerts=page.getByRole('alert');
+    const target=await alerts.count() ? alerts.last() : page.getByRole('button',{name:'Get checked guidance'});
+    await target.evaluate(el=>el.scrollIntoView({block:'center'}));
   }
   seen.push({route:scene.route,seconds:scene.seconds,url:page.url()});
   const remaining=scene.seconds*1000-(Date.now()-start);
@@ -56,6 +61,6 @@ for(const scene of scenes){
 }
 const video=page.video();await context.close();
 const videoPath=await video.path();
-fs.writeFileSync('tmp/submission-video/capture.json',JSON.stringify({videoPath:path.resolve(videoPath),scenes:seen,paidInferenceCalls:0,disclosure:'Actual public site and real local release; archived recording and offline recheck, with Windows synthetic narration.'},null,2));
+fs.writeFileSync('tmp/submission-video/capture.json',JSON.stringify({videoPath:path.resolve(videoPath),scenes:seen,paidInferenceCalls:0,disclosure:'Actual deployed public release; genuine archived recording and offline authored-source recheck, with Windows synthetic narration. No new model inference.'},null,2));
 await browser.close();
 console.log('Actual browser video saved: '+videoPath);

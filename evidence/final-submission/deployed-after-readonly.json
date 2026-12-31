@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-12-31T18:00:57.432280+00:00",
+  "protocol": "Read-only; no inference or dashboard setting changes.",
+  "status": {
+    "http": 200,
+    "body": {
+      "model": "qwen/qwen3-235b-a22b-2507",
+      "extractor": "mistralai/mistral-small-3.1-24b-instruct",
+      "cloud": true,
+      "keyConfigured": true,
+      "status": "This OpenRouter key has no independent spending limit; AI is disabled.",
+      "readiness": {
+        "code": "KEY_UNLIMITED",
+        "operatorAction": "In OpenRouter edit this key: set a positive credit limit no greater than JURY_SPEND_CAP_USD and set reset to Never. Save it, then retry status.",
+        "verified": false
+      },
+      "releaseCommit": "a9852aeeff577ac78fa37751902d7cc4880f4930",
+      "appRevision": "d2f060b2f08b9598c5e869ed75bb9f87ac4396b8ed885275bcb2c5f284c197ca",
+      "maxCalls": 6
+    }
+  },
+  "recordedEndpoint": {
+    "http": 200,
+    "contentType": "application/json"
+  },
+  "anonymousGitHubHttp": 200
+}

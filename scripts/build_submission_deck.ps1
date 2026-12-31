@@ -99,11 +99,11 @@ try {
   $s=Slide 'Privacy, deployment and spending controls' 'Sources: backend/demo.py, privacy.py, budget.py, router.py, Dockerfile, render.yaml and docs/PUBLIC-DEMO-DEPLOY.md. Public sessions are anonymous capabilities, not verified identities. Per-instance counters and SQLite can be lost on Render Free. Independent provider-key limit is mandatory, positive, non-resetting and no greater than the operator app cap. No authentication or scale-hardening claim beyond the bounded demo.'
   $null=Text $s "No browser API keys or access-code login`nVisitor-scoped records and exports, with protected operator APIs`nFive AI/control attempts and one bounded experiment per session`nTwo profiles, six calls, one trial; concurrency and input limits`nIndependent non-resetting OpenRouter key cap required`nRender Free history and local counters may reset" 44 119 860 315 22
   $null=Text $s 'Scaling plan: durable storage and distributed limits, then a separate authentication and security review.' 44 379 862 52 18 $teal
-  $null=Text $s 'Public deployment is observed reachable. Account-specific cap failure and exact deployed commit remain unconfirmed.' 44 448 862 52 17 $muted
+  $null=Text $s 'Public release a9852ae is observed live. The owner keeps an unlimited key; paid public AI stays disabled. No new paid request is claimed.' 44 448 862 52 17 $muted
 
   $s=Slide 'Scope and next steps' 'Bounded Udyam preparation only, no eligibility decision or automated government submission. English bounded verification; Hindi/Hinglish provisional companion support remains REVIEW without independent native validation. Further impact and scalability are proposed, not measured. Restore capped provider access, redeploy the verified main commit, and test one approved small smoke only after credits and cap are confirmed. No manual annotations are required to submit the prototype; independent quality remains unmeasured.'
   $null=Text $s "Current scope`nUdyam preparation, reviewed rules, modeled starting routes`nEnglish verification; Hindi and Hinglish remain provisional" 44 118 870 124 23
-  $null=Text $s "Next`nResolve the redacted provider diagnostic, keep caps, then redeploy`nMeasure independent safety and usefulness before scaling claims" 44 290 870 118 23 $teal $true
+  $null=Text $s "Next`nKeep the unlimited key; optionally use a separate capped demo key`nMeasure independent safety and usefulness before scaling claims" 44 290 870 118 23 $teal $true
   $null=Text $s 'Demo: https://crashtest-ai-4qfc.onrender.com/' 44 435 870 27 17
   $null=Text $s 'Code and evidence: https://github.com/tarungarg18/CrashTest' 44 473 870 27 17
 

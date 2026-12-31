@@ -3,10 +3,10 @@
 An AI advice verification and repair gateway for **Udyam preparation**, built by Tara Chand for GHCI 2027 Round 2, PS 3.
 
 **Live demo:** https://crashtest-ai-4qfc.onrender.com/
-**Recorded example:** [/demo](https://crashtest-ai-4qfc.onrender.com/demo) after the final release is redeployed.
+**Recorded example:** [/demo](https://crashtest-ai-4qfc.onrender.com/demo), verified live on the public release.
 **Submission files:** [PowerPoint, video and checklist](submission/GHCI-Round2/).
 
-The observed public site opens without a password, but live AI is currently disabled by an unverified independent provider spending cap. No successful current-deployment cloud request is claimed. The new release reports specific safe diagnostic codes and operator actions. It has not been deployed by the coding agent. [Observed status and operator steps](docs/FINAL-SUBMISSION-STATUS.md).
+The latest read-only check confirms Render is serving `a9852ae`. The new diagnostic identifies **KEY_UNLIMITED**: the configured OpenRouter key has no independent spending limit. The owner has chosen to keep that key unlimited, so paid public AI stays disabled under the retained safeguards. The recorded demo works. A separate capped demo key is an optional way to enable paid AI later without changing the existing key. No successful current-deployment cloud request is claimed. Deployment was observed externally; the coding agent did not change Render settings. [Observed status and operator steps](docs/FINAL-SUBMISSION-STATUS.md).
 
 ## Problem and distinctive approach
 

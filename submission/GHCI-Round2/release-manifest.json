@@ -1,0 +1,71 @@
+{
+  "verifiedRuntimeCommit": "a9852aeeff577ac78fa37751902d7cc4880f4930",
+  "runtimeCommitUrl": "https://github.com/tarungarg18/CrashTest/commit/a9852aeeff577ac78fa37751902d7cc4880f4930",
+  "backendFingerprint": "d2f060b2f08b9598c5e869ed75bb9f87ac4396b8ed885275bcb2c5f284c197ca",
+  "runtimeContainerCI": {
+    "run": 53012436757,
+    "conclusion": "success",
+    "url": "https://github.com/tarungarg18/CrashTest/actions/runs/53012436757"
+  },
+  "cleanCheckout": {
+    "commit": "a9852aeeff577ac78fa37751902d7cc4880f4930",
+    "backendPassed": 334,
+    "seconds": 20.65,
+    "fingerprintMatches": true
+  },
+  "deployedCommitObserved": "a9852aeeff577ac78fa37751902d7cc4880f4930",
+  "deployedEvidence": "evidence/final-submission/deployed-after-readonly.json",
+  "exactProviderBlocker": "KEY_UNLIMITED",
+  "ownerDecision": "Keep the existing key unlimited. Public paid AI stays disabled under retained safeguards. Separate capped demo key optional.",
+  "paidInferenceCalls": 0,
+  "creditBalanceConfirmed": false,
+  "historical402Cause": "Unconfirmed; an unlimited key alone does not explain it.",
+  "materialsLocation": "These hashes identify the final files in submission/GHCI-Round2 at the final main handoff commit, reported separately. Runtime files are unchanged from the verified commit.",
+  "artifacts": {
+    "CrashTest_AI_GHCI_Round2.pptx": {
+      "bytes": 196519,
+      "sha256": "8cb8d31781cc70c1e154fd83484f4c1c4ff2d8c1f2cfeadbd5ea2b685a658a48"
+    },
+    "CrashTest_AI_GHCI_Round2_Demo.mp4": {
+      "bytes": 5932752,
+      "sha256": "707b66397241339f24741c4c323e394d38246cc814406d34df23e83ae7c0cae4"
+    },
+    "VIDEO-SCRIPT.md": {
+      "bytes": 6840,
+      "sha256": "720abe3f7e3ab631c71cf0f8f2b034c193751e0790c22facaf52a30e272cb2a9"
+    },
+    "video-scenes.json": {
+      "bytes": 4623,
+      "sha256": "b6b7a25abdbbad1c7d142260f551c5c4bc5c664bee520c739903fa5807cd3ff2"
+    }
+  },
+  "video": {
+    "durationSeconds": 290,
+    "bytes": 5932752,
+    "origin": "Actual deployed public application, genuine archived model text and offline authored-source recheck; no new AI inference.",
+    "narration": "Windows synthetic speech, Microsoft David Desktop, no music.",
+    "actualChromePlayback": {
+      "browser": "Chrome",
+      "duration": 290,
+      "playedSeconds": 1.511857,
+      "width": 1280,
+      "height": 720,
+      "decodedFrames": 35,
+      "audioDecodedBytes": 23003,
+      "error": null
+    }
+  },
+  "presentation": {
+    "slides": 10,
+    "openedInNativePowerPoint": true,
+    "allSlidesRenderedAndInspected": true,
+    "nativeTextShapes": 57,
+    "overflow": []
+  },
+  "manualActions": [
+    "Open/watch the supplied files and verify portal requirements.",
+    "Upload PPTX and MP4 and provide the public repository/site links; submit personally.",
+    "Optional for paid public AI only: use a separate capped demo key with reset Never and confirmed credits. Configure that secret in Render and redeploy if changing keys. Keep the original unlimited key unchanged."
+  ],
+  "renderRedeploy": "Verified runtime is already live. Final documentation/media-only handoff changes do not require redeployment. Changing the configured secret to a different capped demo key would require redeploy."
+}
