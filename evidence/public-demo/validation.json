@@ -29,7 +29,8 @@
   },
   "preservation": {
     "protectedFiles": 173,
-    "changed": []
+    "changed": [],
+    "checkoutNote": "Pinned original LF bytes of evaluation/v3-runtime-line-endings.json after main checkout; original protected content and all 173 hashes unchanged."
   },
   "scan": {
     "trackedProviderTokenMatches": [],
@@ -42,7 +43,23 @@
   },
   "container": {
     "localDockerAvailable": false,
-    "githubPriorRuns": "queued; not a passing result"
+    "githubPriorRuns": "queued; not a passing result",
+    "githubCurrentRun": {
+      "id": 53002067040,
+      "revision": "797b156",
+      "statusObserved": "in_progress",
+      "passClaimed": false
+    }
   },
-  "deployment": "Not performed; operator must change Render branch to main, public environment and independent non-resetting key cap, then redeploy."
+  "deployment": "Not performed; operator must change Render branch to main, public environment and independent non-resetting key cap, then redeploy.",
+  "implementation": "9f602cc",
+  "verifiedMerge": "dc2638c3e6a1e9a37d5e6d2e131ca5f63d28601d",
+  "backendFingerprint": "3e0b593e2942878efdb67365ff4466595f2c5a4e759eb8745efb0b605a979bd9",
+  "cleanCheckout": {
+    "commit": "9f602cc",
+    "backendPassed": 317,
+    "durationSeconds": 96.75,
+    "sameFingerprint": true,
+    "initialFinding": "Unit fixture depended on a prebuilt frontend; isolated authored shell fixture removes that dependency. Browser tests use the actual production build."
+  }
 }
