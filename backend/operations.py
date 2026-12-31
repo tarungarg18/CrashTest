@@ -23,6 +23,7 @@ inflight = Counter()
 inference = threading.BoundedSemaphore(2)
 experiments = threading.BoundedSemaphore(1)
 LIMITS = {
+    "login": 8,
     "generate": 12,
     "verify": 40,
     "experiment": 4,

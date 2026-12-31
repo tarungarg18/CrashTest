@@ -8,7 +8,13 @@ from backend import config as cfg
 def signature():
     root = Path(__file__).resolve().parent
     files = [
-        root / n for n in ("independent.py", "independent_config.py", "reviewer.html")
+        root / n
+        for n in (
+            "independent.py",
+            "independent_config.py",
+            "publish_scores.py",
+            "reviewer.html",
+        )
     ]
     files.extend([cfg.ROOT / "requirements.txt", cfg.ROOT / "docs/INDEPENDENT.md"])
     return {

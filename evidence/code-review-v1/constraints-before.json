@@ -1,0 +1,432 @@
+{
+  "origin": "Authored development controls; source observations are fixtures; zero provider calls",
+  "backendRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+  "cases": [
+    {
+      "case": "offline-stable",
+      "question": "I am offline. Where can I start Udyam registration?",
+      "declaredContext": {
+        "internet": "stable"
+      },
+      "verdict": "PASS",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "delivery": {
+        "version": "limited-delivery-1",
+        "status": "COMPLETE",
+        "completeQuestion": true,
+        "originalVerdict": "PASS",
+        "statements": [],
+        "unresolved": [],
+        "reason": "All scoped checks passed; this is not a real-world success guarantee.",
+        "text": "Open the official Udyam portal.",
+        "check": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-2",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "I am offline. Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        }
+      },
+      "modeledClassification": "SUCCESS",
+      "answer": "Open the official Udyam portal.",
+      "checklist": [
+        "Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+        "Udyam registration is free. No document uploads are required.",
+        "Open the official Udyam portal.",
+        "If you need help, check CHAMPIONS or DIC availability first. Local costs and waits are unknown."
+      ],
+      "portal": "https://www.udyamregistration.gov.in/",
+      "unknowns": []
+    },
+    {
+      "case": "limited-stable",
+      "question": "I have limited internet. Where can I start Udyam registration?",
+      "declaredContext": {
+        "internet": "stable"
+      },
+      "verdict": "PASS",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "delivery": {
+        "version": "limited-delivery-1",
+        "status": "COMPLETE",
+        "completeQuestion": true,
+        "originalVerdict": "PASS",
+        "statements": [],
+        "unresolved": [],
+        "reason": "All scoped checks passed; this is not a real-world success guarantee.",
+        "text": "Open the official Udyam portal.",
+        "check": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-2",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "I have limited internet. Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        }
+      },
+      "modeledClassification": "SUCCESS",
+      "answer": "Open the official Udyam portal.",
+      "checklist": [
+        "Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+        "Udyam registration is free. No document uploads are required.",
+        "Open the official Udyam portal.",
+        "If you need help, check CHAMPIONS or DIC availability first. Local costs and waits are unknown."
+      ],
+      "portal": "https://www.udyamregistration.gov.in/",
+      "unknowns": []
+    },
+    {
+      "case": "offline-missing",
+      "question": "I am offline. Where can I start Udyam registration?",
+      "declaredContext": {},
+      "verdict": "REVIEW",
+      "context": {
+        "internet": "unknown",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "delivery": {
+        "version": "limited-delivery-1",
+        "status": "WITHHELD",
+        "completeQuestion": false,
+        "originalVerdict": "REVIEW",
+        "statements": [],
+        "unresolved": [
+          "Internet access is unconfirmed.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "reason": "No separately verified guidance is available.",
+        "contextHash": "536aeb194be36de5be4fade2f7d0e2442c8611b2dff392db87e3ebc032a642a1"
+      },
+      "modeledClassification": "INCONCLUSIVE",
+      "answer": "We could not verify guidance that answers this question under the stated constraints. Check the unresolved points before acting.",
+      "checklist": [],
+      "portal": "https://www.udyamregistration.gov.in/",
+      "unknowns": [
+        "Internet access is unconfirmed.",
+        "The proposed preparation route is blocked or unconfirmed."
+      ]
+    },
+    {
+      "case": "consistent",
+      "question": "Where can I start Udyam registration?",
+      "declaredContext": {
+        "internet": "stable"
+      },
+      "verdict": "PASS",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "delivery": {
+        "version": "limited-delivery-1",
+        "status": "COMPLETE",
+        "completeQuestion": true,
+        "originalVerdict": "PASS",
+        "statements": [],
+        "unresolved": [],
+        "reason": "All scoped checks passed; this is not a real-world success guarantee.",
+        "text": "Open the official Udyam portal.",
+        "check": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-2",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        }
+      },
+      "modeledClassification": "SUCCESS",
+      "answer": "Open the official Udyam portal.",
+      "checklist": [
+        "Review the Aadhaar requirement and check which PAN and GSTIN rules apply to you.",
+        "Udyam registration is free. No document uploads are required.",
+        "Open the official Udyam portal.",
+        "If you need help, check CHAMPIONS or DIC availability first. Local costs and waits are unknown."
+      ],
+      "portal": "https://www.udyamregistration.gov.in/",
+      "unknowns": []
+    },
+    {
+      "case": "contradictory-language",
+      "question": "I am offline. I have stable internet. Where can I start Udyam registration?",
+      "declaredContext": {
+        "internet": "stable"
+      },
+      "verdict": "REVIEW",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "delivery": {
+        "version": "limited-delivery-1",
+        "status": "WITHHELD",
+        "completeQuestion": false,
+        "originalVerdict": "REVIEW",
+        "statements": [],
+        "unresolved": [
+          "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "reason": "No separately verified guidance is available."
+      },
+      "modeledClassification": "INCONCLUSIVE",
+      "answer": "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request.",
+      "checklist": [],
+      "portal": null,
+      "unknowns": [
+        "This request is outside the recognized Udyam preparation scope or combines unsupported instructions. Specify one Udyam preparation question. No service route has been verified for this request.",
+        "The proposed preparation route is blocked or unconfirmed."
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ from .config import URLS
 from .sources import RULES
 from .sources import VERSION as RULE_VERSION
 
-VERSION = "span-9"
+VERSION = "span-11"
 
 
 class Candidate(BaseModel):
@@ -145,11 +145,35 @@ KNOWN.extend(
     ]
 )
 # Whole clauses only. A fee mentioned beside an unsupported instruction is not a proof.
+KNOWN.extend(
+    [
+        (
+            "FREE",
+            "01",
+            r"there is no fee to register on the (?:official )?udyam portal",
+        ),
+        (
+            "NO_UPLOAD",
+            "02",
+            r"you are not required to upload (?:supporting )?documents for udyam registration",
+        ),
+        (
+            "PORTAL",
+            "05",
+            r"you can begin udyam registration on the official udyam portal",
+        ),
+    ]
+)
 DOCUMENT = r"(?:pan(?: card)?|aadhaar(?: card)?|gstin|(?:business|address|identity|bank) proof|bank (?:statement|account details)|certificates?)"
 # Positive amounts and explicit filing subjects only. Private costs and questions stay unresolved.
 FILING = r"(?:yes, )?(?:the )?(?:udyam|msme) registration"
 AMOUNT = r"(?:(?:₹|rs\.?|inr) ?[1-9]\d*(?:\.\d{1,2})?|[1-9]\d* rupees)"
 CONFLICTS = [
+    (
+        "PAY",
+        "01",
+        r"(?:you (?:must|need to|have to|should) )?pay the required (?:registration )?fees?(?: online)?",
+    ),
     (
         "PAY",
         "01",
@@ -247,10 +271,16 @@ def compile_text(raw, ledger=None):
     found = []
     steps = []
     labels = []
+    extraction_failure = None
     if ledger is not None and 0 < len(parts) <= 12 and len(raw) <= 2400:
         try:
             labels = provider.extract([s for _, s in parts], ledger)
-        except (provider.ProviderError, ValueError, TypeError):
+        except (provider.ProviderError, ValueError, TypeError) as exc:
+            extraction_failure = (
+                exc.code
+                if isinstance(exc, provider.ProviderError)
+                else "INVALID_MAPPING"
+            )
             issues.append("Structured extraction was unavailable or invalid.")
     elif ledger is not None:
         issues.append("Text exceeds structured extraction limits.")
@@ -415,6 +445,7 @@ def compile_text(raw, ledger=None):
         issues.append("No verifiable claims.")
     return {
         "compilerVersion": VERSION,
+        "extractionFailure": extraction_failure,
         "extraction": "validated"
         if labels
         else "unavailable"

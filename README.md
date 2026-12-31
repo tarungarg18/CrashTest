@@ -1,5 +1,9 @@
 # CrashTest AI
 
+Public Render demo: [deployment and spending safeguards](docs/PUBLIC-DEMO-DEPLOY.md). Judges open the website without a login. Synthetic questions, anonymous browser sessions, CSRF and artifact ownership keep visitors' saved decisions separate. Operator integrations remain protected or disabled. Render Free storage and local counters are temporary; a separately capped OpenRouter key is mandatory before public paid requests. Local Qwen and the legacy private jury mode remain available for development and regression tests.
+
+The recorded “how to start udyam registration” defect is corrected: the exact captured fee instruction is now a source-linked conflict; the complete response remains REVIEW with independently checked limited guidance. See [release evidence](evidence/render-release/jam-final.json) and [actual verification receipt](evidence/render-release/validation.json). Paid cloud inference and an actual Render deployment are not claimed without their observed smoke checks.
+
 A local verification gateway for Udyam preparation advice, with a citizen application and an investigation lab. Built for Tara Chand's GHCI 2027 PS 3 submission.
 
 A real model responds, the shared gate checks supported claims against reviewed official excerpts and stated resources, then returns checked, corrected or explicitly limited guidance. It stores the original answer and evidence. The app prepares a checklist and opens the official destination.
@@ -15,6 +19,26 @@ A real model responds, the shared gate checks supported claims against reviewed 
 - Reproducible records, finite-model replay, spending controls and blind human-review tools.
 
 [Jury claims and reproduction evidence](JURY_EVIDENCE.md) · [Three demonstrations](evidence/scientific-readiness/demonstrations.json)
+
+## Current reliability development revision
+
+The latest [source-review correction report](docs/CODE-REVIEW-RESULTS.md) reproduces and fixes conflicting question/profile connectivity, aligns citizen actions and exports with checked delivery, isolates evaluation reports and corrects exact-cohort usefulness denominators. The [current runbook](docs/CODE-REVIEW-RUNBOOK.md) supersedes earlier unexecuted experiment commands. New manifests require separate approval; no new paid study has run. Initial official-source GETs returned HTTP 503; later real local inference captured recovered matching HTTP 200 evidence and delivered REVIEW/PARTIAL. Both outcomes are preserved.
+
+Follow [JURY-QUICKSTART.md](docs/JURY-QUICKSTART.md) for a local demonstration. Saved held and development aggregates load from committed evidence on a fresh checkout without a private database or invented annotations.
+
+![Actual saved local Qwen citizen result, REVIEW with separately checked limited guidance](evidence/code-review-v1/live-local-390.png)
+
+The rc.2 held evidence below is preserved. The revised verifier adds an independent delivery assessment: COMPLETE, PARTIAL or WITHHELD, alongside the original answer's verdict. Limited guidance never turns REVIEW into PASS. Every limited statement is recompiled against current official evidence, workflow relevance and the same resource constraints. Unknown issues stay visible.
+
+On 14 archived development model records, whole-answer outcomes remain 12 REVIEW and 2 REPAIRED. Six REVIEW records now have explicit separately checked limited guidance. Among 23 authored controls, four positive cases move from REVIEW to PASS. These are engineering observations, not independent accuracy or human usefulness estimates. A fixed three-question fresh local Qwen smoke returned three REVIEW/PARTIAL decisions; all original responses are saved.
+
+[Development taxonomy and exact limitations](docs/USEFUL-DELIVERY.md) · [Paired development report](evidence/useful-delivery-v1/development-summary-release.json) · [Labeled demonstrations](evidence/useful-delivery-v1/demonstrations.json) · [Run and review commands](docs/USEFUL-DELIVERY-RUNBOOK.md)
+
+The new development review forms are ready privately at data/useful-delivery-review-v1/A.html and B.html. All 540 fields across 60 items remain pending. These are separate from the historical held review, and no human ratings have been invented.
+
+![Separately checked limited guidance, explicitly authored E2E configuration](evidence/useful-delivery-v1/browser-final/partial-390.png)
+
+The four-arm runner is implemented and tested; its final four-case configuration still needs explicit approval of its USD 0.74 cap. The stronger-model study is a separate unexecuted proposal with at most 40 calls / USD 1.05. A separate 12-case post-freeze candidate is sealed and unexecuted, with external review of independent authorship and family separation pending. None of these are new independently scored results.
 
 ## Scientific status
 
@@ -91,12 +115,12 @@ The fixture suite uses authored providers and observations in separate temporary
 
 ## Evaluate independently
 
-The approved [frozen v3 run](evaluation/v3/README.md) is complete. Its private forms are data/held-review-v3/A.html and B.html. Follow [the reviewer guide](docs/REVIEWER-QUICKSTART.md); existing development forms are practice material. The [comparator development protocol](docs/COMPARISON-DEV-v1.md) needs separate paid approval.
+The approved [frozen v3 run](evaluation/v3/README.md) is complete. Its private forms are data/held-review-v3/A.html and B.html. Score that historical run using its restored rc.2 checkout as described in [the current runbook](docs/USEFUL-DELIVERY-RUNBOOK.md). Existing development forms are practice material. The [comparator development protocol](docs/COMPARISON-DEV-v1.md) needs separate paid approval.
 
 Refresh the current screen from validated saved outputs with publish_scores.py. Use a new output file. The activate option archives the previous served report before selecting the new one.
 
 ```powershell
-.venv/Scripts/python.exe scripts/publish_scores.py tmp/new-display-report.json data/independent-v3 --activate
+.venv/Scripts/python.exe scripts/publish_scores.py tmp/new-display-report.json evidence/benchmark-runner/access-dev evidence/benchmark-runner/original-dev --activate
 ```
 
 ## Scope and limits

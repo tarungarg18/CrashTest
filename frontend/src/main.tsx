@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Skeleton, ErrorBoundary, Toasts } from "./experience";
 import { Guard } from "./Guard";
+import { SessionControl, useDemo } from "./shared";
 const Wizard = lazy(() => import("./Lab").then((m) => ({ default: m.Wizard })));
 const Bay = lazy(() => import("./Lab").then((m) => ({ default: m.Bay })));
 const Investigate = lazy(() =>
@@ -57,6 +58,10 @@ const nav: [string, string, typeof Menu][] = [
 ];
 function Route({ path }: { path: string }) {
   useEffect(() => {
+    document.title =
+      path === "/" ? "Udyam Readiness | CrashTest AI" : "CrashTest AI";
+  }, [path]);
+  useEffect(() => {
     const heading = document.querySelector("h1");
     if (heading instanceof HTMLElement) {
       heading.tabIndex = -1;
@@ -84,6 +89,7 @@ function Route({ path }: { path: string }) {
   );
 }
 function App() {
+  const demo = useDemo();
   const [open, toggle] = useState(false);
   const [path, setPath] = useState(location.pathname);
   useEffect(() => {
@@ -163,16 +169,22 @@ function App() {
       <aside className={open ? "open" : ""}>
         <Logo />
         <nav>
-          {nav.map(([url, label, Icon]) => (
-            <a
-              key={url}
-              href={url}
-              aria-current={path === url ? "page" : undefined}
-            >
-              <Icon />
-              {label}
-            </a>
-          ))}
+          {nav
+            .filter(
+              ([url]) =>
+                !demo?.publicDemo ||
+                !["/settings", "/integrations"].includes(String(url)),
+            )
+            .map(([url, label, Icon]) => (
+              <a
+                key={url}
+                href={url}
+                aria-current={path === url ? "page" : undefined}
+              >
+                <Icon />
+                {label}
+              </a>
+            ))}
         </nav>
         <div className="railNote">
           <FileSearch /> Udyam readiness
@@ -199,7 +211,8 @@ function App() {
           </button>{" "}
           Workspace <span>/</span> <strong>{name}</strong>
           <Contrast />
-          <small>CrashTest AI · v3</small>
+          <small>CrashTest AI</small>
+          <SessionControl />
         </header>
         <main id="content">{view(<Route path={path.split("?")[0]} />)}</main>
       </div>

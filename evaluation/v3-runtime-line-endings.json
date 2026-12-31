@@ -1,0 +1,14 @@
+{
+  "baselineCommit": "2b082091ef1b81d4caa89dbae41514c700661936",
+  "lfBackendFiles": [
+    "__init__.py",
+    "jobs.py",
+    "language_scope.py",
+    "languages.py",
+    "operations.py",
+    "search.py",
+    "store.py"
+  ],
+  "otherBackendFiles": "CRLF",
+  "note": "Restores the original mixed runtime newlines without modifying source semantics or the v3 freeze."
+}

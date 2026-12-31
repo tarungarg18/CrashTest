@@ -1,5 +1,9 @@
 # CrashTest AI v2 implementation plan
 
+Active release continuation: [Render acceptance milestones](docs/RENDER-PLAN.md). Preserve prior freezes; the changed verifier is not covered by old paid-experiment approvals. Essential release work prioritizes the recorded defect, the protected shared workspace and durable spending, existing UI refinements, locked packaging and observed verification. Deployment is performed by the owner using [RENDER-DEPLOY.md](docs/RENDER-DEPLOY.md).
+
+Current continuation: [source-review dependency plan](docs/CODE-REVIEW-PLAN.md). Resource reconciliation, delivery/action consistency, isolated publication, exact cohort scoring and the stronger-model executor are implemented. Verification and new explicit study approvals are separate gates. Follow [current evaluation commands](docs/CODE-REVIEW-RUNBOOK.md); older unexecuted manifests remain preserved but are superseded for this implementation.
+
 The release gate is an actual protected Udyam preparation journey. Work proceeds by dependencies. The local workspace starts with AGENTS.md and the revised 31-page brief only.
 
 ## A · Protected delivery (P0)
@@ -38,3 +42,9 @@ The dependency milestones and verification procedures are recorded in docs/PRODU
 2. Execute only the explicitly approved USD 6.46 held run. Completed: all 70 cases preserved, six operational errors, zero uncertain calls, no verifier tuning. Aggregate evidence and private reviewer forms are ready; human scoring remains pending.
 3. Predeclare a separate development comparison. Completed: four-arm design and maximum-20-call quote. Its paid execution remains unapproved; implementation and independent review follow separate approval.
 4. Present genuine-evidence demonstrations and saved reports, preserve pending metrics and prepare a supervised loopback candidate. Implemented; see JURY_EVIDENCE.md and docs/SCIENTIFIC-RESULTS.md. No independent superiority, broad multilingual validation or public-deployment readiness is claimed.
+
+## Reliability and useful delivery continuation
+
+The dependency plan is docs/USEFUL-DELIVERY-PLAN.md. Preservation, development taxonomy, bounded useful-delivery implementation, provider diagnostics, regression tests, four-arm execution infrastructure, real-label import, new candidate sealing and local demonstration are implemented. The full verifier is separately frozen for proposed studies; the old held freeze is preserved and reproducible. See docs/USEFUL-DELIVERY.md for actual outcomes and docs/USEFUL-DELIVERY-RUNBOOK.md for commands.
+
+Paid four-arm execution is awaiting explicit approval of the final manifest and USD 0.74 cap. The larger-model investigation is designed and quoted but unexecuted, with its executor still future work after approval. The new candidate is sealed and unexecuted with external independence review pending. Human annotation and native-language validation remain required. No artificial PASS target or superiority claim is used as a completion criterion.

@@ -1,0 +1,77 @@
+{
+  "evidence/benchmark-runner/access-dev": {
+    "matched": 4,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/benchmark-runner/original-dev": {
+    "matched": 4,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/code-review-v1/local-smoke": {
+    "matched": 1,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/experiment": {
+    "matched": 64,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/fresh": {
+    "matched": 24,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/paired": {
+    "matched": 53,
+    "withoutTrace": 4,
+    "mismatches": []
+  },
+  "evidence/product-polish/live": {
+    "matched": 2,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/reliability/live": {
+    "matched": 4,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/useful-delivery-v1/local-smoke": {
+    "matched": 3,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/v3/dev-smoke": {
+    "matched": 3,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/v3/external": {
+    "matched": 1,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/v3/openrouter": {
+    "matched": 2,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/v3/openrouter-followup": {
+    "matched": 2,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/v3/rechecked": {
+    "matched": 2,
+    "withoutTrace": 0,
+    "mismatches": []
+  },
+  "evidence/v3/smoke": {
+    "matched": 15,
+    "withoutTrace": 0,
+    "mismatches": []
+  }
+}

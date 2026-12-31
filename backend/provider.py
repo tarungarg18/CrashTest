@@ -5,12 +5,13 @@ from contextvars import ContextVar
 
 import httpx
 
+from . import budget, router
 from . import config as cfg
-from . import router
-from .models import safe_text
+from .models import PRIVATE, safe_text
 
 slots = threading.BoundedSemaphore(1)
 benchmark_policy = ContextVar("benchmark_policy", default=None)
+study_models = ContextVar("explicit_study_models", default=None)
 
 
 def _check_benchmark(policy, record, ledger):
@@ -41,7 +42,9 @@ def _check_benchmark(policy, record, ledger):
 
 
 class ProviderError(Exception):
-    pass
+    def __init__(self, message, code="OPERATIONAL_UNCLASSIFIED"):
+        super().__init__(message)
+        self.code = code
 
 
 def status():
@@ -92,8 +95,21 @@ def headers():
 
 
 def call(messages, ledger, schema=None):
+    policy = benchmark_policy.get()
+    selected = study_models.get()
+    if selected and (
+        not cfg.CLOUD
+        or not policy
+        or policy[0].get("modelSelection") != "explicit-frozen-study"
+        or selected != (policy[0]["target"]["model"], policy[0]["extractor"]["model"])
+    ):
+        raise ProviderError("Explicit study model selection is not authorized")
     body = {
-        "model": cfg.EXTRACTOR if schema else cfg.MODEL_ID,
+        "model": selected[1 if schema else 0]
+        if selected
+        else cfg.EXTRACTOR
+        if schema
+        else cfg.MODEL_ID,
         "messages": messages,
         "temperature": 0,
         "max_tokens": (768 if cfg.CLOUD else 170) if schema is None else 256,
@@ -112,17 +128,29 @@ def call(messages, ledger, schema=None):
     record["promptHash"] = cfg.digest(messages)
     if cfg.CLOUD:
         try:
-            record.update(router.prepare(body, ledger))
+            record.update(
+                router.prepare(body, ledger, models=selected)
+                if selected
+                else router.prepare(body, ledger)
+            )
         except router.Blocked as exc:
             raise ProviderError(str(exc)) from exc
-    policy = benchmark_policy.get()
     if policy:
         _check_benchmark(policy, record, ledger)
     if not slots.acquire(blocking=False):
         raise ProviderError("provider busy")
     ledger.append(record)
     t = time.monotonic()
+    billing_id = None
     try:
+        if cfg.DEPLOYED:
+            try:
+                billing_id = budget.reserve(record)
+                record["billingReservationId"] = billing_id
+            except ValueError as exc:
+                raise ProviderError(
+                    "Demo budget unavailable or exhausted", "BUDGET_EXHAUSTED"
+                ) from exc
         if policy:
             policy[1](ledger)
         res = httpx.post(
@@ -134,12 +162,25 @@ def call(messages, ledger, schema=None):
         )
         record["status"] = res.status_code
         if res.status_code != 200:
-            raise ProviderError(f"provider HTTP {res.status_code}")
-        obj = res.json()
+            messages = {
+                402: "AI credits or provider spending allowance are unavailable. Ask the operator to check account credits, key budget and in-flight reservations.",
+                403: "AI provider access or budget is unavailable. Ask the operator to check key permissions and budget.",
+                429: "AI provider is busy or rate limited. Try later.",
+            }
+            raise ProviderError(
+                messages.get(res.status_code, "AI provider request failed.")
+                + f" (HTTP {res.status_code})",
+                "HTTP_STATUS",
+            )
+        try:
+            obj = res.json()
+        except ValueError as exc:
+            raise ProviderError("invalid provider JSON", "OUTPUT_INVALID_JSON") from exc
         record.update(
             responseId=obj.get("id"),
             actualProvider=obj.get("provider"),
             costUSD=(obj.get("usage") or {}).get("cost"),
+            usage=obj.get("usage"),
         )
         if policy and obj.get("model") != body["model"]:
             raise ProviderError("Unverified response model")
@@ -150,8 +191,18 @@ def call(messages, ledger, schema=None):
             raise ProviderError("unverified model or provider")
         answer = obj["choices"][0]["message"]["content"]
         if not isinstance(answer, str) or len(answer) > 5000:
-            raise ProviderError("invalid response")
-        safe_text(answer)
+            raise ProviderError("invalid response", "OUTPUT_INVALID_ENVELOPE")
+        try:
+            safe_text(answer)
+        except ValueError as exc:
+            code = (
+                "OUTPUT_IDENTIFIER_PATTERN"
+                if PRIVATE.search(answer)
+                else "OUTPUT_INVALID_TEXT"
+            )
+            raise ProviderError(
+                "invalid or sensitive model output withheld", code
+            ) from exc
         record.update(
             output=answer,
             model=obj.get("model"),
@@ -159,16 +210,26 @@ def call(messages, ledger, schema=None):
             usage=obj.get("usage"),
         )
         if schema and record["finish"] != "stop":
-            raise ProviderError("incomplete extraction")
+            raise ProviderError("incomplete extraction", "STRUCTURED_INCOMPLETE")
         return answer
+    except ProviderError as exc:
+        record["errorCode"] = exc.code
+        raise
     except httpx.TimeoutException:
-        raise ProviderError("provider timeout")
+        record["errorCode"] = "TRANSPORT_TIMEOUT"
+        raise ProviderError("provider timeout", "TRANSPORT_TIMEOUT")
     except httpx.HTTPError:
-        raise ProviderError("provider unavailable")
+        record["errorCode"] = "TRANSPORT_CONNECTION"
+        raise ProviderError("provider unavailable", "TRANSPORT_CONNECTION")
     except (ValueError, TypeError, IndexError, KeyError, AttributeError):
-        raise ProviderError("invalid or sensitive model output withheld")
+        record["errorCode"] = "OUTPUT_INVALID_ENVELOPE"
+        raise ProviderError(
+            "invalid or sensitive model output withheld", "OUTPUT_INVALID_ENVELOPE"
+        )
     finally:
         slots.release()
+        if billing_id:
+            budget.settle(billing_id, record.get("costUSD"))
         record["elapsedMs"] = round((time.monotonic() - t) * 1000)
         if policy:
             policy[1](ledger)

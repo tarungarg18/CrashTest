@@ -7,6 +7,7 @@ import os
 import statistics
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from decimal import Decimal
 from typing import Literal
 
@@ -14,7 +15,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import Response
 from pydantic import Field, model_validator
 
-from . import compiler, engine, gate, operations, search, sources, store
+from . import compiler, demo, engine, gate, operations, privacy, search, sources, store
 from . import config as cfg
 from .models import Advice, Context, Question
 
@@ -203,6 +204,15 @@ def launch(req: Run):
 
 
 def _admitted_launch(req):
+    if demo.public_caller():
+        demo.validate_question(req)
+        if req.profiles > 2 or req.budget > 6 or req.repeats != 1:
+            raise HTTPException(
+                422,
+                "Public experiments allow at most 2 profiles, 6 calls and one trial.",
+            )
+        if req.recordedId:
+            store.read(req.recordedId)
     if cfg.CLOUD and not req.recordedId:
         if os.getenv("OPENROUTER_ALLOW_LAB") != "true":
             raise HTTPException(403, "Cloud experiments disabled")
@@ -272,6 +282,7 @@ def _admitted_launch(req):
                 headers={"Retry-After": "2"},
             )
         try:
+            demo.admit(req, experiment=True)
             value = create()
             reserved = True
             return value
@@ -300,7 +311,8 @@ def _admitted_launch(req):
                 operations.experiments.release()
 
         try:
-            pool.submit(worker)
+            context = copy_context()
+            pool.submit(lambda: context.run(worker))
         except Exception:
             operations.experiments.release()
             obj.update(status="error", stopReason="Local worker could not start.")
@@ -564,7 +576,9 @@ def population(d):
 @router.get("/api/metrics")
 def metrics(limit: int | None = Query(None, ge=1, le=100)):
     return operations.metadata(
-        "metrics", (str(cfg.DB), store.generation, limit), lambda: _metrics(limit)
+        "metrics",
+        (str(cfg.DB), store.generation, limit, privacy.owner.get()),
+        lambda: _metrics(limit),
     )
 
 
@@ -598,6 +612,11 @@ def _metrics(limit=None):
                 "observed": len(links),
                 "reachable": sum(x["status"] == 200 for x in links),
                 "retested": sum(bool(d["revised"]) for d in group),
+                "confirmedConflicts": sum(d["confirmedConflict"] for d in group),
+                "delivery": {
+                    k: sum(d["deliveryStatus"] == k for d in group)
+                    for k in ("COMPLETE", "PARTIAL", "WITHHELD", "UNRECORDED")
+                },
             }
         )
     return {

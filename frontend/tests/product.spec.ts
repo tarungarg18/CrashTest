@@ -44,7 +44,14 @@ test("citizen uses the real provider, official link and local preparation list",
   const file = await download;
   expect(fs.readFileSync(await file.path(), "utf8")).toContain("[x]");
   const popup = page.waitForEvent("popup");
-  await page.getByRole("link", { name: "Open official portal" }).click();
+  await page
+    .getByRole("link", {
+      name:
+        d.actionPolicy.portal.kind === "RECOMMENDED"
+          ? "Open official portal"
+          : "Official reference — when connected",
+    })
+    .click();
   const portal = await popup;
   expect(portal.url()).toBe("https://www.udyamregistration.gov.in/");
   await portal.close();

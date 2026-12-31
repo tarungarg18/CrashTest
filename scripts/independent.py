@@ -308,18 +308,28 @@ def summarize(ds, truth, item):
     }
 
 
+def group_identity(d):
+    dataset = d["evaluation"]["dataset"]
+    if dataset in ("v3", "combined", "access-v1"):
+        dataset = "access-v1" if d["benchmark"].get("pairId") else "v3"
+    return {
+        **d["evaluation"],
+        "dataset": dataset,
+        "origin": d["origin"],
+        "split": d["benchmark"]["split"],
+        "language": d["context"]["language"],
+    }
+
+
+def cohort(ds, group):
+    return [d for d in ds if group_identity(d) == group]
+
+
 def report(ds, pack, docs, item):
     truth, disputes = resolve(pack, docs)
     groups = defaultdict(list)
     for d in ds:
-        c = d["benchmark"]
-        group = {
-            **d["evaluation"],
-            "dataset": "access-v1" if c.get("pairId") else "v3",
-            "origin": d["origin"],
-            "split": c["split"],
-            "language": d["context"]["language"],
-        }
+        group = group_identity(d)
         groups[json.dumps(group, sort_keys=True)].append(d)
     pending = sum(len(FIELDS) - len(v) for v in truth.values())
     aggregate = runner.usage(

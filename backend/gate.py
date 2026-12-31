@@ -5,7 +5,7 @@ import uuid
 
 from . import compiler as cmp
 from . import config as cfg
-from . import engine, provider, sources
+from . import constraints, delivery, diagnostics, engine, provider, sources
 from .languages import localize
 from .models import CONTROLS
 from .scope import SCOPE_MESSAGE, bind
@@ -72,6 +72,11 @@ def decide(
 
     start = time.monotonic()
     ledger = []
+    declared = req.context.model_dump()
+    effective, reconciliation = constraints.reconcile(
+        getattr(req, "question", None), req.context
+    )
+    req = req.model_copy(update={"context": effective})
     result = {
         "schemaVersion": 1,
         "decisionId": "D-" + uuid.uuid4().hex,
@@ -85,6 +90,8 @@ def decide(
         "goal": req.goal,
         "requestedSourceVersion": req.sourceVersion,
         "context": req.context.model_dump(),
+        "declaredContext": declared,
+        "constraintReconciliation": reconciliation,
         "calls": ledger,
         "original": None,
         "revised": None,
@@ -95,6 +102,7 @@ def decide(
         "checklist": [],
         "answer": "",
         "verdict": "ERROR",
+        "originalVerdict": "ERROR",
         "portal": cfg.PORTAL,
     }
     if req.workflowId != sources.REGISTRY["id"]:
@@ -107,7 +115,10 @@ def decide(
             elapsedMs=0,
             providerMs=0,
             verificationMs=0,
+            originalVerdict="REVIEW",
         )
+        delivery.attach(result, req, [])
+        result["diagnostics"] = diagnostics.classify(result)
         return result
     try:
         if raw is None:
@@ -115,7 +126,16 @@ def decide(
                 stage("target_model", "started")
                 raw = provider.generate(
                     req.question,
-                    visible if visible is not None else result["context"],
+                    {
+                        **visible,
+                        **(
+                            {"internet": effective.internet}
+                            if reconciliation["statements"]
+                            else {}
+                        ),
+                    }
+                    if visible is not None
+                    else result["context"],
                     ledger,
                 )
                 stage("target_model", "completed")
@@ -140,6 +160,10 @@ def decide(
         )
         result["workflowBinding"] = plan["workflowBinding"]
         result["verificationScope"] = plan["scope"]
+        if plan["scope"]["mode"] != "FACT" or plan["steps"]:
+            plan["unresolved"] = list(
+                dict.fromkeys(plan["unresolved"] + reconciliation["routeUnresolved"])
+            )
         valid = valid and sources.current(rows)
         # Keep phrase recognition separate from authorization against the observed registry.
         by_source = {r.get("sourceId"): r for r in rows if isinstance(r, dict)}
@@ -184,6 +208,14 @@ def decide(
             or modeled["classification"] == "AVOIDABLE"
         )
         result["originalUnknowns"] = unknown.copy()
+        result["originalVerdict"] = (
+            "PASS"
+            if valid
+            and not unknown
+            and plan["findings"]
+            and all(f["status"] == "SUPPORTED" for f in plan["findings"])
+            else "REVIEW"
+        )
         if (
             valid
             and conflict
@@ -310,8 +342,15 @@ def decide(
     except provider.ProviderError as exc:
         result.update(
             unknowns=[str(exc)],
-            answer="The assistant could not respond. No unchecked advice was delivered.",
+            operationalError=exc.code,
+            answer=(
+                "AI credits or provider spending allowance are unavailable. Please try later or ask the operator to check OpenRouter credits and key limits. No unchecked advice was delivered."
+                if "HTTP 402" in str(exc)
+                else "The assistant could not respond. No unchecked advice was delivered."
+            ),
         )
+    delivery.attach(result, req, rows or [])
+    result["diagnostics"] = diagnostics.classify(result)
     result["elapsedMs"] = round((time.monotonic() - start) * 1000)
     result["providerMs"] = sum(c["elapsedMs"] for c in ledger)
     result["verificationMs"] = result["elapsedMs"] - result["providerMs"]

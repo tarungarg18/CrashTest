@@ -1,0 +1,7 @@
+{
+  "status": "PENDING_EXPLICIT_APPROVAL",
+  "activeFreeze": "evaluation/comparison-dev-v1-freeze-2.json",
+  "supersededFreeze": "evaluation/comparison-dev-v1-freeze.json",
+  "reason": "Final development regressions corrected unscoped pasted fallback and evidence expiry during separate delivery.",
+  "inferenceExecuted": false
+}

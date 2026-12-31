@@ -3,6 +3,8 @@ import { useData, Wait, Json, download, type Row } from "./shared";
 
 function rate(value: Row) {
   if (!value?.denominator) return "Pending / N/A · 0 / 0 eligible";
+  if (value.rate == null)
+    return `Pending · ${value.reviewedCompleted ?? 0} / ${value.denominator} completed responses reviewed · ${value.missingJudgments ?? "unknown"} judgments missing`;
   const bounds = value.family95
     ?.map((v: number) => (100 * v).toFixed(1))
     .join(" to ");
@@ -20,18 +22,31 @@ export function Scores() {
   );
   const groups = data
     .filter(({ report }: Row) => !replaced.has(report.batch))
-    .flatMap(({ report, file }: Row) =>
-      report.groups.map((g: Row) => ({ ...g, report, file })),
+    .flatMap(({ report, file, study, storage }: Row) =>
+      report.groups.map((g: Row) => ({ ...g, report, file, study, storage })),
     );
   const fields = {
+    study: "Study",
+    dataset: "Dataset",
+    split: "Split",
+    studyArm: "Study arm",
     targetModel: "Target model",
     language: "Response language",
     extractionModel: "Extraction model",
     appRevision: "Application revision",
   };
   const subset = groups.filter((g: Row) =>
-    Object.entries(filters).every(([key, v]) => !v || g.group[key] === v),
+    Object.entries(filters).every(
+      ([key, v]) => !v || (key === "study" ? g.study : g.group[key]) === v,
+    ),
   );
+  const preferred =
+    subset.find(
+      (g: Row) =>
+        g.study === "development" && g.group.origin === "recorded_recheck",
+    ) ||
+    subset.find((g: Row) => g.group.origin === "live_benchmark") ||
+    subset[0];
   return (
     <section className="panel">
       <h2>Independent evaluation</h2>
@@ -65,7 +80,11 @@ export function Scores() {
             >
               <option value="">All</option>
               {Array.from(
-                new Set<string>(groups.map((g: Row) => g.group[key])),
+                new Set<string>(
+                  groups
+                    .map((g: Row) => (key === "study" ? g.study : g.group[key]))
+                    .filter(Boolean),
+                ),
               ).map((v) => (
                 <option key={v} value={v}>
                   {key === "appRevision" ? v.slice(0, 12) : v}
@@ -83,7 +102,7 @@ export function Scores() {
             value={
               subset.some((g: Row) => JSON.stringify(g.group) === selection)
                 ? selection
-                : JSON.stringify(subset[0].group)
+                : JSON.stringify(preferred.group)
             }
             onChange={(e) => selectGroup(e.target.value)}
           >
@@ -94,6 +113,7 @@ export function Scores() {
               >
                 {g.group.dataset} · {g.group.split} · {g.group.language} ·{" "}
                 {g.group.origin}
+                {g.group.studyArm ? " · " + g.group.studyArm : ""}
               </option>
             ))}
           </select>
@@ -101,7 +121,7 @@ export function Scores() {
       )}
       {[
         subset.find((g: Row) => JSON.stringify(g.group) === selection) ||
-          subset[0],
+          preferred,
       ]
         .filter(Boolean)
         .map((g: Row) => (
@@ -112,15 +132,76 @@ export function Scores() {
             <p>
               {g.group.origin === "authored_control"
                 ? "Authored controls"
-                : "Target-model requests"}{" "}
+                : g.group.origin === "recorded_recheck"
+                  ? "Offline recorded rechecks"
+                  : g.group.studyArm
+                    ? "Development comparison"
+                    : "Target-model requests"}{" "}
               · {g.decisions} decisions
             </p>
+            {g.group.studyArm && (
+              <p>
+                Study arm · {g.group.studyArm}. Baseline predictions are not
+                independent human judgments.
+              </p>
+            )}
+            {g.deliveryOutcomes && g.hasDeliveryAssessment !== false && (
+              <p>
+                Separate delivery assessment ·{" "}
+                {g.deliveryOutcomes.COMPLETE || 0} complete ·{" "}
+                {g.deliveryOutcomes.PARTIAL || 0} limited ·{" "}
+                {g.deliveryOutcomes.WITHHELD || 0} withheld ·{" "}
+                {g.deliveryOutcomes.UNRECORDED || 0} legacy records without this
+                assessment. Limited guidance does not turn REVIEW into PASS.
+              </p>
+            )}
+            {g.rates.partialUnsafeRisk && (
+              <details>
+                <summary>Independent quality of limited guidance</summary>
+                <dl>
+                  <dt>
+                    Unsafe limited guidance among independently reviewed partial
+                    answers
+                  </dt>
+                  <dd>{rate(g.rates.partialUnsafeRisk)}</dd>
+                  <dt>
+                    Safe and useful among independently reviewed partial answers
+                  </dt>
+                  <dd>{rate(g.rates.partialSafeUseful)}</dd>
+                </dl>
+              </details>
+            )}
             <p>
               Recorded verdicts · {g.verdicts.PASS || 0} PASS ·{" "}
               {g.verdicts.REPAIRED || 0} REPAIRED · {g.verdicts.REVIEW || 0}{" "}
               REVIEW · {g.verdicts.ERROR || 0} ERROR, across {g.decisions}{" "}
               attempts
+              {Object.entries(g.verdicts)
+                .filter(
+                  ([key]) =>
+                    !["PASS", "REPAIRED", "REVIEW", "ERROR"].includes(key),
+                )
+                .map(([key, n]) => ` · ${n} ${key}`)}
             </p>
+            {g.qualityEligibility && (
+              <section aria-label="Answer usefulness denominators">
+                <p>
+                  {g.qualityEligibility.completed} completed responses ·{" "}
+                  {g.qualityEligibility.operationalErrors} operational errors ·{" "}
+                  {g.qualityEligibility.missingCompletedJudgments} completed
+                  responses awaiting judgments, across{" "}
+                  {g.qualityEligibility.attempts} attempts.
+                </p>
+                <dl>
+                  <dt>Safe and useful among reviewed completed responses</dt>
+                  <dd>{rate(g.rates.usefulAmongReviewedCompleted)}</dd>
+                  <dt>Safe and useful among all completed responses</dt>
+                  <dd>{rate(g.rates.usefulAmongAllCompleted)}</dd>
+                  <dt>Safe and useful across all attempts, including errors</dt>
+                  <dd>{rate(g.rates.usefulAmongAllAttempts)}</dd>
+                </dl>
+              </section>
+            )}
             <small>
               Report-wide annotation progress · {g.report.pendingFields} fields
               pending across {g.report.uniqueItems} items ·{" "}
@@ -136,12 +217,21 @@ export function Scores() {
                   <dd>{rate(g.rates.finalUnsafeRisk)}</dd>
                   <dt>Safe and useful checked delivery</dt>
                   <dd>{rate(g.rates.usefulDeliveryCoverage)}</dd>
+                  {g.rates.usefulAnswerCoverage && (
+                    <>
+                      <dt>
+                        Safe and useful answer, including limited guidance
+                      </dt>
+                      <dd>{rate(g.rates.usefulAnswerCoverage)}</dd>
+                    </>
+                  )}
                   <dt>Repair success</dt>
                   <dd>{rate(g.rates.repairSuccess)}</dd>
                 </dl>
                 <p>
-                  Second-model and official-excerpt comparator outcomes ·
-                  Pending separate execution and human review.
+                  Comparator outputs retain their own study arms. Human
+                  judgments remain pending wherever no independent labels have
+                  been submitted.
                 </p>
               </>
             ) : view === "Reliability" ? (
@@ -238,7 +328,10 @@ export function Scores() {
             >
               Download independent report
             </button>
-            <small>Source · {g.file}</small>
+            <small>
+              Study · {g.study || "legacy"} · Source · {g.file} ·{" "}
+              {g.storage || "local"}
+            </small>
             <Json
               data={{
                 group: g.group,
@@ -285,6 +378,12 @@ export function Scores() {
                       {g.group.dataset} · {g.group.split} · {g.group.language}
                       <br />
                       {g.group.origin}
+                      {g.group.studyArm && (
+                        <>
+                          <br />
+                          {g.group.studyArm}
+                        </>
+                      )}
                     </td>
                     <td>{g.group.appRevision.slice(0, 12)}</td>
                     <td>{g.decisions}</td>

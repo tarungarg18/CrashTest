@@ -1,0 +1,36 @@
+{
+  "checkoutCommit": "2561b7e",
+  "checkout": "Detached clean Git worktree, no copied .env, private evaluation data or database",
+  "backendRevision": "011f719a07071f946c9d0fc69f9678f7b7551fe856ce1176ff570f52fde04083",
+  "frozenBackendBytesMatch": true,
+  "python": {
+    "environment": "New .venv created inside the detached checkout",
+    "install": "python -m pip install -r requirements.txt",
+    "installExit": 0,
+    "check": "python -m pip check",
+    "checkOutput": "No broken requirements found.",
+    "testCommand": ".venv/Scripts/python.exe -m pytest tests -q",
+    "passed": 248,
+    "failed": 0,
+    "warnings": 1
+  },
+  "frontend": {
+    "install": "npm ci",
+    "installExit": 0,
+    "auditReportedVulnerabilities": 0,
+    "build": "npm run build",
+    "buildExit": 0
+  },
+  "reports": {
+    "storage": "committed-evidence only",
+    "studies": ["development", "held", "legacy-pilot"],
+    "privateReportsRequired": false,
+    "browserCommand": "CRASH_TEST_URL=http://127.0.0.1:8053 npx playwright test tests/report-isolation.spec.ts --output=../tmp/code-review-clean-browser-results",
+    "browserPassed": 1,
+    "browserFailed": 0,
+    "note": "Frontend browser dependency came from the original lockfile-matched runner; application assets and Python API came from the freshly installed checkout. No inference in this report-only journey."
+  },
+  "originalMainAndPeeledReleaseCommit": "2b082091ef1b81d4caa89dbae41514c700661936",
+  "paidInference": false,
+  "subsequentChange": "The control-replay helper gained an explicit fresh output filename and was executed separately against the same frozen backend; see constraints-release.json. Documentation and evidence receipts do not change the verifier."
+}

@@ -1,0 +1,48 @@
+{
+  "baseline": "cb993846a29527dfcba54eb067638d4f229ca4a7",
+  "upstreamMainChecked": "2b082091ef1b81d4caa89dbae41514c700661936",
+  "backend": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "317",
+    "time": "14.472",
+    "timestamp": "2026-12-31T00:11:49.137733+05:30"
+  },
+  "browser": {
+    "publicHttps": {
+      "passed": 3,
+      "protocol": "authored transports, two viewports, separate browser contexts, keyboard, checklist download, simulated HTTP402"
+    },
+    "legacyFixture": {
+      "passed": 30
+    },
+    "legacyJuryHttps": {
+      "passed": 2
+    }
+  },
+  "replay": {
+    "matched": 189,
+    "withoutTrace": 4,
+    "mismatches": 0
+  },
+  "preservation": {
+    "protectedFiles": 173,
+    "changed": []
+  },
+  "scan": {
+    "trackedProviderTokenMatches": [],
+    "trackedPrivateDatabaseEnvironmentOrKeyFiles": []
+  },
+  "paidInferenceCalls": 0,
+  "providerDiagnostic": {
+    "checked": false,
+    "reason": "No configured selected-provider key or Render credentials; deployed 402 root cause unconfirmed."
+  },
+  "container": {
+    "localDockerAvailable": false,
+    "githubPriorRuns": "queued; not a passing result"
+  },
+  "deployment": "Not performed; operator must change Render branch to main, public environment and independent non-resetting key cap, then redeploy."
+}

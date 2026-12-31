@@ -24,6 +24,58 @@ export const sensitive = (s: string) =>
     s,
   );
 export type Row = Record<string, any>;
+export function OriginalReply({ d }: { d: Row }) {
+  const text = d.original || "No reply received.";
+  const ranges = (d.findings || [])
+    .filter(
+      (f: Row) =>
+        f.status === "CONFLICT" && text.slice(f.start, f.end) === f.span,
+    )
+    .sort((a: Row, b: Row) => a.start - b.start);
+  let cursor = 0;
+  const parts: ReactNode[] = [];
+  for (const f of ranges) {
+    if (f.start < cursor) continue;
+    parts.push(
+      text.slice(cursor, f.start),
+      <mark key={f.start}>{text.slice(f.start, f.end)}</mark>,
+    );
+    cursor = f.end;
+  }
+  parts.push(text.slice(cursor));
+  return <blockquote>{parts}</blockquote>;
+}
+let sessionInfo: Promise<Row> | undefined;
+function currentSession() {
+  return (sessionInfo ??= fetch("/auth/session")
+    .then((r) => {
+      if (!r.ok) throw Error("Session service unavailable");
+      return r.json();
+    })
+    .catch((e) => {
+      sessionInfo = undefined;
+      throw e;
+    }));
+}
+export function SessionControl() {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    currentSession().then((s) =>
+      setActive(s.deployment && !s.publicDemo && s.authenticated),
+    );
+  }, []);
+  return active ? (
+    <button
+      className="secondary"
+      onClick={async () => {
+        await api("/auth/logout", {});
+        location.assign("/auth/login");
+      }}
+    >
+      Sign out · shared workspace
+    </button>
+  ) : null;
+}
 export async function api(
   path: string,
   body?: unknown,
@@ -37,11 +89,15 @@ export async function api(
     )
   )
     throw Error("Remove identifiers, contact details and credentials.");
+  const session = await currentSession();
   const options: RequestInit = {
     signal,
     headers: {
       "Content-Type": "application/json",
       ...(key ? { "X-Gate-Key": key } : {}),
+      ...(body !== undefined && session.csrf
+        ? { "X-CSRF-Token": session.csrf }
+        : {}),
     },
   };
   if (body !== undefined) {
@@ -49,6 +105,14 @@ export async function api(
     options.body = JSON.stringify(body);
   }
   let res = await fetch(path, options);
+  if (res.status === 401 && session.publicDemo)
+    throw Error(
+      "Your temporary demo session expired. Refresh this page to continue.",
+    );
+  if (res.status === 401 && session.deployment) {
+    location.assign("/auth/login");
+    throw Error("Jury session expired. Sign in again.");
+  }
   if (res.status === 401 && !key) {
     key =
       prompt(
@@ -81,6 +145,35 @@ export async function api(
   return data;
 }
 let key = "";
+export function useDemo() {
+  const [session, set] = useState<Row>();
+  useEffect(() => {
+    currentSession()
+      .then(set)
+      .catch(() => {});
+  }, []);
+  return session;
+}
+export function DemoQuestion({
+  value,
+  change,
+}: {
+  value: string;
+  change: (s: string) => void;
+}) {
+  const demo = useDemo();
+  return (
+    <select
+      aria-label="Synthetic example question"
+      value={value}
+      onChange={(e) => change(e.target.value)}
+    >
+      {(demo?.questions || []).map((q: string) => (
+        <option key={q}>{q}</option>
+      ))}
+    </select>
+  );
+}
 const reads = new Map<
   string,
   { controller: AbortController; promise: Promise<any>; users: number }
@@ -366,17 +459,42 @@ export function Delivery({
   const [done, set] = useState<number[]>(() =>
     JSON.parse(localStorage.getItem(k) || "[]"),
   );
-  const text = [
-    d.answer,
-    ...(d.translationStatus && d.canonicalAnswer ? [d.canonicalAnswer] : []),
-    ...d.unknowns,
-    ...d.checklist.map(
-      (s: string, i: number) => (done.includes(i) ? "[x] " : "[ ] ") + s,
-    ),
-    ...(d.scopeBlocked ? [] : [portal]),
-    d.decisionId,
-    "Independent preparation guidance only.",
-  ].join("\n");
+  const policy = d.actionPolicy || {
+    portal: {
+      kind: d.scopeBlocked ? "HIDDEN" : "CONDITIONAL_REFERENCE",
+      reason:
+        "Historical reference only. Resource feasibility has not been rechecked.",
+      url: d.scopeBlocked ? null : portal,
+    },
+    saveGuidance: false,
+    saveKind: "REVIEW_SUMMARY",
+    offline: true,
+  };
+  const steps: string[] = d.actionPolicy ? d.checklist : [];
+  let index = 0;
+  const text = (
+    d.exportText ||
+    [
+      "Historical review summary; actions have not been rechecked.",
+      d.answer,
+      ...d.unknowns,
+      ...(policy.portal.url ? [policy.portal.reason, policy.portal.url] : []),
+      d.decisionId,
+    ].join("\n")
+  ).replace(/^\[ \] /gm, () => (done.includes(index++) ? "[x] " : "[ ] "));
+  const downloadLabel = !policy.saveGuidance
+    ? t(
+        "Download review summary",
+        "समीक्षा सारांश डाउनलोड करें",
+        "Review summary download karein",
+      )
+    : policy.offline
+      ? t(
+          "Save offline guidance",
+          "ऑफलाइन जानकारी सहेजें",
+          "Offline guidance save karein",
+        )
+      : t("Download checklist", "सूची डाउनलोड करें", "Checklist download karein");
   return (
     <>
       <div className="between">
@@ -415,13 +533,66 @@ export function Delivery({
         <small>{d.elapsedMs} ms</small>
       </div>
       <p className="answer">{d.answer}</p>
+      {d.constraintReconciliation?.statements?.length > 0 && (
+        <section className="finding" aria-label="Resource reconciliation">
+          <h3>Resources used for this check</h3>
+          <p>
+            Selected internet: {d.declaredContext?.internet || "unknown"}.
+            Reconciled internet: {d.context.internet}.
+          </p>
+          {d.constraintReconciliation.statements.map((s: Row) => (
+            <p key={s.start}>
+              {s.span} · {s.resource}: {s.value}
+            </p>
+          ))}
+          {d.constraintReconciliation.requiresClarification && (
+            <p className="warn">
+              Clarify the resource profile before following a route. Edit the
+              question or resource selections and check again.
+            </p>
+          )}
+        </section>
+      )}
+      {d.delivery?.status === "PARTIAL" && (
+        <section
+          aria-label="Separately checked limited guidance"
+          className="finding"
+        >
+          <h3>Separately checked limited guidance</h3>
+          <p>
+            Only the listed statements were checked. This is a partial answer;
+            the complete reply remains unverified.
+          </p>
+          <p>
+            Original answer: {d.originalVerdict}. Whole-reply verdict:{" "}
+            {d.verdict}.
+          </p>
+          <ul>
+            {d.delivery.statements.map((s: Row) => (
+              <li key={s.text}>
+                {s.text}{" "}
+                <small>
+                  {Array.from(
+                    new Set(s.evidence.map((e: Row) => e.ruleId)),
+                  ).join(", ")}
+                </small>
+              </li>
+            ))}
+          </ul>
+          {d.delivery.remainingRequirements?.length > 0 && (
+            <p>
+              Still unanswered: {d.delivery.remainingRequirements.join(", ")}
+            </p>
+          )}
+        </section>
+      )}
       {d.testConfiguration && <p className="warn">{d.testConfiguration}</p>}
       {citizen && d.verdict === "REVIEW" && !d.scopeBlocked && (
         <p>
           {t(
-            "Check the unresolved points on the official portal before following this advice.",
-            "सलाह पर अमल करने से पहले आधिकारिक पोर्टल पर बाकी बातें जाँचें।",
-            "Salaah par amal karne se pehle official portal par baaki baatein check karein.",
+            "The complete reply needs review. Reference information is not a checked next-step recommendation.",
+            "पूरे उत्तर की समीक्षा बाकी है। संदर्भ जानकारी जाँचा गया अगला चरण नहीं है।",
+            "Poore reply ka review baaki hai. Reference jaankari checked next step nahi hai.",
           )}
         </p>
       )}
@@ -429,9 +600,9 @@ export function Delivery({
         <details>
           <summary>
             {t(
-              "Checked guidance in English",
-              "अंग्रेज़ी में जाँचा गया उत्तर",
-              "English mein checked guidance",
+              "English review summary",
+              "अंग्रेज़ी समीक्षा सारांश",
+              "English review summary",
             )}
           </summary>
           <p lang="en">{d.canonicalAnswer}</p>
@@ -440,7 +611,9 @@ export function Delivery({
       {citizen && d.unknowns.length > 0 && (
         <h3>
           {t(
-            "What still needs checking",
+            d.delivery?.status === "PARTIAL"
+              ? "Why the complete reply still needs review"
+              : "What still needs checking",
             "क्या जाँचना बाकी है",
             "Kya check karna baaki hai",
           )}
@@ -451,7 +624,7 @@ export function Delivery({
           {s}
         </p>
       ))}
-      {citizen && d.checklist.length > 0 && (
+      {citizen && steps.length > 0 && (
         <>
           <div className="between">
             <h3>
@@ -462,10 +635,10 @@ export function Delivery({
               )}
             </h3>
             <small>
-              {done.length} / {d.checklist.length} {t("checked", "पूरे", "poore")}
+              {done.length} / {steps.length} {t("checked", "पूरे", "poore")}
             </small>
           </div>
-          {d.checklist.map((s: string, i: number) => (
+          {steps.map((s: string, i: number) => (
             <label key={i} className="check">
               <input
                 type="checkbox"
@@ -491,37 +664,58 @@ export function Delivery({
         </>
       )}
       <div className="actions">
-        {!d.scopeBlocked && (
+        {policy.portal.kind !== "HIDDEN" && policy.portal.url && (
           <Portal
-            label={t(
-              "Open official portal",
-              "आधिकारिक पोर्टल खोलें",
-              "Official portal kholein",
-            )}
+            label={
+              policy.portal.kind === "RECOMMENDED"
+                ? t(
+                    "Open official portal",
+                    "आधिकारिक पोर्टल खोलें",
+                    "Official portal kholein",
+                  )
+                : t(
+                    "Official reference — when connected",
+                    "आधिकारिक संदर्भ — इंटरनेट उपलब्ध होने पर",
+                    "Official reference — internet milne par",
+                  )
+            }
           />
         )}
-        {citizen && d.checklist.length > 0 && (
+        {citizen && (
           <button
             className="secondary"
-            onClick={() => download("udyam-checklist.txt", text)}
+            onClick={() =>
+              download(
+                policy.saveGuidance
+                  ? "udyam-checklist.txt"
+                  : "review-summary.txt",
+                text,
+              )
+            }
           >
-            <Download />{" "}
-            {t(
-              "Download checklist",
-              "सूची डाउनलोड करें",
-              "Checklist download karein",
-            )}
+            <Download /> {downloadLabel}
           </button>
         )}
         <CopyButton
-          text={citizen ? text : d.answer}
-          label={t(
-            "Copy next steps",
-            "अगले चरण कॉपी करें",
-            "Agle steps copy karein",
-          )}
+          text={text}
+          label={
+            policy.saveGuidance
+              ? t(
+                  "Copy next steps",
+                  "अगले चरण कॉपी करें",
+                  "Agle steps copy karein",
+                )
+              : t(
+                  "Copy review summary",
+                  "समीक्षा सारांश कॉपी करें",
+                  "Review summary copy karein",
+                )
+          }
         />
       </div>
+      {policy.portal.kind === "CONDITIONAL_REFERENCE" && (
+        <p className="warn">{policy.portal.reason}</p>
+      )}
       <div className="links">
         <a href={"/evidence/" + d.decisionId}>View decision</a>
         <code>{d.decisionId}</code>

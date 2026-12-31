@@ -1,0 +1,10 @@
+{
+  "commit": "4ad0d70",
+  "cleanCheckout": "tmp/useful-clean",
+  "backendRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+  "matchesFrozenComparison": true,
+  "check": "Actual detached checkout; imported backend and ran the current blinded development packet regression",
+  "testResult": "1 passed in 2.39s",
+  "newProviderCalls": 0,
+  "scope": "Clean-checkout identity and review smoke, not a new dependency installation claim"
+}

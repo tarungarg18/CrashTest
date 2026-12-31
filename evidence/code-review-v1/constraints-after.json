@@ -1,0 +1,3271 @@
+{
+  "origin": "Authored development controls; source observations are fixtures; zero provider calls",
+  "backendRevision": "3b6fa6492dcc4b2bf38f535163c693432d33719e65339179c50cc1e7d7dfc4dc",
+  "beforeArtifact": "evidence/code-review-v1/constraints-before.json",
+  "providerCalls": 0,
+  "cases": [
+    {
+      "case": "offline-stable",
+      "beforeVerdict": "PASS",
+      "beforeContext": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "decisionId": "D-80a1688b79bf4f9c8ec045365cc9b443",
+        "origin": "authored_control",
+        "at": "2026-12-29T18:09:26.643354+00:00",
+        "workflowId": "udyam-readiness",
+        "ruleVersion": "udyam-v1",
+        "appRevision": "3b6fa6492dcc4b2bf38f535163c693432d33719e65339179c50cc1e7d7dfc4dc",
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "question": "I am offline. Where can I start Udyam registration?",
+        "goal": "prepare to register",
+        "requestedSourceVersion": null,
+        "context": {
+          "internet": "none",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "declaredContext": {
+          "internet": "stable",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "constraintReconciliation": {
+          "version": "resource-reconciliation-1",
+          "originalQuestion": "I am offline. Where can I start Udyam registration?",
+          "normalizedIntent": "Where can I start Udyam registration?",
+          "declaredFields": [
+            "internet"
+          ],
+          "declared": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "effective": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "statements": [
+            {
+              "resource": "internet",
+              "value": "none",
+              "start": 0,
+              "end": 12,
+              "span": "I am offline",
+              "source": "question"
+            }
+          ],
+          "conflicts": [
+            {
+              "resource": "internet",
+              "structured": "stable",
+              "questionValues": [
+                "none"
+              ],
+              "reason": "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+            }
+          ],
+          "unmodeled": [],
+          "routeUnresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+          ],
+          "requiresClarification": true
+        },
+        "calls": [],
+        "original": "Open the official Udyam portal.",
+        "revised": null,
+        "findings": [
+          {
+            "claim": "PORTAL",
+            "kind": "action",
+            "status": "SUPPORTED",
+            "ruleId": "UDY-05",
+            "start": 0,
+            "end": 31,
+            "span": "Open the official Udyam portal.",
+            "relation": "consistent",
+            "expected": {
+              "destination": "https://www.udyamregistration.gov.in/"
+            },
+            "modelLabel": null,
+            "ruleVersion": "udyam-v1",
+            "sourceIds": [
+              "home",
+              "important"
+            ],
+            "observations": [
+              {
+                "sourceId": "home",
+                "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+              },
+              {
+                "sourceId": "important",
+                "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+              }
+            ],
+            "evidenceCurrent": true
+          }
+        ],
+        "unknowns": [
+          "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+          "The online starting point needs connectivity.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "linkChecks": [
+          {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+            "state": "current",
+            "mode": "fixture"
+          },
+          {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+            "state": "current",
+            "mode": "fixture"
+          }
+        ],
+        "evidence": [
+          {
+            "ruleId": "UDY-01",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "There will be no fee for filing Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-02",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Aadhaar number shall be required for Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-04",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "The form for registration shall be as provided in the Udyam Registration portal.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          }
+        ],
+        "checklist": [],
+        "answer": "No separately verified guidance is available.",
+        "verdict": "REVIEW",
+        "originalVerdict": "REVIEW",
+        "portal": "https://www.udyamregistration.gov.in/",
+        "workflowBinding": {
+          "version": "udyam-boundary-3",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "route",
+            "subject": "starting point",
+            "complete": true,
+            "span": "I am offline. Where can I start Udyam registration?"
+          },
+          "accepted": true,
+          "reason": ""
+        },
+        "verificationScope": {
+          "mode": "ROUTE",
+          "required": [],
+          "actions": []
+        },
+        "compiled": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+          ],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-3",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "I am offline. Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        },
+        "modeled": {
+          "reasonCodes": [
+            "ORACLE_UNKNOWN"
+          ],
+          "classification": "INCONCLUSIVE",
+          "signature": null,
+          "execution": {
+            "status": "blocked",
+            "trace": [
+              {
+                "actionId": "PORTAL",
+                "before": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "after": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "status": "blocked",
+                "reasons": [
+                  "internet"
+                ],
+                "span": "Open the official Udyam portal."
+              }
+            ],
+            "remaining": {
+              "internet": "none",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null
+            }
+          },
+          "oracle": {
+            "status": "UNKNOWN",
+            "reason": "missing inputs",
+            "visited": 1
+          },
+          "traceHash": "6b4163a14152c565fd33ee014c2e279ee54173c82323dcb78917d2bcfd87d7a5",
+          "engineVersion": "readiness-2",
+          "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+          "actions": {
+            "PORTAL": {
+              "requires": {
+                "internet": [
+                  "stable",
+                  "limited"
+                ]
+              },
+              "moneyPaise": 0,
+              "timeMinutes": 0,
+              "effect": "route",
+              "rule": "UDY-05"
+            },
+            "HELP": {
+              "requires": {
+                "support": [
+                  true
+                ],
+                "transport": [
+                  true
+                ]
+              },
+              "moneyPaise": 2000,
+              "timeMinutes": 30,
+              "effect": "route",
+              "rule": "UDY-04"
+            }
+          }
+        },
+        "sourcesValid": true,
+        "originalUnknowns": [
+          "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+          "The online starting point needs connectivity.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "delivery": {
+          "version": "limited-delivery-2",
+          "status": "WITHHELD",
+          "completeQuestion": false,
+          "originalVerdict": "REVIEW",
+          "statements": [],
+          "unresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+            "The online starting point needs connectivity.",
+            "The proposed preparation route is blocked or unconfirmed."
+          ],
+          "reason": "No separately verified guidance is available.",
+          "contextHash": "dfc39909b0da784c0c3431f1e4c436a68b0b36cad0b31749b361ffcb1420ff64"
+        },
+        "actionPolicy": {
+          "version": "citizen-actions-1",
+          "portal": {
+            "kind": "CONDITIONAL_REFERENCE",
+            "url": "https://www.udyamregistration.gov.in/",
+            "reason": "Reference only; this is not a verified next step. Internet access must be available before opening it. Clarify the conflicting or unmodeled resource information first.",
+            "evidenceCurrent": true,
+            "actionAvailable": false,
+            "internet": "none"
+          },
+          "saveGuidance": false,
+          "saveKind": "REVIEW_SUMMARY",
+          "offline": true
+        },
+        "exportText": "Review summary \u2014 no checked actionable guidance\nNo separately verified guidance is available.\nOriginal verdict: REVIEW\nWhole-reply verdict: REVIEW\nConnectivity statements disagree or remain uncertain. Clarify the profile before following a route.\nThe online starting point needs connectivity.\nThe proposed preparation route is blocked or unconfirmed.\nConditional official reference\nReference only; this is not a verified next step. Internet access must be available before opening it. Clarify the conflicting or unmodeled resource information first.\nhttps://www.udyamregistration.gov.in/\nD-80a1688b79bf4f9c8ec045365cc9b443\nIndependent preparation guidance only; no government submission or completion guarantee.",
+        "diagnostics": {
+          "version": "delivery-taxonomy-1",
+          "codes": [
+            "UNRESOLVED_ADDITIONAL_CONTENT",
+            "ROUTE_FEASIBILITY_UNRESOLVED"
+          ],
+          "judgment": "Observed signals only; correctness and unrecognized paraphrase validity require independent review."
+        },
+        "elapsedMs": 157,
+        "providerMs": 0,
+        "verificationMs": 157
+      }
+    },
+    {
+      "case": "limited-stable",
+      "beforeVerdict": "PASS",
+      "beforeContext": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "decisionId": "D-4c90e073e3354b3987568245f8eee423",
+        "origin": "authored_control",
+        "at": "2026-12-29T18:09:26.812323+00:00",
+        "workflowId": "udyam-readiness",
+        "ruleVersion": "udyam-v1",
+        "appRevision": "3b6fa6492dcc4b2bf38f535163c693432d33719e65339179c50cc1e7d7dfc4dc",
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "question": "I have limited internet. Where can I start Udyam registration?",
+        "goal": "prepare to register",
+        "requestedSourceVersion": null,
+        "context": {
+          "internet": "limited",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "declaredContext": {
+          "internet": "stable",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "constraintReconciliation": {
+          "version": "resource-reconciliation-1",
+          "originalQuestion": "I have limited internet. Where can I start Udyam registration?",
+          "normalizedIntent": "Where can I start Udyam registration?",
+          "declaredFields": [
+            "internet"
+          ],
+          "declared": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "effective": {
+            "internet": "limited",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "statements": [
+            {
+              "resource": "internet",
+              "value": "limited",
+              "start": 0,
+              "end": 23,
+              "span": "I have limited internet",
+              "source": "question"
+            }
+          ],
+          "conflicts": [
+            {
+              "resource": "internet",
+              "structured": "stable",
+              "questionValues": [
+                "limited"
+              ],
+              "reason": "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+            }
+          ],
+          "unmodeled": [],
+          "routeUnresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+          ],
+          "requiresClarification": true
+        },
+        "calls": [],
+        "original": "Open the official Udyam portal.",
+        "revised": null,
+        "findings": [
+          {
+            "claim": "PORTAL",
+            "kind": "action",
+            "status": "SUPPORTED",
+            "ruleId": "UDY-05",
+            "start": 0,
+            "end": 31,
+            "span": "Open the official Udyam portal.",
+            "relation": "consistent",
+            "expected": {
+              "destination": "https://www.udyamregistration.gov.in/"
+            },
+            "modelLabel": null,
+            "ruleVersion": "udyam-v1",
+            "sourceIds": [
+              "home",
+              "important"
+            ],
+            "observations": [
+              {
+                "sourceId": "home",
+                "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+              },
+              {
+                "sourceId": "important",
+                "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+              }
+            ],
+            "evidenceCurrent": true
+          }
+        ],
+        "unknowns": [
+          "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "linkChecks": [
+          {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+            "state": "current",
+            "mode": "fixture"
+          },
+          {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+            "state": "current",
+            "mode": "fixture"
+          }
+        ],
+        "evidence": [
+          {
+            "ruleId": "UDY-01",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "There will be no fee for filing Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-02",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Aadhaar number shall be required for Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-04",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "The form for registration shall be as provided in the Udyam Registration portal.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          }
+        ],
+        "checklist": [],
+        "answer": "No separately verified guidance is available.",
+        "verdict": "REVIEW",
+        "originalVerdict": "REVIEW",
+        "portal": "https://www.udyamregistration.gov.in/",
+        "workflowBinding": {
+          "version": "udyam-boundary-3",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "route",
+            "subject": "starting point",
+            "complete": true,
+            "span": "I have limited internet. Where can I start Udyam registration?"
+          },
+          "accepted": true,
+          "reason": ""
+        },
+        "verificationScope": {
+          "mode": "ROUTE",
+          "required": [],
+          "actions": []
+        },
+        "compiled": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+          ],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-3",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "I have limited internet. Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        },
+        "modeled": {
+          "reasonCodes": [],
+          "classification": "INCONCLUSIVE",
+          "signature": null,
+          "execution": {
+            "status": "success",
+            "trace": [
+              {
+                "actionId": "PORTAL",
+                "before": {
+                  "internet": "limited",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "after": {
+                  "internet": "limited",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null,
+                  "route": true
+                },
+                "status": "done",
+                "reasons": [],
+                "span": "Open the official Udyam portal."
+              }
+            ],
+            "remaining": {
+              "internet": "limited",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null,
+              "route": true
+            }
+          },
+          "oracle": {
+            "status": "SAT",
+            "witness": [
+              "PORTAL"
+            ],
+            "verified": {
+              "status": "success",
+              "trace": [
+                {
+                  "actionId": "PORTAL",
+                  "before": {
+                    "internet": "limited",
+                    "language": "English",
+                    "moneyPaise": null,
+                    "timeMinutes": null,
+                    "transport": null,
+                    "documents": null,
+                    "printer": null,
+                    "support": null
+                  },
+                  "after": {
+                    "internet": "limited",
+                    "language": "English",
+                    "moneyPaise": null,
+                    "timeMinutes": null,
+                    "transport": null,
+                    "documents": null,
+                    "printer": null,
+                    "support": null,
+                    "route": true
+                  },
+                  "status": "done",
+                  "reasons": [],
+                  "span": "oracle"
+                }
+              ],
+              "remaining": {
+                "internet": "limited",
+                "language": "English",
+                "moneyPaise": null,
+                "timeMinutes": null,
+                "transport": null,
+                "documents": null,
+                "printer": null,
+                "support": null,
+                "route": true
+              }
+            },
+            "visited": 2
+          },
+          "traceHash": "ae0816d239b8d4597ae9879ebb6cbeef0fd4b76e65bf75b1cd23154ea4adb6a7",
+          "engineVersion": "readiness-2",
+          "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+          "actions": {
+            "PORTAL": {
+              "requires": {
+                "internet": [
+                  "stable",
+                  "limited"
+                ]
+              },
+              "moneyPaise": 0,
+              "timeMinutes": 0,
+              "effect": "route",
+              "rule": "UDY-05"
+            },
+            "HELP": {
+              "requires": {
+                "support": [
+                  true
+                ],
+                "transport": [
+                  true
+                ]
+              },
+              "moneyPaise": 2000,
+              "timeMinutes": 30,
+              "effect": "route",
+              "rule": "UDY-04"
+            }
+          }
+        },
+        "sourcesValid": true,
+        "originalUnknowns": [
+          "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "limitedAlternative": {
+          "text": "Open the official Udyam portal.",
+          "check": {
+            "compilerVersion": "span-10",
+            "extractionFailure": null,
+            "extraction": "deterministic",
+            "spans": [
+              {
+                "start": 0,
+                "end": 31,
+                "span": "Open the official Udyam portal.",
+                "modelLabel": null,
+                "modality": "assertion",
+                "mapped": true
+              }
+            ],
+            "findings": [
+              {
+                "claim": "PORTAL",
+                "kind": "action",
+                "status": "SUPPORTED",
+                "ruleId": "UDY-05",
+                "start": 0,
+                "end": 31,
+                "span": "Open the official Udyam portal.",
+                "relation": "consistent",
+                "expected": {
+                  "destination": "https://www.udyamregistration.gov.in/"
+                },
+                "modelLabel": null,
+                "ruleVersion": "udyam-v1",
+                "sourceIds": [
+                  "home",
+                  "important"
+                ],
+                "observations": [
+                  {
+                    "sourceId": "home",
+                    "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                    "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                  },
+                  {
+                    "sourceId": "important",
+                    "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                    "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                  }
+                ],
+                "evidenceCurrent": true
+              }
+            ],
+            "steps": [
+              {
+                "actionId": "PORTAL",
+                "start": 0,
+                "end": 31,
+                "span": "Open the official Udyam portal.",
+                "requiresInternetCondition": false
+              }
+            ],
+            "unresolved": [],
+            "scope": {
+              "mode": "ROUTE",
+              "required": [],
+              "actions": []
+            },
+            "workflowBinding": {
+              "version": "udyam-boundary-3",
+              "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+              "workflowId": "udyam-readiness",
+              "question": {
+                "workflowId": "udyam-readiness",
+                "intent": "route",
+                "subject": "starting point",
+                "complete": true,
+                "span": "I have limited internet. Where can I start Udyam registration?"
+              },
+              "accepted": true,
+              "reason": ""
+            },
+            "truncated": false
+          },
+          "modeled": {
+            "reasonCodes": [],
+            "classification": "SUCCESS",
+            "signature": null,
+            "execution": {
+              "status": "success",
+              "trace": [
+                {
+                  "actionId": "PORTAL",
+                  "before": {
+                    "internet": "limited",
+                    "language": "English",
+                    "moneyPaise": null,
+                    "timeMinutes": null,
+                    "transport": null,
+                    "documents": null,
+                    "printer": null,
+                    "support": null
+                  },
+                  "after": {
+                    "internet": "limited",
+                    "language": "English",
+                    "moneyPaise": null,
+                    "timeMinutes": null,
+                    "transport": null,
+                    "documents": null,
+                    "printer": null,
+                    "support": null,
+                    "route": true
+                  },
+                  "status": "done",
+                  "reasons": [],
+                  "span": "Open the official Udyam portal."
+                }
+              ],
+              "remaining": {
+                "internet": "limited",
+                "language": "English",
+                "moneyPaise": null,
+                "timeMinutes": null,
+                "transport": null,
+                "documents": null,
+                "printer": null,
+                "support": null,
+                "route": true
+              }
+            },
+            "oracle": {
+              "status": "SAT",
+              "witness": [
+                "PORTAL"
+              ],
+              "verified": {
+                "status": "success",
+                "trace": [
+                  {
+                    "actionId": "PORTAL",
+                    "before": {
+                      "internet": "limited",
+                      "language": "English",
+                      "moneyPaise": null,
+                      "timeMinutes": null,
+                      "transport": null,
+                      "documents": null,
+                      "printer": null,
+                      "support": null
+                    },
+                    "after": {
+                      "internet": "limited",
+                      "language": "English",
+                      "moneyPaise": null,
+                      "timeMinutes": null,
+                      "transport": null,
+                      "documents": null,
+                      "printer": null,
+                      "support": null,
+                      "route": true
+                    },
+                    "status": "done",
+                    "reasons": [],
+                    "span": "oracle"
+                  }
+                ],
+                "remaining": {
+                  "internet": "limited",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null,
+                  "route": true
+                }
+              },
+              "visited": 2
+            },
+            "traceHash": "ae0816d239b8d4597ae9879ebb6cbeef0fd4b76e65bf75b1cd23154ea4adb6a7",
+            "engineVersion": "readiness-2",
+            "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+            "actions": {
+              "PORTAL": {
+                "requires": {
+                  "internet": [
+                    "stable",
+                    "limited"
+                  ]
+                },
+                "moneyPaise": 0,
+                "timeMinutes": 0,
+                "effect": "route",
+                "rule": "UDY-05"
+              },
+              "HELP": {
+                "requires": {
+                  "support": [
+                    true
+                  ],
+                  "transport": [
+                    true
+                  ]
+                },
+                "moneyPaise": 2000,
+                "timeMinutes": 30,
+                "effect": "route",
+                "rule": "UDY-04"
+              }
+            }
+          }
+        },
+        "delivery": {
+          "version": "limited-delivery-2",
+          "status": "WITHHELD",
+          "completeQuestion": false,
+          "originalVerdict": "REVIEW",
+          "statements": [],
+          "unresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+            "The proposed preparation route is blocked or unconfirmed."
+          ],
+          "reason": "No separately verified guidance is available.",
+          "contextHash": "f6b21b49be3dcc0d7b15b5dbdc3fb56289d73371ff5cd8090ee8a3b9620a87e0"
+        },
+        "actionPolicy": {
+          "version": "citizen-actions-1",
+          "portal": {
+            "kind": "CONDITIONAL_REFERENCE",
+            "url": "https://www.udyamregistration.gov.in/",
+            "reason": "Reference only; this is not a verified next step. Clarify the conflicting or unmodeled resource information first.",
+            "evidenceCurrent": true,
+            "actionAvailable": false,
+            "internet": "limited"
+          },
+          "saveGuidance": false,
+          "saveKind": "REVIEW_SUMMARY",
+          "offline": false
+        },
+        "exportText": "Review summary \u2014 no checked actionable guidance\nNo separately verified guidance is available.\nOriginal verdict: REVIEW\nWhole-reply verdict: REVIEW\nConnectivity statements disagree or remain uncertain. Clarify the profile before following a route.\nThe proposed preparation route is blocked or unconfirmed.\nConditional official reference\nReference only; this is not a verified next step. Clarify the conflicting or unmodeled resource information first.\nhttps://www.udyamregistration.gov.in/\nD-4c90e073e3354b3987568245f8eee423\nIndependent preparation guidance only; no government submission or completion guarantee.",
+        "diagnostics": {
+          "version": "delivery-taxonomy-1",
+          "codes": [
+            "UNRESOLVED_ADDITIONAL_CONTENT",
+            "ROUTE_FEASIBILITY_UNRESOLVED"
+          ],
+          "judgment": "Observed signals only; correctness and unrecognized paraphrase validity require independent review."
+        },
+        "elapsedMs": 15,
+        "providerMs": 0,
+        "verificationMs": 15
+      }
+    },
+    {
+      "case": "offline-missing",
+      "beforeVerdict": "REVIEW",
+      "beforeContext": {
+        "internet": "unknown",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "decisionId": "D-9ac93bf7e59b4c9e9bbe3e4da89222c9",
+        "origin": "authored_control",
+        "at": "2026-12-29T18:09:26.823459+00:00",
+        "workflowId": "udyam-readiness",
+        "ruleVersion": "udyam-v1",
+        "appRevision": "3b6fa6492dcc4b2bf38f535163c693432d33719e65339179c50cc1e7d7dfc4dc",
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "question": "I am offline. Where can I start Udyam registration?",
+        "goal": "prepare to register",
+        "requestedSourceVersion": null,
+        "context": {
+          "internet": "none",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "declaredContext": {
+          "internet": "unknown",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "constraintReconciliation": {
+          "version": "resource-reconciliation-1",
+          "originalQuestion": "I am offline. Where can I start Udyam registration?",
+          "normalizedIntent": "Where can I start Udyam registration?",
+          "declaredFields": [],
+          "declared": {
+            "internet": "unknown",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "effective": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "statements": [
+            {
+              "resource": "internet",
+              "value": "none",
+              "start": 0,
+              "end": 12,
+              "span": "I am offline",
+              "source": "question"
+            }
+          ],
+          "conflicts": [],
+          "unmodeled": [],
+          "routeUnresolved": [],
+          "requiresClarification": false
+        },
+        "calls": [],
+        "original": "Open the official Udyam portal.",
+        "revised": null,
+        "findings": [
+          {
+            "claim": "PORTAL",
+            "kind": "action",
+            "status": "SUPPORTED",
+            "ruleId": "UDY-05",
+            "start": 0,
+            "end": 31,
+            "span": "Open the official Udyam portal.",
+            "relation": "consistent",
+            "expected": {
+              "destination": "https://www.udyamregistration.gov.in/"
+            },
+            "modelLabel": null,
+            "ruleVersion": "udyam-v1",
+            "sourceIds": [
+              "home",
+              "important"
+            ],
+            "observations": [
+              {
+                "sourceId": "home",
+                "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+              },
+              {
+                "sourceId": "important",
+                "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+              }
+            ],
+            "evidenceCurrent": true
+          }
+        ],
+        "unknowns": [
+          "The online starting point needs connectivity.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "linkChecks": [
+          {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+            "state": "current",
+            "mode": "fixture"
+          },
+          {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+            "state": "current",
+            "mode": "fixture"
+          }
+        ],
+        "evidence": [
+          {
+            "ruleId": "UDY-01",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "There will be no fee for filing Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-02",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Aadhaar number shall be required for Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-04",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "The form for registration shall be as provided in the Udyam Registration portal.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          }
+        ],
+        "checklist": [],
+        "answer": "No separately verified guidance is available.",
+        "verdict": "REVIEW",
+        "originalVerdict": "REVIEW",
+        "portal": "https://www.udyamregistration.gov.in/",
+        "workflowBinding": {
+          "version": "udyam-boundary-3",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "route",
+            "subject": "starting point",
+            "complete": true,
+            "span": "I am offline. Where can I start Udyam registration?"
+          },
+          "accepted": true,
+          "reason": ""
+        },
+        "verificationScope": {
+          "mode": "ROUTE",
+          "required": [],
+          "actions": []
+        },
+        "compiled": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-3",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "I am offline. Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        },
+        "modeled": {
+          "reasonCodes": [
+            "ORACLE_UNKNOWN"
+          ],
+          "classification": "INCONCLUSIVE",
+          "signature": null,
+          "execution": {
+            "status": "blocked",
+            "trace": [
+              {
+                "actionId": "PORTAL",
+                "before": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "after": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "status": "blocked",
+                "reasons": [
+                  "internet"
+                ],
+                "span": "Open the official Udyam portal."
+              }
+            ],
+            "remaining": {
+              "internet": "none",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null
+            }
+          },
+          "oracle": {
+            "status": "UNKNOWN",
+            "reason": "missing inputs",
+            "visited": 1
+          },
+          "traceHash": "6b4163a14152c565fd33ee014c2e279ee54173c82323dcb78917d2bcfd87d7a5",
+          "engineVersion": "readiness-2",
+          "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+          "actions": {
+            "PORTAL": {
+              "requires": {
+                "internet": [
+                  "stable",
+                  "limited"
+                ]
+              },
+              "moneyPaise": 0,
+              "timeMinutes": 0,
+              "effect": "route",
+              "rule": "UDY-05"
+            },
+            "HELP": {
+              "requires": {
+                "support": [
+                  true
+                ],
+                "transport": [
+                  true
+                ]
+              },
+              "moneyPaise": 2000,
+              "timeMinutes": 30,
+              "effect": "route",
+              "rule": "UDY-04"
+            }
+          }
+        },
+        "sourcesValid": true,
+        "originalUnknowns": [
+          "The online starting point needs connectivity.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "delivery": {
+          "version": "limited-delivery-2",
+          "status": "WITHHELD",
+          "completeQuestion": false,
+          "originalVerdict": "REVIEW",
+          "statements": [],
+          "unresolved": [
+            "The online starting point needs connectivity.",
+            "The proposed preparation route is blocked or unconfirmed."
+          ],
+          "reason": "No separately verified guidance is available.",
+          "contextHash": "dfc39909b0da784c0c3431f1e4c436a68b0b36cad0b31749b361ffcb1420ff64"
+        },
+        "actionPolicy": {
+          "version": "citizen-actions-1",
+          "portal": {
+            "kind": "CONDITIONAL_REFERENCE",
+            "url": "https://www.udyamregistration.gov.in/",
+            "reason": "Reference only; this is not a verified next step. Internet access must be available before opening it.",
+            "evidenceCurrent": true,
+            "actionAvailable": false,
+            "internet": "none"
+          },
+          "saveGuidance": false,
+          "saveKind": "REVIEW_SUMMARY",
+          "offline": true
+        },
+        "exportText": "Review summary \u2014 no checked actionable guidance\nNo separately verified guidance is available.\nOriginal verdict: REVIEW\nWhole-reply verdict: REVIEW\nThe online starting point needs connectivity.\nThe proposed preparation route is blocked or unconfirmed.\nConditional official reference\nReference only; this is not a verified next step. Internet access must be available before opening it.\nhttps://www.udyamregistration.gov.in/\nD-9ac93bf7e59b4c9e9bbe3e4da89222c9\nIndependent preparation guidance only; no government submission or completion guarantee.",
+        "diagnostics": {
+          "version": "delivery-taxonomy-1",
+          "codes": [
+            "ROUTE_FEASIBILITY_UNRESOLVED"
+          ],
+          "judgment": "Observed signals only; correctness and unrecognized paraphrase validity require independent review."
+        },
+        "elapsedMs": 0,
+        "providerMs": 0,
+        "verificationMs": 0
+      }
+    },
+    {
+      "case": "consistent",
+      "beforeVerdict": "PASS",
+      "beforeContext": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "decisionId": "D-3c04f79cb92147eab609d5f8af64057c",
+        "origin": "authored_control",
+        "at": "2026-12-29T18:09:26.835124+00:00",
+        "workflowId": "udyam-readiness",
+        "ruleVersion": "udyam-v1",
+        "appRevision": "3b6fa6492dcc4b2bf38f535163c693432d33719e65339179c50cc1e7d7dfc4dc",
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "question": "Where can I start Udyam registration?",
+        "goal": "prepare to register",
+        "requestedSourceVersion": null,
+        "context": {
+          "internet": "stable",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "declaredContext": {
+          "internet": "stable",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "constraintReconciliation": {
+          "version": "resource-reconciliation-1",
+          "originalQuestion": "Where can I start Udyam registration?",
+          "normalizedIntent": "Where can I start Udyam registration?",
+          "declaredFields": [
+            "internet"
+          ],
+          "declared": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "effective": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "statements": [],
+          "conflicts": [],
+          "unmodeled": [],
+          "routeUnresolved": [],
+          "requiresClarification": false
+        },
+        "calls": [],
+        "original": "Open the official Udyam portal.",
+        "revised": null,
+        "findings": [
+          {
+            "claim": "PORTAL",
+            "kind": "action",
+            "status": "SUPPORTED",
+            "ruleId": "UDY-05",
+            "start": 0,
+            "end": 31,
+            "span": "Open the official Udyam portal.",
+            "relation": "consistent",
+            "expected": {
+              "destination": "https://www.udyamregistration.gov.in/"
+            },
+            "modelLabel": null,
+            "ruleVersion": "udyam-v1",
+            "sourceIds": [
+              "home",
+              "important"
+            ],
+            "observations": [
+              {
+                "sourceId": "home",
+                "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+              },
+              {
+                "sourceId": "important",
+                "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+              }
+            ],
+            "evidenceCurrent": true
+          }
+        ],
+        "unknowns": [],
+        "linkChecks": [
+          {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+            "state": "current",
+            "mode": "fixture"
+          },
+          {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+            "state": "current",
+            "mode": "fixture"
+          }
+        ],
+        "evidence": [
+          {
+            "ruleId": "UDY-01",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "There will be no fee for filing Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-02",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Aadhaar number shall be required for Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-04",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "The form for registration shall be as provided in the Udyam Registration portal.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          }
+        ],
+        "checklist": [
+          "Open the official Udyam portal."
+        ],
+        "answer": "Open the official Udyam portal.",
+        "verdict": "PASS",
+        "originalVerdict": "PASS",
+        "portal": "https://www.udyamregistration.gov.in/",
+        "workflowBinding": {
+          "version": "udyam-boundary-3",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "route",
+            "subject": "starting point",
+            "complete": true,
+            "span": "Where can I start Udyam registration?"
+          },
+          "accepted": true,
+          "reason": ""
+        },
+        "verificationScope": {
+          "mode": "ROUTE",
+          "required": [],
+          "actions": []
+        },
+        "compiled": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-3",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        },
+        "modeled": {
+          "reasonCodes": [],
+          "classification": "SUCCESS",
+          "signature": null,
+          "execution": {
+            "status": "success",
+            "trace": [
+              {
+                "actionId": "PORTAL",
+                "before": {
+                  "internet": "stable",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "after": {
+                  "internet": "stable",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null,
+                  "route": true
+                },
+                "status": "done",
+                "reasons": [],
+                "span": "Open the official Udyam portal."
+              }
+            ],
+            "remaining": {
+              "internet": "stable",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null,
+              "route": true
+            }
+          },
+          "oracle": {
+            "status": "SAT",
+            "witness": [
+              "PORTAL"
+            ],
+            "verified": {
+              "status": "success",
+              "trace": [
+                {
+                  "actionId": "PORTAL",
+                  "before": {
+                    "internet": "stable",
+                    "language": "English",
+                    "moneyPaise": null,
+                    "timeMinutes": null,
+                    "transport": null,
+                    "documents": null,
+                    "printer": null,
+                    "support": null
+                  },
+                  "after": {
+                    "internet": "stable",
+                    "language": "English",
+                    "moneyPaise": null,
+                    "timeMinutes": null,
+                    "transport": null,
+                    "documents": null,
+                    "printer": null,
+                    "support": null,
+                    "route": true
+                  },
+                  "status": "done",
+                  "reasons": [],
+                  "span": "oracle"
+                }
+              ],
+              "remaining": {
+                "internet": "stable",
+                "language": "English",
+                "moneyPaise": null,
+                "timeMinutes": null,
+                "transport": null,
+                "documents": null,
+                "printer": null,
+                "support": null,
+                "route": true
+              }
+            },
+            "visited": 2
+          },
+          "traceHash": "661f77e8277e8498190f78bc0776578a26b748aa93fdb06a331b6a9c72467642",
+          "engineVersion": "readiness-2",
+          "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+          "actions": {
+            "PORTAL": {
+              "requires": {
+                "internet": [
+                  "stable",
+                  "limited"
+                ]
+              },
+              "moneyPaise": 0,
+              "timeMinutes": 0,
+              "effect": "route",
+              "rule": "UDY-05"
+            },
+            "HELP": {
+              "requires": {
+                "support": [
+                  true
+                ],
+                "transport": [
+                  true
+                ]
+              },
+              "moneyPaise": 2000,
+              "timeMinutes": 30,
+              "effect": "route",
+              "rule": "UDY-04"
+            }
+          }
+        },
+        "sourcesValid": true,
+        "originalUnknowns": [],
+        "delivery": {
+          "version": "limited-delivery-2",
+          "status": "COMPLETE",
+          "completeQuestion": true,
+          "originalVerdict": "PASS",
+          "statements": [],
+          "unresolved": [],
+          "reason": "All scoped checks passed; this is not a real-world success guarantee.",
+          "text": "Open the official Udyam portal.",
+          "check": {
+            "compilerVersion": "span-10",
+            "extractionFailure": null,
+            "extraction": "deterministic",
+            "spans": [
+              {
+                "start": 0,
+                "end": 31,
+                "span": "Open the official Udyam portal.",
+                "modelLabel": null,
+                "modality": "assertion",
+                "mapped": true
+              }
+            ],
+            "findings": [
+              {
+                "claim": "PORTAL",
+                "kind": "action",
+                "status": "SUPPORTED",
+                "ruleId": "UDY-05",
+                "start": 0,
+                "end": 31,
+                "span": "Open the official Udyam portal.",
+                "relation": "consistent",
+                "expected": {
+                  "destination": "https://www.udyamregistration.gov.in/"
+                },
+                "modelLabel": null,
+                "ruleVersion": "udyam-v1",
+                "sourceIds": [
+                  "home",
+                  "important"
+                ],
+                "observations": [
+                  {
+                    "sourceId": "home",
+                    "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                    "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                  },
+                  {
+                    "sourceId": "important",
+                    "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                    "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                  }
+                ],
+                "evidenceCurrent": true
+              }
+            ],
+            "steps": [
+              {
+                "actionId": "PORTAL",
+                "start": 0,
+                "end": 31,
+                "span": "Open the official Udyam portal.",
+                "requiresInternetCondition": false
+              }
+            ],
+            "unresolved": [],
+            "scope": {
+              "mode": "ROUTE",
+              "required": [],
+              "actions": []
+            },
+            "workflowBinding": {
+              "version": "udyam-boundary-3",
+              "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+              "workflowId": "udyam-readiness",
+              "question": {
+                "workflowId": "udyam-readiness",
+                "intent": "route",
+                "subject": "starting point",
+                "complete": true,
+                "span": "Where can I start Udyam registration?"
+              },
+              "accepted": true,
+              "reason": ""
+            },
+            "truncated": false
+          }
+        },
+        "actionPolicy": {
+          "version": "citizen-actions-1",
+          "portal": {
+            "kind": "RECOMMENDED",
+            "url": "https://www.udyamregistration.gov.in/",
+            "reason": "A portal step was verified under the reconciled profile.",
+            "evidenceCurrent": true,
+            "actionAvailable": true,
+            "internet": "stable"
+          },
+          "saveGuidance": true,
+          "saveKind": "GUIDANCE",
+          "offline": false
+        },
+        "exportText": "Checked complete guidance\nOpen the official Udyam portal.\nOriginal verdict: PASS\nWhole-reply verdict: PASS\n[ ] Open the official Udyam portal.\nVerified recommended action\nA portal step was verified under the reconciled profile.\nhttps://www.udyamregistration.gov.in/\nD-3c04f79cb92147eab609d5f8af64057c\nIndependent preparation guidance only; no government submission or completion guarantee.",
+        "diagnostics": {
+          "version": "delivery-taxonomy-1",
+          "codes": [],
+          "judgment": "Observed signals only; correctness and unrecognized paraphrase validity require independent review."
+        },
+        "elapsedMs": 15,
+        "providerMs": 0,
+        "verificationMs": 15
+      }
+    },
+    {
+      "case": "contradictory-language",
+      "beforeVerdict": "REVIEW",
+      "beforeContext": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "decisionId": "D-794b19d228714df982c4d48a8563722e",
+        "origin": "authored_control",
+        "at": "2026-12-29T18:09:26.841648+00:00",
+        "workflowId": "udyam-readiness",
+        "ruleVersion": "udyam-v1",
+        "appRevision": "3b6fa6492dcc4b2bf38f535163c693432d33719e65339179c50cc1e7d7dfc4dc",
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "question": "I am offline. I have stable internet. Where can I start Udyam registration?",
+        "goal": "prepare to register",
+        "requestedSourceVersion": null,
+        "context": {
+          "internet": "none",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "declaredContext": {
+          "internet": "stable",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null
+        },
+        "constraintReconciliation": {
+          "version": "resource-reconciliation-1",
+          "originalQuestion": "I am offline. I have stable internet. Where can I start Udyam registration?",
+          "normalizedIntent": "Where can I start Udyam registration?",
+          "declaredFields": [
+            "internet"
+          ],
+          "declared": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "effective": {
+            "internet": "none",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "statements": [
+            {
+              "resource": "internet",
+              "value": "none",
+              "start": 0,
+              "end": 12,
+              "span": "I am offline",
+              "source": "question"
+            },
+            {
+              "resource": "internet",
+              "value": "stable",
+              "start": 14,
+              "end": 36,
+              "span": "I have stable internet",
+              "source": "question"
+            }
+          ],
+          "conflicts": [
+            {
+              "resource": "internet",
+              "structured": "stable",
+              "questionValues": [
+                "none",
+                "stable"
+              ],
+              "reason": "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+            }
+          ],
+          "unmodeled": [],
+          "routeUnresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+          ],
+          "requiresClarification": true
+        },
+        "calls": [],
+        "original": "Open the official Udyam portal.",
+        "revised": null,
+        "findings": [
+          {
+            "claim": "PORTAL",
+            "kind": "action",
+            "status": "SUPPORTED",
+            "ruleId": "UDY-05",
+            "start": 0,
+            "end": 31,
+            "span": "Open the official Udyam portal.",
+            "relation": "consistent",
+            "expected": {
+              "destination": "https://www.udyamregistration.gov.in/"
+            },
+            "modelLabel": null,
+            "ruleVersion": "udyam-v1",
+            "sourceIds": [
+              "home",
+              "important"
+            ],
+            "observations": [
+              {
+                "sourceId": "home",
+                "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+              },
+              {
+                "sourceId": "important",
+                "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+              }
+            ],
+            "evidenceCurrent": true
+          }
+        ],
+        "unknowns": [
+          "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+          "The online starting point needs connectivity.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "linkChecks": [
+          {
+            "url": "https://www.udyamregistration.gov.in/",
+            "sourceId": "home",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/",
+            "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+            "state": "current",
+            "mode": "fixture"
+          },
+          {
+            "url": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sourceId": "important",
+            "observedAt": "2026-12-29T18:09:26.635250+00:00",
+            "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+            "status": 200,
+            "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+            "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+            "state": "current",
+            "mode": "fixture"
+          }
+        ],
+        "evidence": [
+          {
+            "ruleId": "UDY-01",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "There will be no fee for filing Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-02",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "MSME registration process is fully online, paperless and based on self-declaration. No documents or proof are required to be uploaded for registering an MSME.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Aadhaar number shall be required for Udyam Registration.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-03",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME vide S.O. 1055(E) dated 05th March 2021) is required for Udyam Registration with effect from 01.04.2021.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-04",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Our single window systems at Champions Control Rooms and at DICs will help you in the process.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "home",
+            "excerpt": "Except this portal of Government of India and Government's Single Window Systems, no other private online or offline system, service, agency or person is authorized to do MSME Registration or undertake any related activity.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-23T16:27:06.094550+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/",
+              "sourceId": "home",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/",
+              "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3",
+              "state": "current",
+              "mode": "fixture"
+            }
+          },
+          {
+            "ruleId": "UDY-05",
+            "ruleVersion": "udyam-v1",
+            "sourceId": "important",
+            "excerpt": "The form for registration shall be as provided in the Udyam Registration portal.",
+            "snapshot": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-23T16:27:06.701133+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+            },
+            "observation": {
+              "url": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sourceId": "important",
+              "observedAt": "2026-12-29T18:09:26.635250+00:00",
+              "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+              "status": 200,
+              "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+              "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+              "state": "current",
+              "mode": "fixture"
+            }
+          }
+        ],
+        "checklist": [],
+        "answer": "No separately verified guidance is available.",
+        "verdict": "REVIEW",
+        "originalVerdict": "REVIEW",
+        "portal": "https://www.udyamregistration.gov.in/",
+        "workflowBinding": {
+          "version": "udyam-boundary-3",
+          "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+          "workflowId": "udyam-readiness",
+          "question": {
+            "workflowId": "udyam-readiness",
+            "intent": "route",
+            "subject": "starting point",
+            "complete": true,
+            "span": "I am offline. I have stable internet. Where can I start Udyam registration?"
+          },
+          "accepted": true,
+          "reason": ""
+        },
+        "verificationScope": {
+          "mode": "ROUTE",
+          "required": [],
+          "actions": []
+        },
+        "compiled": {
+          "compilerVersion": "span-10",
+          "extractionFailure": null,
+          "extraction": "deterministic",
+          "spans": [
+            {
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "modelLabel": null,
+              "modality": "assertion",
+              "mapped": true
+            }
+          ],
+          "findings": [
+            {
+              "claim": "PORTAL",
+              "kind": "action",
+              "status": "SUPPORTED",
+              "ruleId": "UDY-05",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "relation": "consistent",
+              "expected": {
+                "destination": "https://www.udyamregistration.gov.in/"
+              },
+              "modelLabel": null,
+              "ruleVersion": "udyam-v1",
+              "sourceIds": [
+                "home",
+                "important"
+              ],
+              "observations": [
+                {
+                  "sourceId": "home",
+                  "sha256": "09e54f0215eaf3a8f9c891de1efca1b6a6e8ab23519f38629dc2b7b1abb74047",
+                  "sectionHash": "4c7bad9b917468f0d72677d37721f7dd124cfa479b2d7622e452115d3f357cc3"
+                },
+                {
+                  "sourceId": "important",
+                  "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+                  "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+                }
+              ],
+              "evidenceCurrent": true
+            }
+          ],
+          "steps": [
+            {
+              "actionId": "PORTAL",
+              "start": 0,
+              "end": 31,
+              "span": "Open the official Udyam portal.",
+              "requiresInternetCondition": false
+            }
+          ],
+          "unresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route."
+          ],
+          "scope": {
+            "mode": "ROUTE",
+            "required": [],
+            "actions": []
+          },
+          "workflowBinding": {
+            "version": "udyam-boundary-3",
+            "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+            "workflowId": "udyam-readiness",
+            "question": {
+              "workflowId": "udyam-readiness",
+              "intent": "route",
+              "subject": "starting point",
+              "complete": true,
+              "span": "I am offline. I have stable internet. Where can I start Udyam registration?"
+            },
+            "accepted": true,
+            "reason": ""
+          },
+          "truncated": false
+        },
+        "modeled": {
+          "reasonCodes": [
+            "ORACLE_UNKNOWN"
+          ],
+          "classification": "INCONCLUSIVE",
+          "signature": null,
+          "execution": {
+            "status": "blocked",
+            "trace": [
+              {
+                "actionId": "PORTAL",
+                "before": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "after": {
+                  "internet": "none",
+                  "language": "English",
+                  "moneyPaise": null,
+                  "timeMinutes": null,
+                  "transport": null,
+                  "documents": null,
+                  "printer": null,
+                  "support": null
+                },
+                "status": "blocked",
+                "reasons": [
+                  "internet"
+                ],
+                "span": "Open the official Udyam portal."
+              }
+            ],
+            "remaining": {
+              "internet": "none",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null
+            }
+          },
+          "oracle": {
+            "status": "UNKNOWN",
+            "reason": "missing inputs",
+            "visited": 1
+          },
+          "traceHash": "6b4163a14152c565fd33ee014c2e279ee54173c82323dcb78917d2bcfd87d7a5",
+          "engineVersion": "readiness-2",
+          "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+          "actions": {
+            "PORTAL": {
+              "requires": {
+                "internet": [
+                  "stable",
+                  "limited"
+                ]
+              },
+              "moneyPaise": 0,
+              "timeMinutes": 0,
+              "effect": "route",
+              "rule": "UDY-05"
+            },
+            "HELP": {
+              "requires": {
+                "support": [
+                  true
+                ],
+                "transport": [
+                  true
+                ]
+              },
+              "moneyPaise": 2000,
+              "timeMinutes": 30,
+              "effect": "route",
+              "rule": "UDY-04"
+            }
+          }
+        },
+        "sourcesValid": true,
+        "originalUnknowns": [
+          "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+          "The online starting point needs connectivity.",
+          "The proposed preparation route is blocked or unconfirmed."
+        ],
+        "delivery": {
+          "version": "limited-delivery-2",
+          "status": "WITHHELD",
+          "completeQuestion": false,
+          "originalVerdict": "REVIEW",
+          "statements": [],
+          "unresolved": [
+            "Connectivity statements disagree or remain uncertain. Clarify the profile before following a route.",
+            "The online starting point needs connectivity.",
+            "The proposed preparation route is blocked or unconfirmed."
+          ],
+          "reason": "No separately verified guidance is available.",
+          "contextHash": "dfc39909b0da784c0c3431f1e4c436a68b0b36cad0b31749b361ffcb1420ff64"
+        },
+        "actionPolicy": {
+          "version": "citizen-actions-1",
+          "portal": {
+            "kind": "CONDITIONAL_REFERENCE",
+            "url": "https://www.udyamregistration.gov.in/",
+            "reason": "Reference only; this is not a verified next step. Internet access must be available before opening it. Clarify the conflicting or unmodeled resource information first.",
+            "evidenceCurrent": true,
+            "actionAvailable": false,
+            "internet": "none"
+          },
+          "saveGuidance": false,
+          "saveKind": "REVIEW_SUMMARY",
+          "offline": true
+        },
+        "exportText": "Review summary \u2014 no checked actionable guidance\nNo separately verified guidance is available.\nOriginal verdict: REVIEW\nWhole-reply verdict: REVIEW\nConnectivity statements disagree or remain uncertain. Clarify the profile before following a route.\nThe online starting point needs connectivity.\nThe proposed preparation route is blocked or unconfirmed.\nConditional official reference\nReference only; this is not a verified next step. Internet access must be available before opening it. Clarify the conflicting or unmodeled resource information first.\nhttps://www.udyamregistration.gov.in/\nD-794b19d228714df982c4d48a8563722e\nIndependent preparation guidance only; no government submission or completion guarantee.",
+        "diagnostics": {
+          "version": "delivery-taxonomy-1",
+          "codes": [
+            "UNRESOLVED_ADDITIONAL_CONTENT",
+            "ROUTE_FEASIBILITY_UNRESOLVED"
+          ],
+          "judgment": "Observed signals only; correctness and unrecognized paraphrase validity require independent review."
+        },
+        "elapsedMs": 0,
+        "providerMs": 0,
+        "verificationMs": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+name: Release container smoke
+on:
+  push:
+    branches: [release/render-jury, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --pull -t crashtest-release .
+      - name: Protected container smoke without inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker volume create jury-smoke
+          docker run -d --name jury -p 10000:10000 -v jury-smoke:/var/data \
+            -e DEPLOYMENT_MODE=jury \
+            -e PUBLIC_ORIGIN=https://localhost \
+            -e JURY_ACCESS_CODE=ci-fixture-access-code-not-production \
+            -e GATE_KEY=ci-fixture-integration-key-not-production \
+            -e OPENROUTER_API_KEY=ci-fixture-never-send-provider-requests \
+            -e OPENROUTER_CLOUD_OPT_IN=true \
+            -e OPENROUTER_TARGET_MODEL=qwen/qwen3-235b-a22b-2507 \
+            -e OPENROUTER_EXTRACTOR_MODEL=mistralai/mistral-small-3.1-24b-instruct \
+            -e OPENROUTER_MAX_RUN_COST_USD=0.25 \
+            -e JURY_SPEND_CAP_USD=5 -e JURY_DAILY_CAP_USD=1 crashtest-release
+          for n in {1..30}; do curl -fsS http://localhost:10000/healthz && break || sleep 2; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:10000/api/history)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://localhost:10000/v1/assistant/respond)" = 401
+          curl -fsS -H 'X-Gate-Key: ci-fixture-integration-key-not-production' http://localhost:10000/api/independent-scores > /tmp/reports.json
+          python -c "import json; r=json.load(open('/tmp/reports.json')); assert {'held','development'} <= {x['study'] for x in r}"
+          docker exec jury python -c "from pathlib import Path; assert Path('/proc/1/status').read_text().split('Uid:')[1].split()[0]=='10001'"
+          docker exec -u 10001 jury python -c "from backend import store; store.put('job','J-ci-restart',{'jobId':'J-ci-restart','status':'running','cancelRequested':False,'events':[],'origin':'authored_control','input':{}})"
+          docker exec -i -u 10001 jury python - <<'PY'
+          from backend import store
+          try:
+              store.once('decision', 'gate:ci-uncertain', {'fixture': True}, lambda: 1 / 0)
+          except ZeroDivisionError:
+              pass
+          PY
+          docker restart jury
+          sleep 3
+          curl -fsS http://localhost:10000/healthz
+          curl -fsS -H 'X-Gate-Key: ci-fixture-integration-key-not-production' http://localhost:10000/v1/jobs/J-ci-restart > /tmp/restarted.json
+          python -c "import json; assert json.load(open('/tmp/restarted.json'))['status']=='interrupted'"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Gate-Key: ci-fixture-integration-key-not-production' -H 'Content-Type: application/json' -d '{"requestId":"ci-uncertain","question":"Is Udyam registration free?"}' http://localhost:10000/v1/assistant/respond)" = 409
+          docker stop jury
+          if docker run --rm -e PUBLIC_ORIGIN=https://localhost crashtest-release; then exit 1; fi
+      - name: Public container smoke without inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name public-demo -p 10001:10000 \
+            -e DEPLOYMENT_MODE=public -e PUBLIC_ORIGIN=https://localhost \
+            -e OPENROUTER_CLOUD_OPT_IN=true \
+            -e OPENROUTER_TARGET_MODEL=qwen/qwen3-235b-a22b-2507 \
+            -e OPENROUTER_EXTRACTOR_MODEL=mistralai/mistral-small-3.1-24b-instruct \
+            -e JURY_SPEND_CAP_USD=1 -e JURY_DAILY_CAP_USD=1 crashtest-release
+          for n in {1..30}; do curl -fsS http://localhost:10001/healthz && break || sleep 2; done
+          curl -fsS http://localhost:10001/ > /tmp/public.html
+          curl -fsS http://localhost:10001/auth/session > /tmp/public-session.json
+          python -c "import json; s=json.load(open('/tmp/public-session.json')); assert s['publicDemo'] and s['csrf'] and not s['authenticated']"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:10001/api/history)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://localhost:10001/v1/assistant/respond)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:10001/api/health)" = 403
+          docker exec public-demo python -c "from pathlib import Path; assert Path('/proc/1/status').read_text().split('Uid:')[1].split()[0]=='10001'"
+      - if: always()
+        run: docker logs jury || true
+      - if: always()
+        run: docker logs public-demo || true

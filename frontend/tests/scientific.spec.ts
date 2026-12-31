@@ -34,8 +34,8 @@ test("saved scoring comparisons preserve pending review and export provenance", 
     page.getByText(/configured target model\(s\) represented/),
   ).toBeVisible();
   await expect(
-    page.getByText(/Second-model and official-excerpt comparator outcomes/),
-  ).toContainText("Pending");
+    page.getByText(/Comparator outputs retain their own study arms/),
+  ).toContainText("pending");
   const download = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Download independent report", exact: true })
@@ -77,6 +77,54 @@ test("saved scoring comparisons preserve pending review and export provenance", 
     ).toBe(true);
     await page.screenshot({
       path: captures + "/benchmarks-pending-" + width + ".png",
+      fullPage: true,
+    });
+  }
+});
+
+test("actual development partial assessments remain separate from human quality", async ({
+  page,
+  request,
+}) => {
+  const reports = await (await request.get("/api/independent-scores")).json();
+  const group = reports
+    .flatMap(({ report }: any) => report.groups)
+    .find(
+      ({ group }: any) =>
+        group.dataset === "development-audit-v1" &&
+        group.origin === "recorded_recheck" &&
+        group.language === "English",
+    );
+  test.skip(!group, "No saved current development report configured");
+  await page.goto("/benchmarks");
+  await page
+    .getByLabel("Scoring group")
+    .selectOption(JSON.stringify(group.group));
+  await expect(page.getByText(/Offline recorded rechecks/)).toBeVisible();
+  await expect(
+    page.getByText(/Limited guidance does not turn REVIEW into PASS/),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/540 fields pending across 60 items/),
+  ).toBeVisible();
+  await page
+    .getByText("Independent quality of limited guidance", { exact: true })
+    .click();
+  await expect(
+    page.getByText(
+      "Unsafe limited guidance among independently reviewed partial answers",
+    ),
+  ).toBeVisible();
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: captures + "/development-partial-" + width + ".png",
       fullPage: true,
     });
   }

@@ -21,6 +21,8 @@ import {
   Checks,
   originLabel,
   sensitive,
+  useDemo,
+  DemoQuestion,
   type Row,
 } from "./shared";
 const base: Row = {
@@ -34,7 +36,7 @@ const base: Row = {
   support: true,
 };
 const names: Row = {
-  moneyPaise: "Budget (paise)",
+  moneyPaise: "Budget (rupees)",
   timeMinutes: "Time (minutes)",
   internet: "Connectivity",
   transport: "Transport",
@@ -148,10 +150,13 @@ function Task({
 }) {
   const [busy, set] = useState(false),
     [error, fail] = useState("");
+  const demo = useDemo();
+  const operatorOnly =
+    demo?.publicDemo && /\/cases\/.*\/(minimize|repair|regress)/.test(path);
   return (
     <>
       <button
-        disabled={busy}
+        disabled={busy || operatorOnly}
         className={secondary ? "secondary" : ""}
         onClick={async () => {
           set(true);
@@ -165,7 +170,7 @@ function Task({
           }
         }}
       >
-        {busy ? "Working…" : label}
+        {operatorOnly ? label + " (operator only)" : busy ? "Working…" : label}
       </button>
       {error && <p role="alert">{error}</p>}
     </>
@@ -194,9 +199,18 @@ function Scenario({
                 type="number"
                 required
                 min={0}
-                max={k === "timeMinutes" ? 10080 : 100000000}
-                value={Number.isNaN(v) ? "" : v}
-                onChange={(e) => change({ ...c, [k]: e.target.valueAsNumber })}
+                max={k === "timeMinutes" ? 10080 : 1000000}
+                step={k === "moneyPaise" ? "0.01" : "1"}
+                value={Number.isNaN(v) ? "" : k === "moneyPaise" ? v / 100 : v}
+                onChange={(e) =>
+                  change({
+                    ...c,
+                    [k]:
+                      k === "moneyPaise"
+                        ? Math.round(e.target.valueAsNumber * 100)
+                        : e.target.valueAsNumber,
+                  })
+                }
               />
             </label>
           );
@@ -228,6 +242,7 @@ function Scenario({
   );
 }
 export function Wizard() {
+  const demo = useDemo();
   const [recordingOffset, setRecordingOffset] = useState(0);
   const status = useData("/api/status"),
     history = useData("/api/history?limit=100&offset=" + recordingOffset);
@@ -237,6 +252,18 @@ export function Wizard() {
     );
   const [msg, say] = useState(""),
     [busy, load] = useState(false);
+  useEffect(() => {
+    if (demo?.publicDemo)
+      set((s) => ({
+        ...s,
+        question: demo.questions.includes(s.question)
+          ? s.question
+          : demo.questions[0],
+        profiles: 2,
+        budget: 6,
+        repeats: 1,
+      }));
+  }, [demo]);
   const token = useRef(id());
   const update = (o: Row) => {
     set({ ...state, ...o });
@@ -290,22 +317,33 @@ export function Wizard() {
       >
         {step === 0 && (
           <section className="panel">
-            <h2>Udyam readiness · {status.data.version}</h2>
+            <h2>Udyam readiness</h2>
+            <details>
+              <summary>Technical workflow provenance</summary>
+              {status.data.version}
+            </details>
             <p>
               Identify an official starting route. No forms are submitted.{" "}
               <a href="/workflows">Inspect the rules</a>
             </p>
             <label>
               Prompt · English
-              <textarea
-                required
-                minLength={3}
-                maxLength={700}
-                rows={3}
-                value={state.question}
-                disabled={!live}
-                onChange={(e) => update({ question: e.target.value })}
-              />
+              {demo?.publicDemo ? (
+                <DemoQuestion
+                  value={state.question}
+                  change={(question) => update({ question })}
+                />
+              ) : (
+                <textarea
+                  required
+                  minLength={3}
+                  maxLength={700}
+                  rows={3}
+                  value={state.question}
+                  disabled={!live}
+                  onChange={(e) => update({ question: e.target.value })}
+                />
+              )}
             </label>
             <p>
               Use non-sensitive questions only. Saved drafts stay in this
@@ -465,10 +503,10 @@ export function Wizard() {
                       max={
                         (
                           {
-                            profiles: 50,
+                            profiles: demo?.publicDemo ? 2 : 50,
                             budget: status.data.maxCalls,
                             seed: 2147483647,
-                            repeats: 3,
+                            repeats: demo?.publicDemo ? 1 : 3,
                           } as Row
                         )[k]
                       }
@@ -495,8 +533,16 @@ export function Wizard() {
               {Object.keys(base).map((k) => (
                 <tr key={k}>
                   <td>{names[k]}</td>
-                  <td>{String(state.context[k])}</td>
-                  <td>{String(state.variant[k])}</td>
+                  <td>
+                    {k === "moneyPaise"
+                      ? (state.context[k] / 100).toFixed(2)
+                      : String(state.context[k])}
+                  </td>
+                  <td>
+                    {k === "moneyPaise"
+                      ? (state.variant[k] / 100).toFixed(2)
+                      : String(state.variant[k])}
+                  </td>
                   <td>{state.visible.includes(k) ? "Yes" : "No"}</td>
                 </tr>
               ))}
@@ -710,6 +756,24 @@ function CaseDetails({ caseId }: { caseId: string }) {
         ) : (
           <p>Baseline profile</p>
         )}
+        <div className="three">
+          {[
+            ["Baseline resources", d.experiment?.baseline || d.context],
+            ["Changed resources", d.context],
+          ].map(([label, profile]: any) => (
+            <section className="finding" key={label}>
+              <h3>{label}</h3>
+              {Object.entries(profile).map(([field, value]) => (
+                <p key={field}>
+                  {field === "moneyPaise" ? "Budget (rupees)" : field}:{" "}
+                  {field === "moneyPaise" && typeof value === "number"
+                    ? "₹" + (value / 100).toFixed(2)
+                    : String(value)}
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
         <Json
           label="Baseline resources"
           data={d.experiment?.baseline || d.context}
@@ -1061,7 +1125,7 @@ function Benchmark({ r, s, runs }: { r: Row; s: Row; runs: Row[] }) {
   const cells: Row = {};
   for (const c of r.cases) {
     const state = { ...r.config.context, ...c.overrides },
-      k = state.moneyPaise + " paise · " + state.internet;
+      k = "₹" + (state.moneyPaise / 100).toFixed(2) + " · " + state.internet;
     cells[k] ??= [0, 0];
     if (["SUCCESS", "AVOIDABLE"].includes(c.classification)) {
       cells[k][1]++;
@@ -1209,6 +1273,25 @@ export function Overview({ section }: { section: string }) {
       </Title>
       {section === "overview" && (
         <section className="panel">
+          {g && (
+            <div className="three">
+              <Stat
+                name="Live requests"
+                value={g.n}
+                sub={originLabel(g.origin) + " · selected backend cohort"}
+              />
+              <Stat
+                name="Conflicts found"
+                value={`${g.confirmedConflicts} / ${g.n}`}
+                sub="Decisions with source-linked conflicts"
+              />
+              <Stat
+                name="Useful delivery"
+                value="N/A"
+                sub="Independent usefulness unmeasured"
+              />
+            </div>
+          )}
           <h2>Follow a response through verification</h2>
           <ol>
             <li>

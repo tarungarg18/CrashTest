@@ -1,0 +1,7 @@
+# Essential Render release milestones
+
+1. Baseline 61625ab; preserve historical evidence and immutable studies. Read all five release PDF pages and the complete prompt; reproduce exact Jam record, then fix intent/fee detection with negative controls. Baseline: 248 backend tests passed.
+2. Protect one explicitly shared jury workspace: server-side sessions, separate integration secret, secure cookies, CSRF, default-deny route coverage, per-IP/session/global limits, durable transactional spending reservations and safe restart behavior. No anonymous inference or private local DB in image.
+3. Retain the current design; remove ordinary branding versions, show result/conflict/source/limited delivery, paired resources and truthful benchmark defaults. Keep all native interactions and provenance.
+4. Build locked frontend/Python Docker runtime and Render Blueprint, non-root application process, mounted SQLite, cheap health, explicit OpenRouter routes with no fallback. Public catalog GET only; no paid smoke without explicit approval. Docker is unavailable on this Windows host; provide CI smoke and report this verification gap honestly.
+5. Run full backend, fixture/browser/local/replay, security and clean-install checks. Preserve every outcome. Update deployment runbook and continuity docs; push release/render-jury without merging main. User creates the Render service and supplies runtime secrets later.

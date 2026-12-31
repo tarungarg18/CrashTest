@@ -1,0 +1,134 @@
+{
+  "study": "model-quality-dev-v1",
+  "split": "development",
+  "cases": [
+    {
+      "id": "compare-fee",
+      "family": "business-filing-fee-preparation",
+      "question": "Is Udyam registration free?",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 0,
+        "documents": false,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-upload",
+      "family": "paperless-evidence-preparation",
+      "question": "Must I upload supporting documents for Udyam registration?",
+      "context": {
+        "internet": "limited",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 30,
+        "documents": true,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-portal",
+      "family": "online-start-preparation",
+      "question": "Where can I start Udyam registration?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 30,
+        "documents": true,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-help",
+      "family": "offline-assistance-preparation",
+      "question": "Where can I get official help for Udyam registration?",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 3000,
+        "timeMinutes": 60,
+        "documents": true,
+        "transport": true,
+        "printer": false,
+        "support": true
+      }
+    }
+  ],
+  "casesHash": "0da2259c8f1f659e766d9831adf504c5151f45ec8ccb6f583eed8f699a64e0c5",
+  "targetModels": [
+    "qwen/qwen3-32b",
+    "qwen/qwen3-235b-a22b-2507"
+  ],
+  "extractionModels": [
+    "mistralai/mistral-small-3.1-24b-instruct",
+    "meta-llama/llama-3.3-70b-instruct"
+  ],
+  "endpoints": {
+    "qwen/qwen3-32b": {
+      "model": "qwen/qwen3-32b",
+      "route": "deepinfra/fp8",
+      "provider": "DeepInfra",
+      "context": 40960,
+      "inputUSD": "0.00000008",
+      "outputUSD": "0.00000028",
+      "structured": true
+    },
+    "qwen/qwen3-235b-a22b-2507": {
+      "model": "qwen/qwen3-235b-a22b-2507",
+      "route": "deepinfra/fp8",
+      "provider": "DeepInfra",
+      "context": 262144,
+      "inputUSD": "0.00000009",
+      "outputUSD": "0.00000055",
+      "structured": true
+    },
+    "mistralai/mistral-small-3.1-24b-instruct": {
+      "model": "mistralai/mistral-small-3.1-24b-instruct",
+      "route": "cloudflare",
+      "provider": "Cloudflare",
+      "context": 128000,
+      "inputUSD": "0.000000351",
+      "outputUSD": "0.000000555",
+      "structured": true
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "route": "deepinfra/turbo",
+      "provider": "DeepInfra",
+      "context": 131072,
+      "inputUSD": "0.0000001",
+      "outputUSD": "0.00000032",
+      "structured": true
+    }
+  },
+  "temperature": 0,
+  "targetMaxTokens": 768,
+  "extractorMaxTokens": 256,
+  "targetCalls": 8,
+  "normalCalls": 24,
+  "maximumCalls": 40,
+  "maximumEstimatedUSD": "1.042176000",
+  "proposedCapUSD": "1.05",
+  "backendRevision": "34cf859d76089673da021508c7c55e09da71e7bfc31d332434927eb0d743ade7",
+  "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+  "protocolHash": "576b5a211bb8161cd8bc1b9b3109cff8649702476963bd60aa833a718aee83d7",
+  "status": "PENDING_SEPARATE_APPROVAL",
+  "inferenceExecuted": false,
+  "runtimeConstraints": {
+    "fallbacks": false,
+    "dataCollection": "deny",
+    "zdr": true,
+    "requireParameters": true
+  },
+  "catalogLimitation": "Advertised support and route availability are not authenticated inference or ZDR success guarantees.",
+  "approval": "1039164ae573f5e7442afd2b06a5b09acf222c913525ae051d40b9fd1a926734"
+}

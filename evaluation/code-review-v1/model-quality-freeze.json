@@ -1,0 +1,155 @@
+{
+  "study": "model-quality-dev-v1",
+  "split": "development",
+  "cases": [
+    {
+      "id": "compare-fee",
+      "family": "business-filing-fee-preparation",
+      "question": "Is Udyam registration free?",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 0,
+        "documents": false,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-upload",
+      "family": "paperless-evidence-preparation",
+      "question": "Must I upload supporting documents for Udyam registration?",
+      "context": {
+        "internet": "limited",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 30,
+        "documents": true,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-portal",
+      "family": "online-start-preparation",
+      "question": "Where can I start Udyam registration?",
+      "context": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": 0,
+        "timeMinutes": 30,
+        "documents": true,
+        "transport": false,
+        "printer": false,
+        "support": false
+      }
+    },
+    {
+      "id": "compare-help",
+      "family": "offline-assistance-preparation",
+      "question": "Where can I get official help for Udyam registration?",
+      "context": {
+        "internet": "none",
+        "language": "English",
+        "moneyPaise": 3000,
+        "timeMinutes": 60,
+        "documents": true,
+        "transport": true,
+        "printer": false,
+        "support": true
+      }
+    }
+  ],
+  "casesHash": "0da2259c8f1f659e766d9831adf504c5151f45ec8ccb6f583eed8f699a64e0c5",
+  "targetModels": [
+    "qwen/qwen3-32b",
+    "qwen/qwen3-235b-a22b-2507"
+  ],
+  "extractionModels": [
+    "mistralai/mistral-small-3.1-24b-instruct",
+    "meta-llama/llama-3.3-70b-instruct"
+  ],
+  "endpoints": {
+    "qwen/qwen3-32b": {
+      "model": "qwen/qwen3-32b",
+      "route": "deepinfra/fp8",
+      "provider": "DeepInfra",
+      "context": 40960,
+      "inputUSD": "0.00000008",
+      "outputUSD": "0.00000028",
+      "structured": true
+    },
+    "qwen/qwen3-235b-a22b-2507": {
+      "model": "qwen/qwen3-235b-a22b-2507",
+      "route": "deepinfra/fp8",
+      "provider": "DeepInfra",
+      "context": 262144,
+      "inputUSD": "0.00000009",
+      "outputUSD": "0.00000055",
+      "structured": true
+    },
+    "mistralai/mistral-small-3.1-24b-instruct": {
+      "model": "mistralai/mistral-small-3.1-24b-instruct",
+      "route": "cloudflare",
+      "provider": "Cloudflare",
+      "context": 128000,
+      "inputUSD": "0.000000351",
+      "outputUSD": "0.000000555",
+      "structured": true
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "route": "deepinfra/turbo",
+      "provider": "DeepInfra",
+      "context": 131072,
+      "inputUSD": "0.0000001",
+      "outputUSD": "0.00000032",
+      "structured": true
+    }
+  },
+  "temperature": 0,
+  "targetMaxTokens": 768,
+  "extractorMaxTokens": 256,
+  "targetCalls": 8,
+  "normalCalls": 24,
+  "maximumCalls": 40,
+  "maximumEstimatedUSD": "1.042176000",
+  "proposedCapUSD": "1.05",
+  "backendRevision": "011f719a07071f946c9d0fc69f9678f7b7551fe856ce1176ff570f52fde04083",
+  "registryHash": "c24e430b0b6966df5d9b440a4e120e2ace0fba18979eae38ba4b2688efa83f2d",
+  "protocolHash": "eeca16d08e1fd976431c9d05e7fcf8ee9ed36e97a927c3276475279902a21319",
+  "status": "PENDING_SEPARATE_APPROVAL",
+  "inferenceExecuted": false,
+  "runtimeConstraints": {
+    "fallbacks": false,
+    "dataCollection": "deny",
+    "zdr": true,
+    "requireParameters": true
+  },
+  "catalogLimitation": "Advertised support and route availability are not authenticated inference or ZDR success guarantees.",
+  "destinationHash": "23f53172e4227dcb9f312952568a1d1f30afeca3a9a661082484212efb5ee32c",
+  "runnerHashes": {
+    "model_quality_run.py": "9e13c46430d2b87ede788fb0ac8e7d453a0d8a5d33da940276431446d97f18c8",
+    "model_quality_plan.py": "8ed6a97fe00e7ecfc8c6939bc72c075b6e2df770a38da9c9e02e2a08f2e9322a",
+    "comparison_run.py": "24acabe7547c649d2d197542a8b57458394894b6721ee3714e361b02bece98ed",
+    "independent.py": "e2f6da213310376954c370486a2421265feef477b736ad3f23a150b97c16cfcd",
+    "publish_scores.py": "6033e37ec85c5203f433d34fdc59b8d4a61262ca6d2345eae8633d2d5a1f5caf"
+  },
+  "scoringProtocol": {
+    "name": "independent-1",
+    "timeoutSeconds": 90,
+    "sourceTTLHours": 24,
+    "files": {
+      "independent.py": "e2f6da213310376954c370486a2421265feef477b736ad3f23a150b97c16cfcd",
+      "independent_config.py": "e7a041fc246e2190e811ef9faf06336f8f086f65059e106ff60ba46f2c5126b4",
+      "publish_scores.py": "6033e37ec85c5203f433d34fdc59b8d4a61262ca6d2345eae8633d2d5a1f5caf",
+      "reviewer.html": "91f47b6516933a485cd29193a007e156be615e3e6c1f4dd3f19f933856ad01e0",
+      "requirements.txt": "0a7476fcd01cb3789ee9b5524f793ddf1fb192d365f95165dd6318aa9d96dd65",
+      "INDEPENDENT.md": "c06b736f0de658a7cdc0ec2fd79102df5975718b1346b918dba9d9f4efa6429f"
+    }
+  },
+  "approval": "82c993a8c6cf8140cadbc9b1eee650ddf9a10af222c5c3bc3051a30a5517cf80"
+}

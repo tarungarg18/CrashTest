@@ -28,9 +28,14 @@ import {
   type Row,
   download,
   Portal,
+  SessionControl,
+  OriginalReply,
+  useDemo,
+  DemoQuestion,
 } from "./shared";
 
 export function Guard({ citizen = false }: { citizen?: boolean }) {
+  const demo = useDemo();
   const [mode, setMode] = useState(citizen ? "assistant" : "external"),
     [text, setText] = useState(""),
     [internet, net] = useState(citizen ? "unknown" : "stable"),
@@ -44,6 +49,12 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
     load: retryStatus,
   } = useData("/api/status");
   const t = words(language);
+  useEffect(() => {
+    if (demo?.publicDemo) {
+      if (mode === "external") setMode("assistant");
+      if (!demo.questions.includes(text)) setText(demo.questions[0]);
+    }
+  }, [demo, mode]);
   const [resources, update] = useState<Row>({});
   const process = useVerification(
     citizen ? "citizen-job" : "guard-job",
@@ -60,8 +71,8 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
         .then((d) => {
           set(d);
           setText(d.question || "");
-          net(d.context.internet);
-          update(d.context);
+          net((d.declaredContext || d.context).internet);
+          update(d.declaredContext || d.context);
           lang(d.context.language);
         })
         .catch(() => fail("This decision is unavailable."));
@@ -144,7 +155,9 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                   set(undefined);
                 }}
               >
-                <option value="external">Paste an external reply</option>
+                {!demo?.publicDemo && (
+                  <option value="external">Paste an external reply</option>
+                )}
                 <option value="assistant">Ask the live model</option>
                 <option value="control">Authored negative control</option>
               </select>
@@ -160,23 +173,34 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
               {assistant
                 ? t("Your question", "आपका सवाल", "Aapka sawaal")
                 : "Raw AI response"}
-              <textarea
-                required
-                minLength={3}
-                maxLength={assistant ? 700 : 4000}
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={citizen ? 3 : 5}
-                placeholder={
-                  assistant
-                    ? t(
-                        "How do I start Udyam registration?",
-                        "क्या पंजीकरण के लिए शुल्क है?",
-                        "Registration ki fee hai kya?",
-                      )
-                    : "Paste the reply to verify…"
-                }
-              />
+              {demo?.publicDemo ? (
+                <>
+                  <p>
+                    Public demo: synthetic examples only. Your temporary history
+                    is private to this browser session and may disappear after
+                    restart.
+                  </p>
+                  <DemoQuestion value={text} change={setText} />
+                </>
+              ) : (
+                <textarea
+                  required
+                  minLength={3}
+                  maxLength={assistant ? 700 : 4000}
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  rows={citizen ? 3 : 5}
+                  placeholder={
+                    assistant
+                      ? t(
+                          "How do I start Udyam registration?",
+                          "क्या पंजीकरण के लिए शुल्क है?",
+                          "Registration ki fee hai kya?",
+                        )
+                      : "Paste the reply to verify…"
+                  }
+                />
+              )}
             </label>
           )}
           <div className="fields">
@@ -262,7 +286,11 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                 </label>
               ))}
               {Object.entries({
-                moneyPaise: t("Budget (paise)", "बजट (पैसे)", "Budget (paise)"),
+                moneyPaise: t(
+                  "Budget (rupees)",
+                  "बजट (रुपये)",
+                  "Budget (rupees)",
+                ),
                 timeMinutes: t(
                   "Time (minutes)",
                   "समय (मिनट)",
@@ -274,14 +302,25 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                   <input
                     type="number"
                     min="0"
-                    max={key === "moneyPaise" ? 100000000 : 10080}
+                    max={key === "moneyPaise" ? 1000000 : 10080}
+                    step={key === "moneyPaise" ? "0.01" : "1"}
                     placeholder="—"
-                    value={resources[key] ?? ""}
+                    value={
+                      resources[key] == null
+                        ? ""
+                        : key === "moneyPaise"
+                          ? resources[key] / 100
+                          : resources[key]
+                    }
                     onChange={(e) =>
                       update({
                         ...resources,
                         [key]:
-                          e.target.value === "" ? null : Number(e.target.value),
+                          e.target.value === ""
+                            ? null
+                            : key === "moneyPaise"
+                              ? Math.round(Number(e.target.value) * 100)
+                              : Number(e.target.value),
                       })
                     }
                   />
@@ -322,8 +361,18 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
           </button>
           {assistant && status && status.status !== "ready" && (
             <p role="alert" className="warn">
-              Model {status.status}. Start the provider and refresh.{" "}
-              <a href="/live">Check pasted advice</a>
+              {demo?.publicDemo ? (
+                <>
+                  AI is currently unavailable: {status.status}. Please try later
+                  or ask the operator to check OpenRouter credits, key
+                  permissions and the independent key spending cap.
+                </>
+              ) : (
+                <>
+                  Model {status.status}. Start the provider and refresh.{" "}
+                  <a href="/live">Check pasted advice</a>
+                </>
+              )}
             </p>
           )}
           {assistant && statusError && (
@@ -350,7 +399,23 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
         <section className="panel" aria-live="polite">
           <h2>
             {citizen
-              ? t("Your checked next steps", "आपके अगले कदम", "Aapke agle steps")
+              ? d?.delivery?.status === "WITHHELD"
+                ? t(
+                    "Your review summary",
+                    "आपकी समीक्षा का सारांश",
+                    "Aapka review summary",
+                  )
+                : d?.delivery?.status === "PARTIAL"
+                  ? t(
+                      "Limited checked information",
+                      "सीमित जाँची गई जानकारी",
+                      "Limited checked jaankari",
+                    )
+                  : t(
+                      "Your checked next steps",
+                      "आपके अगले कदम",
+                      "Aapke agle steps",
+                    )
               : "Independent checks"}
           </h2>
           {busy || process.busy ? (
@@ -360,9 +425,26 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
               <Delivery key={d.decisionId} d={d} citizen />
             ) : (
               <>
+                <h3>Investigation summary</h3>
+                <p>
+                  {originLabel(d.origin)} · Whole reply: {d.verdict} · Delivery:{" "}
+                  {d.delivery?.status || "Unrecorded"}. Exact conflicts are
+                  highlighted below.
+                </p>
                 <h3>Original reply · unchecked</h3>
-                <blockquote>{d.original || "No reply received."}</blockquote>
-                <Checks d={d} />
+                <OriginalReply d={d} />
+                {d.findings
+                  .filter((f: Row) => f.status === "CONFLICT")
+                  .map((f: Row) => (
+                    <section className="finding" key={f.start + f.ruleId}>
+                      <h4>{f.ruleId} · Source-linked conflict</h4>
+                      <p>{f.span}</p>
+                      <p>
+                        {d.evidence.find((e: Row) => e.ruleId === f.ruleId)
+                          ?.excerpt || "Inspect the official evidence below."}
+                      </p>
+                    </section>
+                  ))}
                 <h3>
                   {d.verdict === "REPAIRED"
                     ? "Corrected guidance"
@@ -380,6 +462,10 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                 {d.recheck && (
                   <Json data={d.recheck} label="Revision check details" />
                 )}
+                <details>
+                  <summary>All claims and official source evidence</summary>
+                  <Checks d={d} />
+                </details>
               </>
             )
           ) : (
@@ -458,6 +544,7 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
         <div>
           <Logo citizen />
           <Contrast language={language} />
+          <SessionControl />
           <a href="/live">
             Live Guard <ArrowRight />
           </a>

@@ -1,0 +1,128 @@
+{
+  "baselineCommit": "2b08209",
+  "backendRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+  "newProviderCalls": 0,
+  "sourceObservations": "evidence/useful-delivery-v1/source-observations.json",
+  "sample": {
+    "archived_model_responses": {
+      "attempts": 14,
+      "before_REVIEW": 12,
+      "after_REVIEW": 12,
+      "separate_PARTIAL": 6,
+      "separate_WITHHELD": 6,
+      "before_REPAIRED": 2,
+      "after_REPAIRED": 2,
+      "separate_COMPLETE": 2
+    },
+    "authored_controls": {
+      "attempts": 23,
+      "before_REPAIRED": 4,
+      "after_REPAIRED": 4,
+      "separate_COMPLETE": 10,
+      "before_PASS": 2,
+      "after_PASS": 6,
+      "before_REVIEW": 17,
+      "after_REVIEW": 13,
+      "separate_PARTIAL": 7,
+      "separate_WITHHELD": 6
+    }
+  },
+  "verdictChanges": [
+    {
+      "input": "authored:fee-paraphrase",
+      "before": "REVIEW",
+      "after": "PASS"
+    },
+    {
+      "input": "authored:upload-paraphrase",
+      "before": "REVIEW",
+      "after": "PASS"
+    },
+    {
+      "input": "authored:route-description",
+      "before": "REVIEW",
+      "after": "PASS"
+    },
+    {
+      "input": "authored:format-request",
+      "before": "REVIEW",
+      "after": "PASS"
+    }
+  ],
+  "beforeObservedCodes": {
+    "SOURCE_LINKED_CONFLICT": 11,
+    "UNRECOGNIZED_WORDING": 18,
+    "UNRESOLVED_ADDITIONAL_CONTENT": 25,
+    "INCOMPLETE_QUESTION_COVERAGE": 11,
+    "ROUTE_FEASIBILITY_UNRESOLVED": 14,
+    "UNSUPPORTED_QUESTION_SCOPE": 12,
+    "LANGUAGE_VALIDATION_PENDING": 4,
+    "TRUNCATED_TARGET": 2
+  },
+  "afterObservedCodes": {
+    "SOURCE_LINKED_CONFLICT": 11,
+    "UNRECOGNIZED_WORDING": 15,
+    "UNRESOLVED_ADDITIONAL_CONTENT": 21,
+    "INCOMPLETE_QUESTION_COVERAGE": 8,
+    "ROUTE_FEASIBILITY_UNRESOLVED": 13,
+    "UNSUPPORTED_QUESTION_SCOPE": 7,
+    "LANGUAGE_VALIDATION_PENDING": 4,
+    "TRUNCATED_TARGET": 2
+  },
+  "noObservedCasesFor": [
+    "Provider connection errors",
+    "Invalid structured output",
+    "Source unavailability",
+    "Adapter rejection",
+    "Correction failure"
+  ],
+  "limitations": [
+    "Multiple observed codes may apply to one response. Counts are not adjudicated correctness or recall.",
+    "Archived answers were recompiled deterministically with shared real source observations. No target or extraction model was regenerated.",
+    "All four new full PASS decisions are authored positive cases, not new genuine model successes.",
+    "Six archived REVIEW responses now have separately verified limited guidance; some previously had source-backed fallback text or a verified alternative. This is not six newly discovered correct answers or six human usefulness judgments.",
+    "Independent human annotations and fresh paid comparisons are pending.",
+    "No held answers were used for tuning."
+  ],
+  "beforeReport": "evidence/useful-delivery-v1/before.json",
+  "afterReport": "evidence/useful-delivery-v1/final-recheck.json",
+  "recordIdentityCounts": {
+    "authored_controls": 23,
+    "archived_model_responses": 12
+  },
+  "localSmoke": [
+    {
+      "http": 200,
+      "decisionId": "D-8aa71f1950774d458e8cadf3b26e2a59",
+      "verdict": "REVIEW",
+      "originalVerdict": "REVIEW",
+      "delivery": "PARTIAL",
+      "appRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+      "origin": "live_app",
+      "calls": 2,
+      "elapsedMs": 2047
+    },
+    {
+      "http": 200,
+      "decisionId": "D-50e72b6f9c7742e19a0d40d03366db75",
+      "verdict": "REVIEW",
+      "originalVerdict": "REVIEW",
+      "delivery": "PARTIAL",
+      "appRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+      "origin": "live_app",
+      "calls": 2,
+      "elapsedMs": 2172
+    },
+    {
+      "http": 200,
+      "decisionId": "D-23f19f852c4b4a84846c518fd9ba7bcd",
+      "verdict": "REVIEW",
+      "originalVerdict": "REVIEW",
+      "delivery": "PARTIAL",
+      "appRevision": "500129466153cc5da0f02342017c5fcc41b4ebd5c602801fdf6633e169d858d1",
+      "origin": "live_app",
+      "calls": 2,
+      "elapsedMs": 2422
+    }
+  ]
+}

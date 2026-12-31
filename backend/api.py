@@ -4,6 +4,7 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 from decimal import Decimal
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -11,22 +12,39 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import compiler, gate, jobs, lab, operations, provider, sources, store
+from . import (
+    access,
+    compiler,
+    gate,
+    jobs,
+    lab,
+    operations,
+    privacy,
+    provider,
+    reports,
+    sources,
+    store,
+)
 from . import config as cfg
 from .models import Advice, Control, Question
 
 
 @asynccontextmanager
 async def lifespan(app):
-    jobs.recover()
+    access.validate()
+    with privacy.scope(None):
+        jobs.recover()
     yield
 
 
 app = FastAPI(title="CrashTest AI", version="3.0", lifespan=lifespan)
 app.include_router(lab.router)
 app.include_router(jobs.router)
+app.include_router(access.router)
 app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+    TrustedHostMiddleware,
+    allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+    + ([urlsplit(cfg.PUBLIC_ORIGIN).hostname] if cfg.DEPLOYED else []),
 )
 requests = operations.buckets
 
@@ -44,9 +62,16 @@ async def invalid(request, exc):
 @app.middleware("http")
 async def limits(req: Request, call_next):
     path = req.url.path
+    if path == "/healthz" and req.method == "GET":
+        return await call_next(req)
+    denied = access.authorize(req)
+    if denied:
+        return denied
     if req.method == "POST":
         origin = req.headers.get("origin")
-        if origin and origin != str(req.base_url).rstrip("/"):
+        if origin and origin != (
+            cfg.PUBLIC_ORIGIN if cfg.DEPLOYED else str(req.base_url).rstrip("/")
+        ):
             return JSONResponse({"detail": "Invalid origin."}, 403)
         if req.headers.get("content-type", "").split(";")[0] != "application/json":
             return JSONResponse({"detail": "Use application/json."}, 415)
@@ -55,6 +80,8 @@ async def limits(req: Request, call_next):
             or int(req.headers["content-length"]) > 18000
         ):
             return JSONResponse({"detail": "Request too large."}, 413)
+        if len(await req.body()) > 18000:
+            return JSONResponse({"detail": "Request too large."}, 413)
     group = operations.policy(req.method, path)
     limited = (
         req.method != "GET"
@@ -62,6 +89,10 @@ async def limits(req: Request, call_next):
         or path.endswith((".json", ".csv"))
     )
     wait = operations.admit(req.client.host, group) if limited else None
+    if cfg.DEPLOYED and limited:
+        wait = wait or operations.admit("jury-global", group)
+        if getattr(req.state, "jury_session", None):
+            wait = wait or operations.admit("session:" + req.state.jury_session, group)
     if wait:
         return JSONResponse(
             {
@@ -73,7 +104,8 @@ async def limits(req: Request, call_next):
             headers={"Retry-After": str(wait)},
         )
     if (
-        cfg.GATE_KEY
+        not cfg.DEPLOYED
+        and cfg.GATE_KEY
         and (
             req.method != "GET"
             or path.startswith(
@@ -91,7 +123,8 @@ async def limits(req: Request, call_next):
         )
     ):
         return JSONResponse({"detail": "Gate key required."}, 401)
-    return await call_next(req)
+    with privacy.scope(getattr(req.state, "demo_owner", privacy.DENY)):
+        return await call_next(req)
 
 
 @app.middleware("http")
@@ -136,17 +169,20 @@ async def observe(req: Request, call_next):
 
 
 def protect(req, origin):
-    def create():
-        with operations.capacity(operations.inference, "synchronous"):
-            return gate.decide(req, origin)
-
-    d, _ = store.once(
-        "decision",
-        "gate:" + req.requestId,
-        {"input": req.model_dump(), "origin": origin},
-        create,
-    )
+    # Refuse busy work before writing a durable inference-intent marker.
+    with operations.capacity(operations.inference, "synchronous"):
+        d, _ = store.once(
+            "decision",
+            "gate:" + req.requestId,
+            {"input": req.model_dump(), "origin": origin},
+            lambda: gate.decide(req, origin),
+        )
     return JSONResponse(d, 503 if d["verdict"] == "ERROR" else 200)
+
+
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}
 
 
 @app.post("/v1/advice/check")
@@ -200,7 +236,7 @@ def status():
             provider.status,
         ),
         "version": sources.VERSION,
-        "maxCalls": cfg.MAX_CALLS,
+        "maxCalls": min(6, cfg.MAX_CALLS) if cfg.PUBLIC else cfg.MAX_CALLS,
         "timeout": cfg.TIMEOUT,
     }
 
@@ -279,27 +315,9 @@ def history(
 
 @app.get("/api/independent-scores")
 def independent_scores():
-    reports = []
-    for folder in ("original-dev", "access-dev"):
-        path = cfg.ROOT / "evaluation" / "v1" / folder / "pending.json"
-        if path.is_file():
-            reports.append(
-                {
-                    "file": f"evaluation/v1/{folder}/pending.json",
-                    "report": json.loads(path.read_text(encoding="utf8")),
-                }
-            )
-    for filename in ("scored-v1.json", "pending-v1.json"):
-        path = cfg.ROOT / "data" / filename
-        if path.is_file():
-            reports.append(
-                {
-                    "file": "data/" + filename,
-                    "report": json.loads(path.read_text(encoding="utf8")),
-                }
-            )
-            break
-    return reports
+    return reports.available(
+        cfg.ROOT, cfg.ROOT / "__no_private_reports" if cfg.PUBLIC else None
+    )
 
 
 @app.get("/api/decisions")
