@@ -260,7 +260,7 @@ export function Wizard() {
           ? s.question
           : demo.questions[0],
         profiles: 2,
-        budget: 6,
+        budget: 3,
         repeats: 1,
       }));
   }, [demo]);

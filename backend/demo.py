@@ -24,6 +24,7 @@ QUESTIONS = (
     "What official starting point can I use to prepare for Udyam?",
 )
 PAGES = {
+    "/demo",
     "/",
     "/live",
     "/overview",
@@ -161,7 +162,7 @@ def authorize(req):
         return None
     if method == "GET" and (
         path in PAGES
-        or path in ("/healthz", "/auth/session", "/api/independent-scores")
+        or path in ("/healthz", "/auth/session", "/api/independent-scores", "/api/demo/recorded-fee")
         or path.startswith("/assets/")
     ):
         return None

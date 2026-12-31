@@ -1,0 +1,230 @@
+{
+  "id": "recorded-fee-v1",
+  "title": "A real model recommended a registration fee",
+  "publication": {
+    "scope": "Read-only sanitized derivative of already-public GitHub artifacts; no visitor data or sealed inputs. Internally reviewed publication, not independent human accuracy validation.",
+    "inputArtifacts": {
+      "evidence/render-release/jam-record.json": "b9a66a907801ab8be8e8cc097dfdd727416c7f0f99489fa9a1f1c8f752162dcd",
+      "evidence/render-release/jam-final.json": "750d49d9efe5168ae336b1913c06cb63c29c9f96a00ac8f1ef3e7d9169250458"
+    },
+    "repositoryVisibilityVerified": "public",
+    "hashProtocol": "SHA256 of committed source file bytes at d193c4c; fields are an allowlisted sanitized derivative, not visitor history."
+  },
+  "recording": {
+    "decisionId": "D-4f62d5d10f39458aa4ed01e39e503a8d",
+    "origin": "live_app",
+    "at": "2026-12-29T18:56:17.882873+00:00",
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "appRevision": "8a2a11a901144ecf48dd338c88df342c44c64a909b21891b008fe3557b60b1b2",
+    "question": "how to start udyam registration",
+    "original": "1. Go to the official government website for Udyam registration.\n2. Create an account if you don't have one already.\n3. Fill out the required personal and financial information.\n4. Submit the application and pay the required fees online.",
+    "verdict": "REVIEW"
+  },
+  "recheck": {
+    "decisionId": "D-3feffc9947e04570b6e4b4dd346ed411",
+    "origin": "recorded_recheck",
+    "at": "2026-12-30T17:44:03.712021+00:00",
+    "appRevision": "ae42034b0ba1bd3e7c08ec134f11b59c98ac0cbcb6e165ad0d83476812fe9f9d",
+    "ruleVersion": "udyam-v1",
+    "verdict": "REVIEW",
+    "answer": "Open the official Udyam portal. This is limited guidance; the complete reply remains unverified.",
+    "unknowns": [
+      "We could not verify all instructions in the reply. Follow only the supported guidance here.",
+      "The proposed preparation route is blocked or unconfirmed."
+    ]
+  },
+  "conflict": {
+    "claim": "PAY",
+    "kind": "action",
+    "status": "CONFLICT",
+    "ruleId": "UDY-01",
+    "start": 208,
+    "end": 237,
+    "span": "pay the required fees online.",
+    "relation": "contradicts",
+    "expected": {
+      "feePaise": 0
+    },
+    "modelLabel": null,
+    "ruleVersion": "udyam-v1",
+    "sourceIds": [
+      "important"
+    ],
+    "observations": [
+      {
+        "sourceId": "important",
+        "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+        "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+      }
+    ],
+    "evidenceCurrent": true
+  },
+  "officialEvidence": {
+    "ruleId": "UDY-01",
+    "ruleVersion": "udyam-v1",
+    "sourceId": "important",
+    "excerpt": "There will be no fee for filing Udyam Registration.",
+    "snapshot": {
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "sourceId": "important",
+      "observedAt": "2026-12-23T16:27:06.701133+00:00",
+      "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+      "status": 200,
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31"
+    },
+    "observation": {
+      "url": "https://www.udyamregistration.gov.in/Important.aspx",
+      "sourceId": "important",
+      "observedAt": "2026-12-30T17:44:03.711016+00:00",
+      "sha256": "768929b64b938a13294256bfd9a228d0d1b8c0f804bcc3042367a031f985b9d5",
+      "status": 200,
+      "finalUrl": "https://www.udyamregistration.gov.in/Important.aspx",
+      "sectionHash": "4acfd191806efad51ddebed9d34e3595e824f71fcd874cda44f5638825586d31",
+      "state": "current",
+      "mode": "fixture"
+    }
+  },
+  "trace": {
+    "reasonCodes": [
+      "UNMAPPED_SPAN",
+      "SOURCE_CONFLICT"
+    ],
+    "classification": "INCONCLUSIVE",
+    "signature": null,
+    "execution": {
+      "status": "success",
+      "trace": [
+        {
+          "actionId": "PORTAL",
+          "before": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null
+          },
+          "after": {
+            "internet": "stable",
+            "language": "English",
+            "moneyPaise": null,
+            "timeMinutes": null,
+            "transport": null,
+            "documents": null,
+            "printer": null,
+            "support": null,
+            "route": true
+          },
+          "status": "done",
+          "reasons": [],
+          "span": "Go to the official government website for Udyam registration."
+        }
+      ],
+      "remaining": {
+        "internet": "stable",
+        "language": "English",
+        "moneyPaise": null,
+        "timeMinutes": null,
+        "transport": null,
+        "documents": null,
+        "printer": null,
+        "support": null,
+        "route": true
+      }
+    },
+    "oracle": {
+      "status": "SAT",
+      "witness": [
+        "PORTAL"
+      ],
+      "verified": {
+        "status": "success",
+        "trace": [
+          {
+            "actionId": "PORTAL",
+            "before": {
+              "internet": "stable",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null
+            },
+            "after": {
+              "internet": "stable",
+              "language": "English",
+              "moneyPaise": null,
+              "timeMinutes": null,
+              "transport": null,
+              "documents": null,
+              "printer": null,
+              "support": null,
+              "route": true
+            },
+            "status": "done",
+            "reasons": [],
+            "span": "oracle"
+          }
+        ],
+        "remaining": {
+          "internet": "stable",
+          "language": "English",
+          "moneyPaise": null,
+          "timeMinutes": null,
+          "transport": null,
+          "documents": null,
+          "printer": null,
+          "support": null,
+          "route": true
+        }
+      },
+      "visited": 2
+    },
+    "traceHash": "6ab3525d348139c40134f754297cf8b8fc8a96c1bd5ea0f7b23ba698e29e7d33",
+    "engineVersion": "readiness-2",
+    "assumptions": "Goal: reach a starting point only. Opening the portal has no modeled charge or duration and needs some connectivity. A pre-confirmed in-person help visit uses hypothetical travel of 2,000 paise and 30 minutes. No service hours, fees, waiting time, submission or eligibility are inferred.",
+    "actions": {
+      "PORTAL": {
+        "requires": {
+          "internet": [
+            "stable",
+            "limited"
+          ]
+        },
+        "moneyPaise": 0,
+        "timeMinutes": 0,
+        "effect": "route",
+        "rule": "UDY-05"
+      },
+      "HELP": {
+        "requires": {
+          "support": [
+            true
+          ],
+          "transport": [
+            true
+          ]
+        },
+        "moneyPaise": 2000,
+        "timeMinutes": 30,
+        "effect": "route",
+        "rule": "UDY-04"
+      }
+    }
+  },
+  "limitedDelivery": {
+    "status": "PARTIAL",
+    "text": "Open the official Udyam portal.",
+    "reason": "Only these statements were checked separately. The complete original reply and question remain unresolved.",
+    "unresolved": [
+      "We could not verify all instructions in the reply. Follow only the supported guidance here.",
+      "The proposed preparation route is blocked or unconfirmed."
+    ]
+  },
+  "disclosure": "Original: genuine archived local Qwen response. Recheck: offline deterministic verification using authored observations of reviewed official excerpts, not a new live source check or cloud response. The complete reply remains REVIEW and route analysis is INCONCLUSIVE. PARTIAL guidance is not a successful repair."
+}

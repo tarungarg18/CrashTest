@@ -1,0 +1,74 @@
+{
+  "baseline": "d193c4c99ba2da8622b3c5492273f509a3817e0f",
+  "backendFingerprint": "d2f060b2f08b9598c5e869ed75bb9f87ac4396b8ed885275bcb2c5f284c197ca",
+  "backend": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "334",
+    "time": "16.800",
+    "timestamp": "2026-12-31T22:51:59.189990+05:30"
+  },
+  "frontendProductionBuild": "passed",
+  "ruff": "passed",
+  "browser": {
+    "legacyFixture": 30,
+    "legacyJuryHttps": 2,
+    "publicHttps": 5,
+    "totalDistinctPassed": 37,
+    "notes": "Actual source refresh is disabled for public visitors; privacy/CSRF/limits, separate browser contexts, keyboard/mobile, archived trace and simulated402 are tested."
+  },
+  "replay": {
+    "matched": 189,
+    "withoutTrace": 4,
+    "mismatches": 0
+  },
+  "protectedOriginalEvidence": {
+    "files": 173,
+    "changed": []
+  },
+  "presentation": {
+    "slides": 10,
+    "nativePowerPointOpened": true,
+    "allSlidesRenderedAndInspected": true,
+    "nativeTextShapes": 57,
+    "textOverflow": []
+  },
+  "video": {
+    "durationSeconds": 290,
+    "bytes": 5850773,
+    "fullDecodePassed": true,
+    "chromePlayback": {
+      "browser": "Chrome",
+      "duration": 290,
+      "playedSeconds": 1.807415,
+      "width": 1280,
+      "height": 720,
+      "decodedFrames": 41,
+      "audioDecodedBytes": 28781,
+      "error": null
+    },
+    "syntheticNarration": "Windows Microsoft David Desktop",
+    "provenance": "Actual public site and actual local release. Genuine archive plus offline authored-source recheck; no new cloud response."
+  },
+  "provider": {
+    "paidInferenceCalls": 0,
+    "pinnedCatalogVerified": true,
+    "deployedBefore": "evidence/final-submission/deployed-before.json",
+    "currentDeploymentAI": "Blocked by unverifiable cap; exact account-specific cause unconfirmed. No current cloud success.",
+    "renderDashboardAccess": false,
+    "actualDeployedCommitConfirmed": false,
+    "operatorAction": "Manually redeploy main; use new safe status code, set independent non-resetting key cap <= app cap, and confirm credits."
+  },
+  "failuresAndCorrections": [
+    "Original cap checker merged null/unlimited metadata, schema and network failures into one generic message; new typed codes distinguish them without bypass.",
+    "New browser source assertion initially used wrong case; fixed to match the actual official excerpt case-insensitively. Original log preserved.",
+    "A keyboard test could press Enter before asynchronous provider readiness; now waits for the button to be enabled. Original failure log preserved.",
+    "Native PowerPoint text bounds initially auto-resized unexpectedly; explicit geometry fixed, final overflow list empty.",
+    "Initial recorder lacked its Playwright ffmpeg helper; installed the helper, then captured and verified actual video."
+  ],
+  "deployment": "Not performed. Manual Render redeploy needed; new /demo and diagnostics verified locally, not claimed deployed.",
+  "contestSubmission": "Not performed; no external message sent.",
+  "humanAnnotations": "None fabricated or required for submission. Independent quality remains pending."
+}

@@ -19,6 +19,7 @@ import {
 import { Skeleton, ErrorBoundary, Toasts } from "./experience";
 import { Guard } from "./Guard";
 import { SessionControl, useDemo } from "./shared";
+import { Recorded } from "./Recorded";
 const Wizard = lazy(() => import("./Lab").then((m) => ({ default: m.Wizard })));
 const Bay = lazy(() => import("./Lab").then((m) => ({ default: m.Bay })));
 const Investigate = lazy(() =>
@@ -69,6 +70,7 @@ function Route({ path }: { path: string }) {
     }
   }, [path]);
   const [, section, key] = path.split("/");
+  if (path === "/demo") return <Recorded />;
   if (section === "runs" && key) return <Bay runId={key} />;
   if (section === "repair" && key) return <Repair caseId={key} />;
   if (section === "evidence" && key) return <Evidence caseId={key} />;
@@ -214,7 +216,14 @@ function App() {
           <small>CrashTest AI</small>
           <SessionControl />
         </header>
-        <main id="content">{view(<Route path={path.split("?")[0]} />)}</main>
+        <main id="content">
+          <p>
+            <a href="/demo">
+              Start here: a genuine recorded failure and its evidence
+            </a>
+          </p>
+          {view(<Route path={path.split("?")[0]} />)}
+        </main>
       </div>
     </div>
   );

@@ -62,6 +62,8 @@ jobs:
           for n in {1..30}; do curl -fsS http://localhost:10001/healthz && break || sleep 2; done
           curl -fsS http://localhost:10001/ > /tmp/public.html
           curl -fsS http://localhost:10001/auth/session > /tmp/public-session.json
+          curl -fsS http://localhost:10001/api/demo/recorded-fee > /tmp/public-recording.json
+          python -c "import json; d=json.load(open('/tmp/public-recording.json')); assert d['recording']['origin']=='live_app' and d['recheck']['verdict']=='REVIEW' and d['limitedDelivery']['status']=='PARTIAL'"
           python -c "import json; s=json.load(open('/tmp/public-session.json')); assert s['publicDemo'] and s['csrf'] and not s['authenticated']"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:10001/api/history)" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://localhost:10001/v1/assistant/respond)" = 403

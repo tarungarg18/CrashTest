@@ -58,6 +58,16 @@ def status():
         try:
             cap, target, extractor = router.preflight()
             info.update(capUSD=str(cap), endpoints=[target, extractor])
+            if cfg.PUBLIC:
+                info.update(
+                    status="ready",
+                    readiness={
+                        "code": "READY",
+                        "verified": True,
+                        "operatorAction": None,
+                    },
+                )
+                return info
             check = httpx.get(
                 router.BASE + "/key", headers=headers(), timeout=6, trust_env=False
             )
@@ -66,8 +76,18 @@ def status():
             )
         except router.Blocked as exc:
             info["status"] = str(exc)
+            info["readiness"] = {
+                "code": exc.code,
+                "operatorAction": exc.action,
+                "verified": False,
+            }
         except httpx.HTTPError:
             info["status"] = "offline"
+            info["readiness"] = {
+                "code": "PROVIDER_NETWORK",
+                "operatorAction": "Check provider connectivity and retry status.",
+                "verified": False,
+            }
     else:
         info["status"] = available()
     return info

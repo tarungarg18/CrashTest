@@ -79,6 +79,11 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
   }, []);
   const content = (
     <>
+      <p>
+        <a href="/demo">
+          See a genuine recorded failure, official evidence and trace
+        </a>
+      </p>
       <Title
         name={
           citizen
@@ -366,6 +371,23 @@ export function Guard({ citizen = false }: { citizen?: boolean }) {
                   AI is currently unavailable: {status.status}. Please try later
                   or ask the operator to check OpenRouter credits, key
                   permissions and the independent key spending cap.
+                  {status.readiness?.operatorAction && (
+                    <>
+                      <br />
+                      <strong>Operator action: </strong>
+                      {status.readiness.operatorAction}{" "}
+                      <small>({status.readiness.code})</small>
+                    </>
+                  )}
+                  <br />
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={retryStatus}
+                  >
+                    Retry status
+                  </button>{" "}
+                  <a href="/demo">View the recorded example</a>
                 </>
               ) : (
                 <>

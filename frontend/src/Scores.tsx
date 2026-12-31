@@ -34,6 +34,7 @@ export function Scores() {
     language: "Response language",
     extractionModel: "Extraction model",
     appRevision: "Application revision",
+    origin: "Evidence origin",
   };
   const subset = groups.filter((g: Row) =>
     Object.entries(filters).every(
@@ -42,8 +43,7 @@ export function Scores() {
   );
   const preferred =
     subset.find(
-      (g: Row) =>
-        g.study === "development" && g.group.origin === "recorded_recheck",
+      (g: Row) => g.study === "held" && g.group.origin === "live_benchmark",
     ) ||
     subset.find((g: Row) => g.group.origin === "live_benchmark") ||
     subset[0];
@@ -53,6 +53,11 @@ export function Scores() {
       <p>
         Compare original replies with delivered guidance for the same reviewed
         cases. Counts show which cases qualify for each measure.
+      </p>
+      <p>
+        Genuine model responses, offline recorded rechecks and authored controls
+        are separate cohorts. Human quality and safety scores remain pending
+        when no independent labels are available.
       </p>
       <div className="actions">
         {["Reliability", "Route feasibility", "Models and baselines"].map(

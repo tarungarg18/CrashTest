@@ -1,0 +1,67 @@
+{
+  "/": {
+    "status": 200,
+    "body": "HTML document",
+    "headers": {
+      "server": "cloudflare",
+      "x-render-origin-server": "uvicorn",
+      "x-request-id": "9f20533ec96a40aabf296f79563060e0"
+    }
+  },
+  "/healthz": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    },
+    "headers": {
+      "server": "cloudflare",
+      "x-render-origin-server": "uvicorn",
+      "x-request-id": "f3999127a24845879adb19ade7200b73"
+    }
+  },
+  "/auth/session": {
+    "status": 200,
+    "body": {
+      "deployment": true,
+      "publicDemo": true,
+      "authenticated": false,
+      "questions": [
+        "how to start udyam registration",
+        "Where can I start Udyam registration?",
+        "Is Udyam registration free?",
+        "Are document uploads required for Udyam registration?",
+        "I am offline. Where can I start Udyam registration?",
+        "Where can I renew a passport?",
+        "What official starting point can I use to prepare for Udyam?"
+      ],
+      "maxProfiles": 2,
+      "maxRunCalls": 6,
+      "syntheticOnly": true,
+      "storage": "Temporary browser-session data; history and local counters can reset on restart. Provider key cap is independent."
+    },
+    "headers": {
+      "server": "cloudflare",
+      "x-render-origin-server": "uvicorn",
+      "x-request-id": "5a669e01e18f4a1993427609725c8f5f"
+    }
+  },
+  "/api/status": {
+    "status": 200,
+    "body": {
+      "model": "qwen/qwen3-235b-a22b-2507",
+      "provider": "openrouter",
+      "extractor": "mistralai/mistral-small-3.1-24b-instruct",
+      "keyConfigured": true,
+      "cloud": true,
+      "status": "Unable to verify independent provider spending cap; AI requests are disabled.",
+      "version": "udyam-v1",
+      "maxCalls": 6,
+      "timeout": 90
+    },
+    "headers": {
+      "server": "cloudflare",
+      "x-render-origin-server": "uvicorn",
+      "x-request-id": "affdb5ab0f4b43b2b9223469cce0808e"
+    }
+  }
+}

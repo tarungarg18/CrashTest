@@ -18,3 +18,5 @@ backend/store.py text eol=lf
 backend/demo.py text eol=lf
 backend/privacy.py text eol=lf
 evaluation/v3-runtime-line-endings.json text eol=lf
+backend/readiness.py text eol=lf
+backend/showcase.py text eol=lf

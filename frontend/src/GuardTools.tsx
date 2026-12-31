@@ -27,6 +27,7 @@ import {
   download,
   Portal,
   sensitive,
+  useDemo,
   OriginalReply,
 } from "./shared";
 
@@ -142,6 +143,7 @@ export function Integrations() {
   );
 }
 export function Workflow() {
+  const demo = useDemo();
   const { data: d, set, error } = useData("/sources");
   const [busy, loading] = useState(false),
     [err, fail] = useState("");
@@ -150,7 +152,7 @@ export function Workflow() {
     <>
       <Title name="Workflow library" sub={d.goal}>
         <button
-          disabled={busy}
+          disabled={busy || demo?.publicDemo}
           onClick={async () => {
             loading(true);
             try {
@@ -163,7 +165,11 @@ export function Workflow() {
             }
           }}
         >
-          {busy ? "Checking…" : "Refresh sources"}
+          {demo?.publicDemo
+            ? "Source refresh (operator only)"
+            : busy
+              ? "Checking…"
+              : "Refresh sources"}
         </button>
       </Title>
       <section className="panel">

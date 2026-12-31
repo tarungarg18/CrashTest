@@ -1,10 +1,48 @@
 import { test, expect } from "@playwright/test";
 for (const width of [1440, 390]) {
+  test(`Read-only genuine example and trace at ${width}px`, async ({
+    page,
+    context,
+  }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/demo");
+    await expect(
+      page.getByRole("heading", { name: "A genuine recorded failure" }),
+    ).toBeVisible();
+    await expect(page.locator("#conflict")).toContainText(
+      "pay the required fees online",
+    );
+    await expect(page.locator("#source")).toContainText(/no fee/i);
+    await expect(page.locator("#decision")).toContainText("REVIEW");
+    await expect(page.locator("#decision")).toContainText("PARTIAL");
+    await expect(page.locator("#trace")).toContainText("INCONCLUSIVE");
+    await page
+      .getByText("Provenance and complete archived trace", { exact: true })
+      .focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#trace")).toContainText("recorded_recheck");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    expect(
+      (await context.request.post("/sources/refresh", { data: {} })).status(),
+    ).toBe(403);
+    await page.screenshot({
+      path: testInfo.outputPath(`recorded-${width}.png`),
+      fullPage: true,
+    });
+    await page.goto('/workflows');
+    await expect(page.getByRole('button',{name:'Source refresh (operator only)'})).toBeDisabled();
+  });
+}
+for (const width of [1440, 390]) {
   test(`Public synthetic guidance and private visitor data at ${width}px`, async ({
     page,
     context,
     browser,
-  }) => {
+  }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await expect(
@@ -17,6 +55,7 @@ for (const width of [1440, 390]) {
     await expect(question).toBeVisible();
     await question.selectOption("Is Udyam registration free?");
     await page.getByLabel("Internet access").selectOption("stable");
+    await expect(page.getByRole("button", { name: "Get checked guidance" })).toBeEnabled();
     await page.getByRole("button", { name: "Get checked guidance" }).focus();
     await page.keyboard.press("Enter");
     const link = page.getByRole("link", { name: "View decision", exact: true });
@@ -51,7 +90,7 @@ for (const width of [1440, 390]) {
       "fixture-operator-secret",
     );
     await page.screenshot({
-      path: `../evidence/public-demo/public-${width}.png`,
+      path: testInfo.outputPath(`public-${width}.png`),
       fullPage: true,
     });
     await other.close();

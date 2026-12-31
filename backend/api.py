@@ -1,5 +1,7 @@
 import hmac
 import json
+import os
+import re
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -22,6 +24,7 @@ from . import (
     privacy,
     provider,
     reports,
+    showcase,
     sources,
     store,
 )
@@ -185,6 +188,11 @@ def healthz():
     return {"status": "ok"}
 
 
+@app.get("/api/demo/recorded-fee")
+def recorded_fee():
+    return showcase.recorded_fee()
+
+
 @app.post("/v1/advice/check")
 def advice(req: Advice):
     return protect(req, "external")
@@ -229,6 +237,10 @@ def refresh():
 @app.get("/api/status")
 def status():
     return {
+        "appRevision": cfg.revision(),
+        "releaseCommit": os.getenv("RENDER_GIT_COMMIT")
+        if re.fullmatch(r"[a-f0-9]{40}", os.getenv("RENDER_GIT_COMMIT", ""))
+        else None,
         "model": cfg.MODEL_ID,
         **operations.metadata(
             "provider",

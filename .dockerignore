@@ -6,6 +6,8 @@
 !backend/*.py
 !workflows/
 !workflows/**
+!public_examples/
+!public_examples/recorded-fee-v1.json
 !frontend/
 !frontend/package.json
 !frontend/package-lock.json

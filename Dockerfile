@@ -16,6 +16,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./backend/
 COPY workflows/ ./workflows/
+COPY public_examples/ ./public_examples/
 # Aggregate reports only: never bake raw conversation history into the image.
 COPY evidence/code-review-v1/development-pending.json ./evidence/code-review-v1/development-pending.json
 COPY evidence/useful-delivery-v1/development-pending.json ./evidence/useful-delivery-v1/development-pending.json

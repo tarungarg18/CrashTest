@@ -38,6 +38,7 @@ def public(monkeypatch, tmp_path):
         "PUBLIC": True,
         "DEPLOYED": True,
         "CLOUD": True,
+        "ROUTER_KEY": "fixture-not-a-provider-key",
         "GATE_KEY": KEY,
         "MODEL_ID": "qwen/qwen3-235b-a22b-2507",
         "EXTRACTOR": "mistralai/mistral-small-3.1-24b-instruct",

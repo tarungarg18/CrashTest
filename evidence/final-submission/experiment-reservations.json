@@ -1,0 +1,10 @@
+{
+  "protocol": "Read-only current catalog; existing experiment preflight reserves full context and 768 completion tokens per call. No inference.",
+  "worstCallReservationUSD": "0.045354240",
+  "sixCallReservationUSD": "0.272125440",
+  "threeCallReservationUSD": "0.136062720",
+  "configuredRunCapUSD": "0.25",
+  "defaultPublicCallBudget": 3,
+  "publicMaximumCallCeiling": 6,
+  "maximumIsStillSubjectToRunCostPreflight": true
+}

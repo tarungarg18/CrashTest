@@ -1,0 +1,41 @@
+{
+  "file": "D:\\Offcampus\\Crashtest\\submission\\GHCI-Round2\\CrashTest_AI_GHCI_Round2_Demo.mp4",
+  "durationSeconds": 290,
+  "bytes": 5850773,
+  "streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "width": null,
+      "height": null,
+      "sample_rate": "48000",
+      "channels": 1
+    }
+  ],
+  "fullDecodePassed": true,
+  "narration": "Microsoft David Desktop, local Windows synthetic speech. No music.",
+  "provenance": "Actual public site and real local release; archived recording and offline recheck, with Windows synthetic narration.",
+  "paidInferenceCalls": 0,
+  "audioLevels": [
+    "[Parsed_volumedetect_0 @ 00000219b5111b00] mean_volume: -18.4 dB",
+    "[Parsed_volumedetect_0 @ 00000219b5111b00] max_volume: -1.1 dB"
+  ],
+  "playback": {
+    "browser": "Chrome",
+    "duration": 290,
+    "playedSeconds": 1.807415,
+    "width": 1280,
+    "height": 720,
+    "decodedFrames": 41,
+    "audioDecodedBytes": 28781,
+    "error": null
+  }
+}
